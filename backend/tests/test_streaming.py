@@ -28,13 +28,34 @@ def test_stream_debate_success(mock_create_graph, mock_get_case, mock_case):
     
     mock_graph = MagicMock()
     
-    # We must mock the async generator astream
-    async def mock_astream(*args, **kwargs):
-        yield {"prosecution": {"prosecution_argument": "arg 1"}}
-        yield {"increment_round": {"round_number": 2}}
-        yield {"judge": {"judge_observations": "obs 1"}}
+    # We must mock the async generator astream_events
+    async def mock_astream_events(*args, **kwargs):
+        # Mock token stream
+        yield {
+            "event": "on_chat_model_stream",
+            "metadata": {"langgraph_node": "prosecution"},
+            "data": {
+                "chunk": MagicMock(additional_kwargs={"tool_calls": [{"function": {"arguments": "Mock token"}}]})
+            }
+        }
+        # Mock node completion
+        yield {
+            "event": "on_chain_end",
+            "name": "prosecution",
+            "data": {"output": {"prosecution_argument": "arg 1"}}
+        }
+        yield {
+            "event": "on_chain_end",
+            "name": "increment_round",
+            "data": {"output": {"round_number": 2}}
+        }
+        yield {
+            "event": "on_chain_end",
+            "name": "judge",
+            "data": {"output": {"judge_observations": "obs 1"}}
+        }
     
-    mock_graph.astream = mock_astream
+    mock_graph.astream_events = mock_astream_events
     mock_create_graph.return_value = mock_graph
     
     response = client.get("/api/debate/stream/valid_id")

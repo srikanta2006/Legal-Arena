@@ -26,4 +26,6 @@ export interface DebateMessage {
   content: string;
   timestamp: Date;
   details?: any; // Scores, sources, etc.
+  is_streaming?: boolean;
+  raw_buffer?: string;
 }

@@ -40,6 +40,9 @@ export default function MessageBubble({ message }: { message: DebateMessage }) {
 
         <div className="text-gray-800 dark:text-gray-200 whitespace-pre-wrap leading-relaxed">
           {message.content}
+          {message.is_streaming && (
+            <span className="inline-block w-2 h-4 ml-1 bg-gray-400 dark:bg-gray-500 animate-pulse"></span>
+          )}
         </div>
 
         {message.details && (

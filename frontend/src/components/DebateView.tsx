@@ -56,42 +56,100 @@ export default function DebateView({ caseId, onReset }: { caseId: string, onRese
             });
             break;
 
+          case 'token':
+            // 'token' event sends raw JSON chunks of the structured output.
+            // We append this to the current active message for the node.
+            if (data.node) {
+              setMessages(prev => {
+                const newMessages = [...prev];
+                const activeRole = data.node === 'prosecution' ? 'prosecution' : data.node === 'defence' ? 'defence' : data.node === 'final_verdict' ? 'judge' : 'judge';
+                
+                // Find if there's an active message for this role that hasn't been completed
+                // We'll create a temporary active message if it doesn't exist
+                let activeMsg = newMessages.find(m => m.role === activeRole && m.is_streaming);
+                
+                if (!activeMsg) {
+                  activeMsg = {
+                    id: `streaming-${activeRole}`,
+                    role: activeRole,
+                    content: '',
+                    timestamp: newTimestamp,
+                    is_streaming: true
+                  };
+                  newMessages.push(activeMsg);
+                }
+                
+                // For OpenAI structured output, the token is a JSON string chunk.
+                // We'll just accumulate it in raw format for now.
+                // Or try to strip out common json structural characters so it looks better?
+                // Realistically, the structured output might look like {"argument": "The defendant...
+                // We'll just append it to a raw_buffer.
+                activeMsg.raw_buffer = (activeMsg.raw_buffer || '') + data.data;
+                
+                // Extremely basic parsing to extract the 'argument' string as it types
+                // We look for everything after "argument":" or "argument": "
+                const argumentMatch = activeMsg.raw_buffer.match(/"(?:argument|observations|verdict)"\s*:\s*"([^]*)/);
+                if (argumentMatch) {
+                   // Clean up escaped quotes or ends of json
+                   let cleanText = argumentMatch[1].replace(/\\n/g, '\n').replace(/\\"/g, '"');
+                   // If it hits the end of the argument string, it might have trailing quotes
+                   cleanText = cleanText.replace(/".*$/, '');
+                   activeMsg.content = cleanText;
+                }
+                
+                return newMessages;
+              });
+            }
+            break;
+
           case 'prosecution_completed':
             if (data.data?.prosecution_argument) {
-              newMessages.push({
-                id: Date.now().toString(),
-                role: 'prosecution',
-                content: data.data.prosecution_argument,
-                timestamp: newTimestamp,
-                details: { sources: data.data.prosecution_sources }
+              setMessages(prev => {
+                const filtered = prev.filter(m => !(m.role === 'prosecution' && m.is_streaming));
+                filtered.push({
+                  id: Date.now().toString(),
+                  role: 'prosecution',
+                  content: data.data.prosecution_argument,
+                  timestamp: newTimestamp,
+                  details: { sources: data.data.prosecution_sources }
+                });
+                return filtered;
               });
             }
             break;
 
           case 'defence_completed':
             if (data.data?.defence_argument) {
-              newMessages.push({
-                id: Date.now().toString(),
-                role: 'defence',
-                content: data.data.defence_argument,
-                timestamp: newTimestamp,
-                details: { sources: data.data.defence_sources }
+              setMessages(prev => {
+                const filtered = prev.filter(m => !(m.role === 'defence' && m.is_streaming));
+                filtered.push({
+                  id: Date.now().toString(),
+                  role: 'defence',
+                  content: data.data.defence_argument,
+                  timestamp: newTimestamp,
+                  details: { sources: data.data.defence_sources }
+                });
+                return filtered;
               });
             }
             break;
 
           case 'judge_completed':
             if (data.data?.judge_observations) {
-              newMessages.push({
-                id: Date.now().toString(),
-                role: 'judge',
-                content: data.data.judge_observations,
-                timestamp: newTimestamp,
-                details: { 
-                  scores: data.data.judge_scores,
-                  questions: data.data.judge_questions,
-                  clarifications: data.data.required_clarifications
-                }
+              setMessages(prev => {
+                const filtered = prev.filter(m => !(m.role === 'judge' && m.is_streaming));
+                filtered.push({
+                  id: Date.now().toString(),
+                  role: 'judge',
+                  content: data.data.judge_observations,
+                  timestamp: newTimestamp,
+                  details: { 
+                    scores: data.data.judge_scores,
+                    questions: data.data.judge_questions,
+                    clarifications: data.data.required_clarifications
+                  }
+                });
+                return filtered;
               });
             }
             break;
@@ -99,16 +157,20 @@ export default function DebateView({ caseId, onReset }: { caseId: string, onRese
           case 'final_verdict_completed':
             if (data.data?.final_verdict_details) {
               const v = data.data.final_verdict_details;
-              newMessages.push({
-                id: Date.now().toString(),
-                role: 'judge',
-                content: "The court has reached a final verdict.",
-                timestamp: newTimestamp,
-                details: { 
-                  verdict: v.verdict,
-                  legal_reasoning: v.legal_reasoning,
-                  what_turned_the_case: v.what_turned_the_case
-                }
+              setMessages(prev => {
+                const filtered = prev.filter(m => !(m.role === 'judge' && m.is_streaming));
+                filtered.push({
+                  id: Date.now().toString(),
+                  role: 'judge',
+                  content: "The court has reached a final verdict.",
+                  timestamp: newTimestamp,
+                  details: { 
+                    verdict: v.verdict,
+                    legal_reasoning: v.legal_reasoning,
+                    what_turned_the_case: v.what_turned_the_case
+                  }
+                });
+                return filtered;
               });
             }
             break;
