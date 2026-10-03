@@ -1,6 +1,6 @@
 from typing import TypedDict, Annotated, List, Optional
 import operator
-from app.models.schemas import Source, JudgeScores, StrategyMemory
+from app.models.schemas import Source, JudgeScores, StrategyMemory, FinalVerdictOutput
 
 class DebateState(TypedDict):
     case_facts: str
@@ -22,6 +22,4 @@ class DebateState(TypedDict):
     required_clarifications: List[str]
     
     debate_history: Annotated[List[str], operator.add]
-
-    final_verdict: Optional[str]
-    decisive_factor: Optional[str]
+    final_verdict_details: Optional[FinalVerdictOutput]

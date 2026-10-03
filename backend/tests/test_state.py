@@ -28,8 +28,7 @@ def test_debate_state_creation():
         "judge_questions": ["Is circumstantial evidence enough?"],
         "required_clarifications": [],
         "debate_history": ["Round 1 completed."],
-        "final_verdict": None,
-        "decisive_factor": None
+        "final_verdict_details": None
     }
     
     assert state["round_number"] == 1

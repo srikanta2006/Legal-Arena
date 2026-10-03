@@ -33,7 +33,7 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
   - Cross-round memory for Prosecution & Defence
 - [x] **Phase 12 — MID-TRIAL JUDGE INTERVENTION**
   - Mid-round clarifications and judicial observations
-- [ ] **Phase 13 — FINAL VERDICT**
+- [x] **Phase 13 — FINAL VERDICT**
   - Final legal reasoning summary & "What turned the case"
 - [ ] **Phase 14 — BACKEND STREAMING**
   - Real-time event streaming to the frontend

@@ -57,5 +57,12 @@ class JudgeOutput(BaseModel):
     observations: str = Field(..., description="Observations explaining the scoring")
     questions: List[str] = Field(default_factory=list, description="Questions for the agents to address in the next round")
     clarifications: List[str] = Field(default_factory=list, description="Clarifications requested by the judge")
-    final_verdict: Optional[str] = Field(None, description="The final verdict if this is the final round")
-    decisive_factor: Optional[str] = Field(None, description="The key factor that decided the verdict")
+
+class FinalVerdictOutput(BaseModel):
+    verdict: str = Field(..., description="The final verdict")
+    legal_reasoning: str = Field(..., description="Legal reasoning summary")
+    strongest_prosecution: str = Field(..., description="Strongest prosecution argument")
+    strongest_defence: str = Field(..., description="Strongest defence argument")
+    key_authorities: List[str] = Field(default_factory=list, description="Key authorities relied upon")
+    decisive_issue: str = Field(..., description="The decisive issue")
+    what_turned_the_case: str = Field(..., description="What turned the case summary")

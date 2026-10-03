@@ -42,9 +42,7 @@ def test_judge_node(mock_get_llm, mock_state):
             ),
             observations="Prosecution had stronger precedent.",
             questions=["What about section X?"],
-            clarifications=["Explain point Y."],
-            final_verdict="Guilty",
-            decisive_factor="Lack of evidence for innocent purchase."
+            clarifications=["Explain point Y."]
         )
         mock_chain.invoke.return_value = mock_analysis
         
@@ -60,5 +58,38 @@ def test_judge_node(mock_get_llm, mock_state):
         assert result["judge_observations"] == "Prosecution had stronger precedent."
         assert result["judge_questions"] == ["What about section X?"]
         assert result["required_clarifications"] == ["Explain point Y."]
-        assert result["final_verdict"] == "Guilty"
-        assert result["decisive_factor"] == "Lack of evidence for innocent purchase."
+        assert "final_verdict" not in result
+
+@patch("app.agents.judge.get_llm")
+def test_final_verdict_node(mock_get_llm, mock_state):
+    from app.models.schemas import FinalVerdictOutput
+    from app.agents.judge import final_verdict_node
+
+    mock_llm = MagicMock()
+    mock_structured_llm = MagicMock()
+    mock_llm.with_structured_output.return_value = mock_structured_llm
+    mock_get_llm.return_value = mock_llm
+    
+    with patch("app.agents.judge.ChatPromptTemplate") as mock_prompt:
+        mock_chain = MagicMock()
+        mock_analysis = FinalVerdictOutput(
+            verdict="Guilty",
+            legal_reasoning="The prosecution established intent.",
+            strongest_prosecution="Direct evidence of presence.",
+            strongest_defence="Lack of direct witness.",
+            key_authorities=["IPC 378"],
+            decisive_issue="Possession of the diamond.",
+            what_turned_the_case="Inability to explain possession."
+        )
+        mock_chain.invoke.return_value = mock_analysis
+        
+        mock_prompt_instance = MagicMock()
+        mock_prompt_instance.__or__.return_value = mock_chain
+        mock_prompt.from_messages.return_value = mock_prompt_instance
+        
+        # Execute node
+        result = final_verdict_node(mock_state)
+        
+        assert "final_verdict_details" in result
+        assert result["final_verdict_details"].verdict == "Guilty"
+        assert result["final_verdict_details"].decisive_issue == "Possession of the diamond."
