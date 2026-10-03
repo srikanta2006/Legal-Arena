@@ -39,10 +39,18 @@ class LegalAnalysis(BaseModel):
     assumptions: List[str] = Field(..., description="Assumptions made in the analysis")
     weaknesses: List[str] = Field(..., description="Identified weaknesses in the argument")
 
+class StrategyMemory(BaseModel):
+    previous_arguments: List[str] = Field(default_factory=list, description="Summary of previously made arguments")
+    cited_authorities: List[str] = Field(default_factory=list, description="List of authorities already cited")
+    concessions: List[str] = Field(default_factory=list, description="Points conceded to the opponent")
+    weaknesses_identified: List[str] = Field(default_factory=list, description="Weaknesses identified in opponent's case")
+    unresolved_issues: List[str] = Field(default_factory=list, description="Issues that still need to be addressed")
+    successful_arguments: List[str] = Field(default_factory=list, description="Arguments that were successful")
+
 class AgentOutput(BaseModel):
     argument: str = Field(..., description="The constructed legal argument for this round")
     sources: List[Source] = Field(..., description="The legal authorities cited")
-    memory: List[str] = Field(..., description="Strategy memory to retain for the next round")
+    memory: StrategyMemory = Field(..., description="Strategy memory to retain for the next round")
 
 class JudgeOutput(BaseModel):
     scores: JudgeScores = Field(..., description="Scores assigned to prosecution and defence")

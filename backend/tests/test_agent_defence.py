@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import patch, MagicMock
 from app.graph.state import DebateState
-from app.models.schemas import AgentOutput
+from app.models.schemas import AgentOutput, StrategyMemory
 from app.agents.defence import defence_node
 
 @pytest.fixture
@@ -41,7 +41,7 @@ def test_defence_node(mock_get_llm, mock_retrieve, mock_state):
         mock_analysis = AgentOutput(
             argument="The defendant bought the diamond innocently.",
             sources=[],
-            memory=["Argued innocent purchase."]
+            memory=StrategyMemory(previous_arguments=["Argued innocent purchase."])
         )
         mock_chain.invoke.return_value = mock_analysis
         
@@ -54,7 +54,7 @@ def test_defence_node(mock_get_llm, mock_retrieve, mock_state):
         
         assert "defence_argument" in result
         assert result["defence_argument"] == "The defendant bought the diamond innocently."
-        assert len(result["defence_memory"]) == 1
+        assert len(result["defence_memory"].previous_arguments) == 1
         
         # Verify RAG was called
         mock_retrieve.assert_called_once()

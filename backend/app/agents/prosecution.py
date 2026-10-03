@@ -48,12 +48,15 @@ Retrieved Legal Authorities:
     
     chain = prompt | structured_llm
     
+    memory_obj = state.get("prosecution_memory")
+    memory_str = memory_obj.model_dump_json(indent=2) if memory_obj else "None (First Round)"
+
     # Execute chain
     output: AgentOutput = chain.invoke({
         "case_facts": state["case_facts"],
         "legal_question": state["legal_question"],
         "round_number": state.get("round_number", 1),
-        "memory": "\n".join(state.get("prosecution_memory", [])),
+        "memory": memory_str,
         "defence_argument": state.get("defence_argument", "None (First Round)"),
         "authorities": sources_text if sources_text else "No specific authorities retrieved."
     })

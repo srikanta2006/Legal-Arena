@@ -29,7 +29,7 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
   - Structured argument evaluation and scoring
 - [x] **Phase 10 — LANGGRAPH DEBATE LOOP**
   - Connect agents into a cyclical state graph
-- [ ] **Phase 11 — STRATEGY MEMORY**
+- [x] **Phase 11 — STRATEGY MEMORY**
   - Cross-round memory for Prosecution & Defence
 - [ ] **Phase 12 — MID-TRIAL JUDGE INTERVENTION**
   - Mid-round clarifications and judicial observations

@@ -1,6 +1,6 @@
 from typing import TypedDict, Annotated, List, Optional
 import operator
-from app.models.schemas import Source, JudgeScores
+from app.models.schemas import Source, JudgeScores, StrategyMemory
 
 class DebateState(TypedDict):
     case_facts: str
@@ -10,11 +10,11 @@ class DebateState(TypedDict):
 
     prosecution_argument: str
     prosecution_sources: List[Source]
-    prosecution_memory: List[str]
+    prosecution_memory: Optional[StrategyMemory]
 
     defence_argument: str
     defence_sources: List[Source]
-    defence_memory: List[str]
+    defence_memory: Optional[StrategyMemory]
 
     judge_observations: str
     judge_scores: Optional[JudgeScores]
