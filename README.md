@@ -1,60 +1,97 @@
-# LegalArena Development Tracker
+# LegalArena 🏛️
 
-LegalArena is an adversarial multi-agent AI system for automated legal reasoning, argumentation, and verdict generation. 
-*Note: This README is currently being used to track development progress. It will be updated into proper documentation at the end of the project.*
+LegalArena is an adversarial multi-agent AI system designed for automated legal reasoning, argumentation, and verdict generation. It simulates a courtroom environment where autonomous AI agents act as Prosecution, Defence, and Judge to debate and resolve legal questions based on provided facts and precedents.
 
----
+## 🎯 The Problem
 
-## 🚀 Progress Tracking
+Legal analysis is traditionally a manual, time-consuming process prone to confirmation bias. When tackling a legal question, it's critical to understand both the strongest arguments *for* and *against* a position.
 
-- [x] **Phase 1 — PROJECT INITIALIZATION**
-  - Git repository & monorepo structure
-  - Python backend & Next.js frontend scaffolding
-  - FastAPI `/health` endpoint and minimal landing page
-- [x] **Phase 2 — CASE MANAGEMENT**
-  - Case models, Pydantic schemas, basic CRUD endpoints
-- [x] **Phase 3 — DEBATE STATE**
-  - LangGraph central state design
-- [x] **Phase 4 — SINGLE LEGAL AGENT**
-  - Generic Legal Agent foundation (analysis, retrieval, argument construction)
-- [x] **Phase 5 — LEGAL RAG SYSTEM**
-  - Document ingestion pipeline, ChromaDB vectorstore, Embeddings & Retriever
-- [x] **Phase 6 — TEST RAG BEFORE AGENTS**
-  - Evaluation of the retrieval relevance on a curated dataset
-- [x] **Phase 7 — PROSECUTION AGENT**
-  - Isolated prosecution argument construction
-- [x] **Phase 8 — DEFENCE AGENT**
-  - Isolated defensive argument construction
-- [x] **Phase 9 — JUDGE AGENT**
-  - Structured argument evaluation and scoring
-- [x] **Phase 10 — LANGGRAPH DEBATE LOOP**
-  - Connect agents into a cyclical state graph
-- [x] **Phase 11 — STRATEGY MEMORY**
-  - Cross-round memory for Prosecution & Defence
-- [x] **Phase 12 — MID-TRIAL JUDGE INTERVENTION**
-  - Mid-round clarifications and judicial observations
-- [x] **Phase 13 — FINAL VERDICT**
-  - Final legal reasoning summary & "What turned the case"
-- [x] **Phase 14 — BACKEND STREAMING**
-- [x] **Phase 15 — FRONTEND SETUP & CHAT UI**
-  - Next.js scaffolding, Case input form, and Chat interface for Debate Log
+LegalArena automates this adversarial process. By forcing two distinct AI agents (Prosecution and Defence) to actively argue against each other over multiple rounds, and employing a third impartial AI (Judge) to moderate, score, and evaluate those arguments, LegalArena surfaces a much more rigorous, well-tested legal analysis than a single LLM prompt could ever produce.
 
----
+## 🏗️ Architecture
 
-## 💻 Quick Setup Reminders
+LegalArena uses a **Cyclical State Graph** architecture powered by **LangGraph**. The debate flows in continuous rounds:
+1. **Prosecution**: Constructs offensive legal arguments and retrieves supporting case law.
+2. **Defence**: Rebuts the prosecution and constructs alternative legal interpretations.
+3. **Judge (Mid-Trial)**: Evaluates the round, assigns scores, and demands clarifications for unresolved issues.
+4. **Final Verdict**: After the maximum number of rounds is reached, the Judge synthesizes the entire debate into a final verdict, identifying the decisive legal issue and what ultimately turned the case.
 
-### Backend
+### Core Components
+- **Strategy Memory**: Agents maintain isolated cross-round memory to adjust their strategies dynamically based on the opponent's arguments and the Judge's feedback.
+- **Mid-Trial Interventions**: The Judge actively steers the debate by asking questions that both agents must address in the subsequent round.
+- **RAG Pipeline**: Agents pull from a local ChromaDB vector database containing embedded legal texts and precedents to ground their arguments in actual law, avoiding hallucinations.
+
+## 🛠️ Technology Stack
+
+- **Backend**: Python, FastAPI, LangChain, LangGraph
+- **Frontend**: Next.js 14, React, Tailwind CSS v4
+- **Database / RAG**: ChromaDB (Vector Store), OpenAI Embeddings (`text-embedding-3-small`)
+- **LLM Engine**: OpenAI (`gpt-4o-mini`) via LangChain
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+
+- OpenAI API Key
+
+### 1. Clone the Repository
 ```bash
+git clone https://github.com/srikanta2006/Legal-Arena.git
+cd Legal-Arena
+```
+
+### 2. Backend Setup
+```bash
+cd backend
 python -m venv .venv
-# Activate venv
-pip install -r backend/requirements.txt
+# Activate the virtual environment
+# Windows: .venv\Scripts\activate
+# Mac/Linux: source .venv/bin/activate
+
+pip install -r requirements.txt
+
+# Set your API Key
+echo "OPENAI_API_KEY=your_api_key_here" > .env
+```
+
+### 3. Frontend Setup
+```bash
+cd ../frontend
+npm install
+```
+
+## 🎮 How to Run
+
+You must run both the backend API and the frontend UI concurrently.
+
+**Start the Backend:**
+```bash
 cd backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### Frontend
+**Start the Frontend:**
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
+
+Open your browser and navigate to `http://localhost:3000`. Use the interface to initialize a new case by providing the facts and the legal question. The debate will automatically stream in real-time.
+
+## 📚 Adding Legal Documents (RAG)
+
+To empower the agents with specific case laws or statutes:
+1. Add your legal texts (PDFs, TXT, or Markdown) into the `data/judgments/` or `data/landmark_cases/` directories.
+2. Use the ingestion script to process and embed these documents into the local ChromaDB vector store:
+```bash
+cd backend
+python -m scripts.ingest_data
+```
+The agents will automatically retrieve and cite these newly added documents in future debates.
+
+## 🤖 How the Agents Work
+
+- **Prosecution Agent**: Prompted to maximize the probability of guilt/liability. It actively searches the vector store for precedents where similar facts led to a conviction or liability.
+- **Defence Agent**: Prompted to maximize the probability of innocence/non-liability. It actively seeks exceptions, mitigating circumstances, and precedents that resulted in acquittals.
+- **Judge Agent**: Prompted with strict neutrality. It holds no memory of its own bias, acting purely as a state-evaluator. It demands logical coherence and penalizes fabricated citations.
