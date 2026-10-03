@@ -1,1 +1,24 @@
-# LangGraph State definitions stub (Implementation scheduled for Phase 3)
+from typing import TypedDict, Annotated, List, Optional
+import operator
+from app.models.schemas import Source, JudgeScores
+
+class DebateState(TypedDict):
+    case_facts: str
+    legal_question: str
+    round_number: int
+
+    prosecution_argument: str
+    prosecution_sources: List[Source]
+    prosecution_memory: List[str]
+
+    defence_argument: str
+    defence_sources: List[Source]
+    defence_memory: List[str]
+
+    judge_observations: str
+    judge_scores: Optional[JudgeScores]
+    
+    debate_history: Annotated[List[str], operator.add]
+
+    final_verdict: Optional[str]
+    decisive_factor: Optional[str]

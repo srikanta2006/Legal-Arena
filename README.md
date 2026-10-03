@@ -13,7 +13,7 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
   - FastAPI `/health` endpoint and minimal landing page
 - [x] **Phase 2 — CASE MANAGEMENT**
   - Case models, Pydantic schemas, basic CRUD endpoints
-- [ ] **Phase 3 — DEBATE STATE**
+- [x] **Phase 3 — DEBATE STATE**
   - LangGraph central state design
 - [ ] **Phase 4 — SINGLE LEGAL AGENT**
   - Generic Legal Agent foundation (analysis, retrieval, argument construction)

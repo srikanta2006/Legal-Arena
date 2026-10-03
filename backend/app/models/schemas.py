@@ -15,3 +15,18 @@ class CaseCreate(BaseModel):
 class Case(CaseCreate):
     case_id: str
     created_at: datetime
+
+class Source(BaseModel):
+    document_id: str
+    case_name: str
+    citation: str
+    relevant_text: str
+
+class AgentScores(BaseModel):
+    legal_validity: int = Field(..., ge=0, le=10)
+    logical_coherence: int = Field(..., ge=0, le=10)
+    precedent_support: int = Field(..., ge=0, le=10)
+
+class JudgeScores(BaseModel):
+    prosecution: AgentScores
+    defence: AgentScores
