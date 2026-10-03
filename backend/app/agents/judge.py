@@ -20,7 +20,8 @@ Your responsibilities:
    - Logical coherence
    - Precedent support
 3. Provide written observations explaining your scoring.
-4. If this is the final round (round_number >= max_rounds), provide a final verdict and a decisive factor.
+4. If there are unresolved issues or missing links, output questions or required clarifications for the agents to address in the next round.
+5. If this is the final round (round_number >= max_rounds), provide a final verdict and a decisive factor.
 
 You must be impartial and base your evaluation strictly on the arguments and cited authorities provided.
 """),
@@ -52,6 +53,8 @@ Defence Argument:
     return {
         "judge_observations": output.observations,
         "judge_scores": output.scores,
+        "judge_questions": output.questions,
+        "required_clarifications": output.clarifications,
         "final_verdict": output.final_verdict,
         "decisive_factor": output.decisive_factor
     }

@@ -41,6 +41,8 @@ def test_judge_node(mock_get_llm, mock_state):
                 defence=AgentScores(legal_validity=6, logical_coherence=8, precedent_support=5)
             ),
             observations="Prosecution had stronger precedent.",
+            questions=["What about section X?"],
+            clarifications=["Explain point Y."],
             final_verdict="Guilty",
             decisive_factor="Lack of evidence for innocent purchase."
         )
@@ -56,5 +58,7 @@ def test_judge_node(mock_get_llm, mock_state):
         assert "judge_scores" in result
         assert result["judge_scores"].prosecution.legal_validity == 8
         assert result["judge_observations"] == "Prosecution had stronger precedent."
+        assert result["judge_questions"] == ["What about section X?"]
+        assert result["required_clarifications"] == ["Explain point Y."]
         assert result["final_verdict"] == "Guilty"
         assert result["decisive_factor"] == "Lack of evidence for innocent purchase."

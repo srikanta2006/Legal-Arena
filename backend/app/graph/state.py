@@ -18,6 +18,8 @@ class DebateState(TypedDict):
 
     judge_observations: str
     judge_scores: Optional[JudgeScores]
+    judge_questions: List[str]
+    required_clarifications: List[str]
     
     debate_history: Annotated[List[str], operator.add]
 

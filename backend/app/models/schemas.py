@@ -55,5 +55,7 @@ class AgentOutput(BaseModel):
 class JudgeOutput(BaseModel):
     scores: JudgeScores = Field(..., description="Scores assigned to prosecution and defence")
     observations: str = Field(..., description="Observations explaining the scoring")
+    questions: List[str] = Field(default_factory=list, description="Questions for the agents to address in the next round")
+    clarifications: List[str] = Field(default_factory=list, description="Clarifications requested by the judge")
     final_verdict: Optional[str] = Field(None, description="The final verdict if this is the final round")
     decisive_factor: Optional[str] = Field(None, description="The key factor that decided the verdict")

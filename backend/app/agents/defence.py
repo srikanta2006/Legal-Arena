@@ -29,6 +29,7 @@ Your responsibilities:
 2. Cite the provided retrieved authorities appropriately.
 3. Identify and attack weaknesses in the prosecution's previous arguments.
 4. Maintain a strategy memory to avoid repetition in future rounds.
+5. Answer any questions and address any clarifications requested by the Judge from the previous round.
 
 You MUST NEVER fabricate citations. Only use the provided retrieved authorities.
 """),
@@ -39,6 +40,9 @@ Round Number: {round_number}
 Previous Defence Memory: {memory}
 
 Previous Prosecution Argument: {prosecution_argument}
+
+Judge's Questions: {judge_questions}
+Judge's Required Clarifications: {required_clarifications}
 
 Retrieved Legal Authorities:
 {authorities}
@@ -57,6 +61,8 @@ Retrieved Legal Authorities:
         "round_number": state.get("round_number", 1),
         "memory": memory_str,
         "prosecution_argument": state.get("prosecution_argument", "None (First Round)"),
+        "judge_questions": "\n".join(state.get("judge_questions", [])) or "None",
+        "required_clarifications": "\n".join(state.get("required_clarifications", [])) or "None",
         "authorities": sources_text if sources_text else "No specific authorities retrieved."
     })
     

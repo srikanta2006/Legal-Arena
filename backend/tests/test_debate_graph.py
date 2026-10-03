@@ -13,7 +13,11 @@ def test_create_debate_graph(mock_judge, mock_defence, mock_prosecution):
     def mock_def(state):
         return {"defence_argument": "Def Arg"}
     def mock_jud(state):
-        return {"judge_observations": "Jud Obs"}
+        return {
+            "judge_observations": "Jud Obs",
+            "judge_questions": [],
+            "required_clarifications": []
+        }
         
     mock_prosecution.side_effect = mock_pros
     mock_defence.side_effect = mock_def
