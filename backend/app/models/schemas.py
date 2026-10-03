@@ -30,3 +30,11 @@ class AgentScores(BaseModel):
 class JudgeScores(BaseModel):
     prosecution: AgentScores
     defence: AgentScores
+
+class LegalAnalysis(BaseModel):
+    legal_issues: List[str] = Field(..., description="Key legal issues identified")
+    argument: str = Field(..., description="Constructed legal argument")
+    authorities: List[Source] = Field(..., description="Cited authorities supporting the argument")
+    statutory_provisions: List[str] = Field(..., description="Statutory provisions relevant to the case")
+    assumptions: List[str] = Field(..., description="Assumptions made in the analysis")
+    weaknesses: List[str] = Field(..., description="Identified weaknesses in the argument")
