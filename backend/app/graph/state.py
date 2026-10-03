@@ -6,6 +6,7 @@ class DebateState(TypedDict):
     case_facts: str
     legal_question: str
     round_number: int
+    max_rounds: int
 
     prosecution_argument: str
     prosecution_sources: List[Source]
