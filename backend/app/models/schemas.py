@@ -38,3 +38,8 @@ class LegalAnalysis(BaseModel):
     statutory_provisions: List[str] = Field(..., description="Statutory provisions relevant to the case")
     assumptions: List[str] = Field(..., description="Assumptions made in the analysis")
     weaknesses: List[str] = Field(..., description="Identified weaknesses in the argument")
+
+class AgentOutput(BaseModel):
+    argument: str = Field(..., description="The constructed legal argument for this round")
+    sources: List[Source] = Field(..., description="The legal authorities cited")
+    memory: List[str] = Field(..., description="Strategy memory to retain for the next round")
