@@ -36,7 +36,8 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
 - [x] **Phase 13 — FINAL VERDICT**
   - Final legal reasoning summary & "What turned the case"
 - [x] **Phase 14 — BACKEND STREAMING**
-  - Real-time event streaming to the frontend
+- [x] **Phase 15 — FRONTEND SETUP & CHAT UI**
+  - Next.js scaffolding, Case input form, and Chat interface for Debate Log
 
 ---
 
