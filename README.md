@@ -38,7 +38,7 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
 - [x] **Phase 14 — BACKEND STREAMING**
 - [x] **Phase 15 — FRONTEND SETUP & CHAT UI**
   - Next.js scaffolding, Case input form, and Chat interface for Debate Log
-- [ ] **Phase 16 — LIVE DEBATE EXPERIENCE**
+- [x] **Phase 16 — LIVE DEBATE EXPERIENCE**
   - Connect frontend to streaming backend for token-by-token streaming
 - [ ] **Phase 17 — MOOT COURT MODE**
   - Implement a mode where the human replaces one adversarial agent
