@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     EMBEDDING_PROVIDER: str = "openai"
     EMBEDDING_MODEL: str = "text-embedding-3-small"
     CHROMADB_DIR: str = "./data/chromadb"
+    
+    CHUNK_SIZE: int = 1000
+    CHUNK_OVERLAP: int = 200
+    RETRIEVER_TOP_K: int = 5
 
     model_config = SettingsConfigDict(
         env_file=".env",

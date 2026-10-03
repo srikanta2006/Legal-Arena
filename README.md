@@ -17,9 +17,9 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
   - LangGraph central state design
 - [x] **Phase 4 — SINGLE LEGAL AGENT**
   - Generic Legal Agent foundation (analysis, retrieval, argument construction)
-- [ ] **Phase 5 — LEGAL RAG SYSTEM**
+- [x] **Phase 5 — LEGAL RAG SYSTEM**
   - Document ingestion pipeline, ChromaDB vectorstore, Embeddings & Retriever
-- [ ] **Phase 6 — TEST RAG BEFORE AGENTS**
+- [x] **Phase 6 — TEST RAG BEFORE AGENTS**
   - Evaluation of the retrieval relevance on a curated dataset
 - [ ] **Phase 7 — PROSECUTION AGENT**
   - Isolated prosecution argument construction
