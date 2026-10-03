@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional
 from datetime import datetime
 
 class HealthResponse(BaseModel):
@@ -43,3 +43,9 @@ class AgentOutput(BaseModel):
     argument: str = Field(..., description="The constructed legal argument for this round")
     sources: List[Source] = Field(..., description="The legal authorities cited")
     memory: List[str] = Field(..., description="Strategy memory to retain for the next round")
+
+class JudgeOutput(BaseModel):
+    scores: JudgeScores = Field(..., description="Scores assigned to prosecution and defence")
+    observations: str = Field(..., description="Observations explaining the scoring")
+    final_verdict: Optional[str] = Field(None, description="The final verdict if this is the final round")
+    decisive_factor: Optional[str] = Field(None, description="The key factor that decided the verdict")

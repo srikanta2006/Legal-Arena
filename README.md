@@ -25,7 +25,7 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
   - Isolated prosecution argument construction
 - [x] **Phase 8 — DEFENCE AGENT**
   - Isolated defensive argument construction
-- [ ] **Phase 9 — JUDGE AGENT**
+- [x] **Phase 9 — JUDGE AGENT**
   - Structured argument evaluation and scoring
 - [ ] **Phase 10 — LANGGRAPH DEBATE LOOP**
   - Connect agents into a cyclical state graph
