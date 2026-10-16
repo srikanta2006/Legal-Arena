@@ -11,9 +11,11 @@ class Settings(BaseSettings):
     LLM_PROVIDER: str = "openai"
     LLM_MODEL: str = "gpt-4o"
     OPENAI_API_KEY: Optional[str] = None
+    GROQ_API_KEY: Optional[str] = None
+    LLM_BASE_URL: Optional[str] = None
 
-    EMBEDDING_PROVIDER: str = "openai"
-    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    EMBEDDING_PROVIDER: str = "chroma_default"
+    EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     CHROMADB_DIR: str = "./data/chromadb"
     
     CHUNK_SIZE: int = 1000

@@ -34,15 +34,23 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
             
             if kind == "on_chat_model_stream":
                 chunk = event["data"]["chunk"]
-                # OpenAI function calling arguments (structured output) stream in additional_kwargs tool_calls
-                if "tool_calls" in chunk.additional_kwargs and chunk.additional_kwargs["tool_calls"]:
+                token = ""
+                # 1. Direct content stream (Groq, Anthropic, Ollama)
+                if isinstance(getattr(chunk, "content", None), str) and chunk.content:
+                    token = chunk.content
+                # 2. OpenAI structured tool call arguments
+                elif isinstance(getattr(chunk, "additional_kwargs", None), dict) and "tool_calls" in chunk.additional_kwargs and chunk.additional_kwargs["tool_calls"]:
                     tool_call_chunk = chunk.additional_kwargs["tool_calls"][0]
-                    if "function" in tool_call_chunk and "arguments" in tool_call_chunk["function"]:
-                        token = tool_call_chunk["function"]["arguments"]
-                        if token:
-                            node_name = event.get("metadata", {}).get("langgraph_node", "unknown")
-                            # Yield the raw token to the frontend
-                            yield f"data: {json.dumps({'event': 'token', 'node': node_name, 'data': token})}\n\n"
+                    if isinstance(tool_call_chunk, dict) and "function" in tool_call_chunk and "arguments" in tool_call_chunk["function"]:
+                        token = str(tool_call_chunk["function"]["arguments"])
+                # 3. Standard tool_call_chunks
+                elif getattr(chunk, "tool_call_chunks", None) and isinstance(chunk.tool_call_chunks, list):
+                    token = str(chunk.tool_call_chunks[0].get("args", ""))
+
+                if token:
+                    node_name = event.get("metadata", {}).get("langgraph_node", "unknown")
+                    # Yield the raw token to the frontend
+                    yield f"data: {json.dumps({'event': 'token', 'node': node_name, 'data': token})}\n\n"
                             
             elif kind == "on_chain_end":
                 # Check if this is a node completion event

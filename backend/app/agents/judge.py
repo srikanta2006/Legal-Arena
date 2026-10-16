@@ -102,5 +102,7 @@ Judge's Final Observations:
     })
     
     return {
-        "final_verdict_details": output
+        "final_verdict_details": output,
+        "final_verdict": output.verdict,
+        "decisive_factor": output.what_turned_the_case
     }

@@ -4,12 +4,33 @@ from app.config import settings
 from app.models.schemas import Case, LegalAnalysis
 
 def get_llm():
-    if settings.LLM_PROVIDER == "openai":
+    # Detect Groq via provider, explicit GROQ_API_KEY, or gsk_ key prefix
+    is_groq = (
+        settings.LLM_PROVIDER == "groq"
+        or bool(settings.GROQ_API_KEY)
+        or bool(settings.OPENAI_API_KEY and settings.OPENAI_API_KEY.startswith("gsk_"))
+    )
+    
+    if is_groq:
+        api_key = settings.GROQ_API_KEY or settings.OPENAI_API_KEY
+        base_url = settings.LLM_BASE_URL or "https://api.groq.com/openai/v1"
+        # If user left default OpenAI model name in .env, switch to top Groq model
+        model = settings.LLM_MODEL if settings.LLM_MODEL not in ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"] else "openai/gpt-oss-120b"
         return ChatOpenAI(
-            model=settings.LLM_MODEL,
-            api_key=settings.OPENAI_API_KEY,
+            model=model,
+            api_key=api_key,
+            base_url=base_url,
             temperature=0.2
         )
+    elif settings.LLM_PROVIDER == "openai":
+        kwargs = {
+            "model": settings.LLM_MODEL,
+            "api_key": settings.OPENAI_API_KEY,
+            "temperature": 0.2
+        }
+        if settings.LLM_BASE_URL:
+            kwargs["base_url"] = settings.LLM_BASE_URL
+        return ChatOpenAI(**kwargs)
     else:
         raise ValueError(f"Unsupported LLM Provider: {settings.LLM_PROVIDER}")
 
