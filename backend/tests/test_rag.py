@@ -54,4 +54,99 @@ def test_retrieve(mock_get_vectorstore):
     
     assert len(results) == 2
     assert results[0].metadata["citation"] == "IPC Sec 378"
-    mock_vectorstore.similarity_search.assert_called_once_with(query="theft punishment", k=2, filter=None)
+    mock_vectorstore.similarity_search.assert_called_once_with(query="theft punishment", k=8, filter=None)
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_preserve_best_chunk_and_filter(mock_store):
+    search = mock_store.return_value.similarity_search
+    search.return_value = [
+        Document(page_content=text, metadata={"document_id": key})
+        for text, key in [("best", "a"), ("other", "a"), ("second", "b"), ("third", "c")]
+    ]
+    docs = retrieve("query", filters={"code": "BNS"}, top_k=2)
+    assert [doc.page_content for doc in docs] == ["best", "second"]
+    assert search.call_args.kwargs["filter"] == {"code": "BNS"}
+
+
+def test_real_statute_manifest():
+    from app.rag.seed import load_sections
+
+    rows = load_sections()
+    from collections import Counter
+    assert len({r["metadata"]["document_id"] for r in rows}) == len(rows)
+    assert Counter(r["metadata"]["code"] for r in rows) == {
+        "BNS": 26, "BNSS": 15, "BSA": 13, "IPC": 19, "CRPC": 10, "IEA": 13,
+        "ARNESH": 1, "LALITA": 1, "ARJUN": 1,
+    }
+    for row in rows:
+        meta = row["metadata"]
+        assert 1 <= meta["page_start"] <= meta["page_end"]
+        assert meta["source"].startswith("https://")
+        assert row["text"].strip()
+        if meta["document_type"] == "Judgment":
+            assert meta["court"] == "Supreme Court of India"
+            assert meta["decision_date"] in meta["citation"]
+            assert meta["source"].startswith("https://api.sci.gov.in/")
+        else:
+            n = meta["section"]
+            assert row["text"].lstrip("[").startswith((n + ". ", f"Section {n} -"))
+            assert meta["citation"] == f"{meta['case_name']}, section {n}"
+            assert "STATE AMENDMENT" not in row["text"]
+
+@pytest.mark.parametrize("text,code,number", [
+    ("Section 65B of the Indian Evidence Act", "IEA", "65B"),
+    ("Cr.P.C. 154", "CRPC", "154"),
+    ("IPC Section 420", "IPC", "420"),
+    ("Bharatiya Nyaya Sanhita, 2023", "BNS", None),
+    ("BNSS 482", "BNSS", "482"),
+    ("BSA 63", "BSA", "63"),
+])
+def test_explicit_references(text, code, number):
+    from app.rag.legislation import references
+    assert references(text) == ({code}, {(code, number)} if number else set())
+
+
+def test_scope_preserves_filters_and_excludes_conflicting_reference():
+    from app.rag.legislation import scope
+    where, pins = scope("section 302 of IPC", ["BNS"], {"jurisdiction": "India"})
+    assert pins == set()
+    assert where == {"$and": [{"jurisdiction": "India"}, {"$or": [
+        {"code": {"$in": ["BNS"]}}, {"document_type": "Judgment"}]}]}
+    assert scope("theft in 2023", [], None) == (None, set())
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_exact_section_outside_dense_candidates(mock_store):
+    store = mock_store.return_value
+    store.similarity_search.return_value = [Document(page_content="other")]
+    store.get.return_value = {"documents": ["original passage"], "metadatas": [
+        {"document_id": "x", "code": "IPC", "section": "420"}]}
+    result = retrieve("section 420", applicable_laws=["IPC"], top_k=1)
+    assert result[0].page_content == "original passage"
+    assert store.get.call_args.kwargs["where"] == store.similarity_search.call_args.kwargs["filter"]
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_keyword_recovery_without_dense_candidates(mock_store):
+    store = mock_store.return_value
+    store.similarity_search.return_value = []
+    store.get.return_value = {"documents": ["irrelevant", "specific term"],
+                              "metadatas": [{"document_id": "1"}, {"document_id": "2"}]}
+    assert [d.page_content for d in retrieve("specific")] == ["specific term"]
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_judgment_context_keeps_separate_passage_ids(mock_store):
+    store = mock_store.return_value
+    store.similarity_search.return_value = []
+    meta = [{"document_id": doc, "document_type": "Judgment",
+             "chunk_index": index, "chunk_id": f"{doc}:chunk:{index}"}
+            for doc, index in [("a", 0), ("a", 1), ("a", 2), ("a", 5), ("b", 0)]]
+    store.get.return_value = {
+        "documents": ["direction", "notice", "sanctions", "remote", "other"],
+        "metadatas": meta,
+    }
+    assert len(retrieve("sanctions", top_k=1)) == 1
+    result = retrieve("sanctions", top_k=1, judgment_context=True)
+    assert [d.metadata for d in result] == [meta[2], meta[0], meta[1]]

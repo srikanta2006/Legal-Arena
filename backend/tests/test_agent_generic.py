@@ -1,7 +1,11 @@
 import pytest
 from unittest.mock import MagicMock, patch
-from app.models.schemas import Case, LegalAnalysis, Source
+from app.models.schemas import Case, LegalAnalysis, AnalysisDraft
+from app.rag.seed import load_sections
+from app.rag.ingest import split_documents
 from app.agents.generic import analyze_case
+
+pytestmark = pytest.mark.usefixtures("simulated_review")
 
 @pytest.fixture
 def mock_case():
@@ -24,18 +28,11 @@ def test_analyze_case(mock_get_llm, mock_case):
     mock_get_llm.return_value = mock_llm
     
     # Mock the chain invocation result
-    mock_analysis = LegalAnalysis(
-        legal_issues=["Theft under IPC 378", "Possession of stolen goods"],
+    doc = next(d for d in split_documents(load_sections()) if d.metadata["document_id"] == "in-ipc-s378")
+    mock_analysis = AnalysisDraft(
+        legal_issues=["Theft", "Possession of stolen goods"],
         argument="The defendant was found in possession, which implies theft.",
-        authorities=[
-            Source(
-                document_id="doc1",
-                case_name="State vs. X",
-                citation="2026 SC 12",
-                relevant_text="Possession presumes guilt unless explained."
-            )
-        ],
-        statutory_provisions=["IPC 378"],
+        authorities=[doc.metadata["chunk_id"]],
         assumptions=["Goods were not planted."],
         weaknesses=["Possession could be innocent."]
     )
@@ -52,10 +49,11 @@ def test_analyze_case(mock_get_llm, mock_case):
         mock_prompt.from_messages.return_value = mock_prompt_instance
         
         # Run the function
-        result = analyze_case(mock_case)
+        with patch("app.agents.generic.retrieve", return_value=[doc]):
+            result = analyze_case(mock_case)
         
         assert isinstance(result, LegalAnalysis)
         assert len(result.legal_issues) == 2
-        assert result.statutory_provisions[0] == "IPC 378"
+        assert result.statutory_provisions[0] == doc.metadata["citation"]
         assert len(result.authorities) == 1
-        assert result.authorities[0].document_id == "doc1"
+        assert result.authorities[0].document_id == doc.metadata["document_id"]

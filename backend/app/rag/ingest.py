@@ -5,7 +5,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from app.rag.vectorstore import get_vectorstore
 from app.config import settings
 
-def ingest_documents(documents: List[Dict[str, Any]]):
+def split_documents(documents: List[Dict[str, Any]]) -> list[Document]:
     """
     Ingest a list of documents into ChromaDB.
     Expected format for each document:
@@ -28,7 +28,7 @@ def ingest_documents(documents: List[Dict[str, Any]]):
     
     for doc in documents:
         text = doc.get("text", "")
-        metadata = doc.get("metadata", {})
+        metadata = dict(doc.get("metadata", {}))
         
         # Ensure document_id is present
         if "document_id" not in metadata:
@@ -36,16 +36,22 @@ def ingest_documents(documents: List[Dict[str, Any]]):
             
         chunks = text_splitter.split_text(text)
         
-        for chunk in chunks:
+        for index, chunk in enumerate(chunks):
+            chunk_id = f"{metadata['document_id']}:chunk:{index}"
             docs_to_embed.append(
                 Document(
                     page_content=chunk,
-                    metadata=metadata
+                    metadata={**metadata, "chunk_id": chunk_id, "chunk_index": index}
                 )
             )
             
+    return docs_to_embed
+
+
+def ingest_documents(documents: List[Dict[str, Any]]):
+    docs_to_embed = split_documents(documents)
     if docs_to_embed:
         vectorstore = get_vectorstore()
-        vectorstore.add_documents(docs_to_embed)
+        vectorstore.add_documents(docs_to_embed, ids=[d.metadata["chunk_id"] for d in docs_to_embed])
         
     return len(docs_to_embed)

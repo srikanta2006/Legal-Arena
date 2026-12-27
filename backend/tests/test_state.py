@@ -1,5 +1,5 @@
 from app.graph.state import DebateState
-from app.models.schemas import Source, JudgeScores, AgentScores, StrategyMemory
+from app.models.schemas import Source, JudgeScores, AgentScores
 
 def test_debate_state_creation():
     state: DebateState = {
@@ -16,10 +16,8 @@ def test_debate_state_creation():
                 relevant_text="Presence at scene implies guilt."
             )
         ],
-        "prosecution_memory": StrategyMemory(previous_arguments=["Argued presence implies guilt."]),
         "defence_argument": "Mere presence does not imply guilt.",
         "defence_sources": [],
-        "defence_memory": StrategyMemory(previous_arguments=[]),
         "judge_observations": "The prosecution has made a circumstantial case.",
         "judge_scores": JudgeScores(
             prosecution=AgentScores(legal_validity=7, logical_coherence=8, precedent_support=5),
@@ -35,3 +33,4 @@ def test_debate_state_creation():
     assert len(state["prosecution_sources"]) == 1
     assert state["judge_scores"] is not None
     assert state["judge_scores"].prosecution.legal_validity == 7
+    assert not any(k.endswith("_memory") for k in DebateState.__annotations__)

@@ -4,6 +4,8 @@ from app.graph.state import DebateState
 from app.models.schemas import AgentOutput, StrategyMemory
 from app.agents.defence import defence_node
 
+pytestmark = pytest.mark.usefixtures("simulated_review")
+
 @pytest.fixture
 def mock_state():
     return DebateState(
@@ -53,8 +55,9 @@ def test_defence_node(mock_get_llm, mock_retrieve, mock_state):
         result = defence_node(mock_state)
         
         assert "defence_argument" in result
-        assert result["defence_argument"] == "The defendant bought the diamond innocently."
+        assert result["defence_argument"].startswith("The defendant bought the diamond innocently.")
         assert len(result["defence_memory"].previous_arguments) == 1
         
         # Verify RAG was called
         mock_retrieve.assert_called_once()
+        assert "No supporting authority" in result["defence_argument"]

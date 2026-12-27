@@ -42,7 +42,7 @@ def test_stream_debate_success(mock_create_graph, mock_get_case, mock_case):
         yield {
             "event": "on_chain_end",
             "name": "prosecution",
-            "data": {"output": {"prosecution_argument": "arg 1"}}
+            "data": {"output": {"prosecution_argument": "arg 1", "prosecution_memory": "private"}}
         }
         yield {
             "event": "on_chain_end",
@@ -62,8 +62,27 @@ def test_stream_debate_success(mock_create_graph, mock_get_case, mock_case):
     
     assert response.status_code == 200
     text = response.text
+    assert "Mock token" not in text and "private" not in text
     assert "case_started" in text
     assert "prosecution_completed" in text
     assert "round_started" in text
     assert "judge_completed" in text
     assert "debate_completed" in text
+
+
+@patch("app.api.streaming.get_case")
+@patch("app.api.streaming.create_debate_graph")
+def test_rejected_draft_never_published(mock_graph, get_case, mock_case):
+    from app.rag.citations import CitationError
+
+    get_case.return_value = mock_case
+
+    async def events(*args, **kwargs):
+        yield {"event": "on_chat_model_stream", "data": {"chunk": MagicMock(content="unverified draft")}}
+        raise CitationError()
+
+    mock_graph.return_value.astream_events = events
+    response = client.get("/api/debate/stream/valid_id")
+    assert "unverified draft" not in response.text
+    assert "citation could not be verified" in response.text
+    assert "debate_completed" not in response.text

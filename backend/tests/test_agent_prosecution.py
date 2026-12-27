@@ -4,6 +4,8 @@ from app.graph.state import DebateState
 from app.models.schemas import AgentOutput, Source, StrategyMemory
 from app.agents.prosecution import prosecution_node
 
+pytestmark = pytest.mark.usefixtures("simulated_review")
+
 @pytest.fixture
 def mock_state():
     return DebateState(
@@ -54,8 +56,9 @@ def test_prosecution_node(mock_get_llm, mock_retrieve, mock_state):
         result = prosecution_node(mock_state)
         
         assert "prosecution_argument" in result
-        assert result["prosecution_argument"] == "The defendant's possession implies guilt."
+        assert result["prosecution_argument"].startswith("The defendant's possession implies guilt.")
         assert len(result["prosecution_memory"].previous_arguments) == 1
         
         # Verify RAG was called
         mock_retrieve.assert_called_once()
+        assert "No supporting authority" in result["prosecution_argument"]

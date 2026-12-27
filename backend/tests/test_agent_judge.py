@@ -4,13 +4,15 @@ from app.graph.state import DebateState
 from app.models.schemas import JudgeOutput, JudgeScores, AgentScores
 from app.agents.judge import judge_node
 
+pytestmark = pytest.mark.usefixtures("simulated_review")
+
 @pytest.fixture
 def mock_state():
     return DebateState(
         case_facts="The defendant was found with the stolen diamond.",
         legal_question="Is the defendant guilty of theft under IPC 378?",
-        round_number=3,
-        max_rounds=3,
+        round_number=1,
+        max_rounds=1,
         prosecution_argument="The defendant's possession implies guilt.",
         prosecution_sources=[],
         prosecution_memory=[],
@@ -72,12 +74,19 @@ def test_final_verdict_node(mock_get_llm, mock_state):
     
     with patch("app.agents.judge.ChatPromptTemplate") as mock_prompt:
         mock_chain = MagicMock()
+        from app.models.schemas import PublicRound
+        score = AgentScores(legal_validity=5, logical_coherence=5, precedent_support=0)
+        mock_state["debate_history"] = [PublicRound(
+            round_number=1, prosecution_argument=mock_state["prosecution_argument"],
+            defence_argument=mock_state["defence_argument"], prosecution_sources=[], defence_sources=[],
+            evaluation=JudgeOutput(scores=JudgeScores(prosecution=score, defence=score), observations="Disputed."))]
         mock_analysis = FinalVerdictOutput(
+            round_impacts=[dict(round_number=1, impact="Possession disputed.")], decisive_round=1,
             verdict="Guilty",
             legal_reasoning="The prosecution established intent.",
             strongest_prosecution="Direct evidence of presence.",
             strongest_defence="Lack of direct witness.",
-            key_authorities=["IPC 378"],
+            key_authorities=[],
             decisive_issue="Possession of the diamond.",
             what_turned_the_case="Inability to explain possession."
         )

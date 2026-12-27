@@ -53,3 +53,4 @@ data/chromadb/
 # Logs
 logs/
 *.log
+backend/data/chromadb/
