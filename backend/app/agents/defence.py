@@ -1,4 +1,5 @@
-from app.agents.local import challenge_opponent, local_submission, is_local
+from app.agents.courtroom import public_turn
+from app.services.llm import CourtroomChat
 from app.rag.citations import RULES, submission_rules, describe, evidence, verify_argument
 from typing import Dict, Any
 from langchain_core.prompts import ChatPromptTemplate
@@ -13,11 +14,15 @@ def defence_node(state: dict[str, Any]) -> Dict[str, Any]:
     Defence Agent Node for LangGraph.
     """
     llm = get_llm()
+    if isinstance(llm, CourtroomChat):
+        return public_turn(llm, state, "defence", retrieve)
+
+    # Compatibility for external clients implementing the original full-message protocol.
 
     # Independent retrieval for defence strategy
     query = f"Defence arguments and exceptions for: {state['legal_question']} given facts: {state['case_facts']}"
     retrieved_docs = []
-    if not state.get("facts_only") or is_local(llm):
+    if not state.get("facts_only"):
         retrieved_docs = retrieve(query, top_k=3, applicable_laws=state.get("applicable_laws"),
                                   judgment_context=True)
 
@@ -56,35 +61,28 @@ Retrieved Legal Authorities:
     ])
 
     memory_obj = state.get("defence_memory")
-    if is_local(llm):
-        output = local_submission(llm, state, "defence", memory_obj, allowed)
-    else:
-        authorities = describe(allowed)
-        chain = prompt | llm.with_structured_output(AgentOutput)
+    authorities = describe(allowed)
+    chain = prompt | llm.with_structured_output(AgentOutput)
 
-        memory_str = memory_obj.model_dump_json(exclude={"cited_authorities"}) if memory_obj else "None (First Round)"
+    memory_str = memory_obj.model_dump_json(exclude={"cited_authorities"}) if memory_obj else "None (First Round)"
 
-        # Execute chain
-        output: AgentOutput = invoke_with_backoff(chain, {
-            "case_facts": state["case_facts"],
-            "legal_question": state["legal_question"],
-            "round_number": state.get("round_number", 1),
-            "memory": memory_str,
-            "prosecution_argument": state.get("prosecution_argument", "None (First Round)"),
-            "judge_questions": "\n".join(state.get("judge_questions", [])) or "None",
-            "required_clarifications": "\n".join(state.get("required_clarifications", [])) or "None",
-            "authorities": authorities
-        })
+    # Execute chain
+    output: AgentOutput = invoke_with_backoff(chain, {
+        "case_facts": state["case_facts"],
+        "legal_question": state["legal_question"],
+        "round_number": state.get("round_number", 1),
+        "memory": memory_str,
+        "prosecution_argument": state.get("prosecution_argument", "None (First Round)"),
+        "judge_questions": "\n".join(state.get("judge_questions", [])) or "None",
+        "required_clarifications": "\n".join(state.get("required_clarifications", [])) or "None",
+        "authorities": authorities
+    })
     argument, sources, memory = verify_argument(output, allowed)
     protect_argument(argument, memory_obj, memory, query=query)
     verify_claims([output.argument], sources, case_record={
         "facts": state["case_facts"], "question": state["legal_question"],
     })
-    if is_local(llm):
-        argument = challenge_opponent(llm, state, "defence", argument, sources)
-        protect_argument(argument, memory_obj, memory, query=query)
     return {
-        "remember_public_argument": is_local(llm),
         "defence_argument": argument,
         "defence_sources": sources,
         "defence_memory": memory,

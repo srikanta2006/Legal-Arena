@@ -5,7 +5,8 @@ from copy import deepcopy
 from typing import Literal
 
 from langsmith import tracing_context
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from langchain_core.exceptions import OutputParserException
 
 from app.rag.citations import CitationError, revision
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
@@ -119,6 +120,10 @@ def private_call(agent, data):
                         "Return an empty sources list for this factual response."
                     )
                     data = {**data, "facts_only": True}
+            except (ValidationError, OutputParserException):
+                # Retry malformed structured replies privately, without echoing raw provider data.
+                logging.getLogger(__name__).warning("Invalid structured reply, attempt %d", attempt + 1)
+                continue
             except (PrivacyError, ProviderLimitError):
                 raise
             except Exception as exc:
@@ -138,7 +143,7 @@ def advocate(side: Literal["prosecution", "defence"], agent):
     def run(state):
         nonlocal memory
         data = project(schema, state)
-        # Derive only public topics and counsel's own published applications.
+        # Derive topics and applications exclusively from public submissions.
         history = [r for r in state.get("debate_history", []) if isinstance(r, PublicRound)]
         if history:
             last = history[-1].issue_record
@@ -154,9 +159,12 @@ def advocate(side: Literal["prosecution", "defence"], agent):
                 line.split(" — ")[-1] for row in history
                 for text in (row.prosecution_argument, row.defence_argument)
                 for line in text.splitlines() if line.startswith("Challenge ")]
+            data["published_points"] = [
+                text.split("\n\n", 1)[0] for row in history
+                for text in (row.prosecution_argument, row.defence_argument)]
             data["prior_applications"] = [
                 line.removeprefix("Application — ") for row in history
-                for line in getattr(row, side + "_argument").splitlines()
+                for text in (row.prosecution_argument, row.defence_argument) for line in text.splitlines()
                 if line.startswith("Application — ")]
         if memory is not None:
             data[memory_key] = memory.model_copy(deep=True)

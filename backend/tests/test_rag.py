@@ -76,8 +76,8 @@ def test_real_statute_manifest():
     from collections import Counter
     assert len({r["metadata"]["document_id"] for r in rows}) == len(rows)
     assert Counter(r["metadata"]["code"] for r in rows) == {
-        "BNS": 26, "BNSS": 15, "BSA": 13, "IPC": 19, "CRPC": 10, "IEA": 13,
-        "ARNESH": 1, "LALITA": 1, "ARJUN": 1,
+        "BNS": 27, "BNSS": 15, "BSA": 13, "IPC": 20, "CRPC": 10, "IEA": 13,
+        "ARNESH": 1, "LALITA": 1, "ARJUN": 1, "COI": 1, "CHAIN": 1,
     }
     for row in rows:
         meta = row["metadata"]
@@ -88,6 +88,8 @@ def test_real_statute_manifest():
             assert meta["court"] == "Supreme Court of India"
             assert meta["decision_date"] in meta["citation"]
             assert meta["source"].startswith("https://api.sci.gov.in/")
+        elif meta["code"] == "COI":
+            assert "Article 19" in meta["citation"] and "assemble peaceably" in row["text"]
         else:
             n = meta["section"]
             assert row["text"].lstrip("[").startswith((n + ". ", f"Section {n} -"))

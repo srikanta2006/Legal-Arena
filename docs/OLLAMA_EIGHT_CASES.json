@@ -1,0 +1,1593 @@
+{
+  "application_commit": "1f76d3e",
+  "provider": "ollama",
+  "model": "llama3:latest",
+  "model_id": "365c0bd3c000",
+  "round_limit": 3,
+  "runs": {
+    "fir": {
+      "scenario": {
+        "title": "L. v. Government of UP (2013)",
+        "facts": "A parent reported the alleged kidnapping of a child in writing. Police initially took no action. A first information report was registered after the parent approached the superintendent. The Supreme Court considered police duties at the point of receiving information. For this simulation, assume the written report disclosed a cognizable offence. Its truth had not yet been tested.",
+        "legal_question": "If the information already discloses a cognizable offence, can police first test its truth through a preliminary inquiry before registering the FIR?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "CrPC Section 154"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation.",
+          "public_text": "Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation.",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not.",
+          "public_text": "If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not.\n\nChallenge Defence R1 — threshold\nPoint challenged — registration of the FIR is mandatory\nProsecution, do you say the necessary condition is satisfied here?",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R2",
+          "side": "prosecution",
+          "point": "The scope of preliminary inquiry is not to verify the veracity or otherwise of the information received but only to ascertain whether the information reveals any cognizable offence.",
+          "public_text": "The scope of preliminary inquiry is not to verify the veracity or otherwise of the information received but only to ascertain whether the information reveals any cognizable offence.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — For this simulation, assume the written report disclosed a cognizable offence.\nApplication — The prosecution's point is supported by the evidence, as the written report disclosed a cognizable offence, and the police officer's duty is to register the FIR, not to test the truth of the information through a preliminary inquiry.\n\nChallenge Prosecution R2 — relevance\nPoint challenged — If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not.\nDefence, does your point settle the issue or only qualify it?",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:1",
+              "chunk_index": 1
+            }
+          ]
+        },
+        {
+          "label": "defence R2",
+          "side": "defence",
+          "point": "As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case.",
+          "public_text": "As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nIt only qualifies the answer. My factual basis — Record fact 5.\nApplication — The challenged condition assumes that the information received does not disclose a cognizable offence. The record points the other way. I therefore limit my argument to a hypothetical.\n\nChallenge Defence R2 — scope\nPoint challenged — ascertain whether the information reveals any cognizable offence\nProsecution, are you applying this point here or describing a hypothetical limit?",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:1",
+              "chunk_index": 1
+            }
+          ]
+        },
+        {
+          "label": "prosecution R3",
+          "side": "prosecution",
+          "point": "Action must be taken against erring officers who do not register the FIR if information received by him discloses a cognizable offence.",
+          "public_text": "Action must be taken against erring officers who do not register the FIR if information received by him discloses a cognizable offence.\n\nAnswer to Defence R2 — Are you applying this point here or describing a hypothetical limit?\nI apply the point to this record. My factual basis — Record fact 5.\nApplication — The condition in my passage is that information received by him discloses a cognizable offence. That premise matches the stated fact. I still need to establish the remaining facts.\n\nChallenge Prosecution R3 — conflict\nPoint challenged — As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case.\nDefence, do you dispute my position on these facts?",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:1",
+              "chunk_index": 1
+            }
+          ]
+        },
+        {
+          "label": "defence R3",
+          "side": "defence",
+          "point": "I agree that while ensuring and protecting the rights of the accused and the complainant, a preliminary inquiry should be made time bound and in any case it should not exceed 7 days.",
+          "public_text": "I agree that while ensuring and protecting the rights of the accused and the complainant, a preliminary inquiry should be made time bound and in any case it should not exceed 7 days.\n\nAnswer to Prosecution R3 — Do you dispute my position on these facts?\nI accept the main point with a qualification. My factual basis — Record fact 5.\nApplication — My passage addresses duration. A limit on duration alone gives me no basis to dispute whether the procedure was justified in the first place.",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/40960.pdf",
+              "pdf_sha256": "358a73362bb57582fcd2399bd40a5f4e60b14e6a5870383dbc67b1b7ec3a57a6",
+              "jurisdiction": "India",
+              "code": "LALITA",
+              "case_name": "Lalita Kumari v. Govt. of U.P. & Ors.",
+              "document_id": "sc-lalita",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12",
+              "decision_date": "2013-11-12",
+              "year": 2013,
+              "page_start": 90,
+              "page_end": 92,
+              "chunk_id": "sc-lalita:chunk:2",
+              "chunk_index": 2
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 9,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 8,
+              "logical_coherence": 8,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [
+              5
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which exception remains available given the stipulated fact, and why?"
+          },
+          "observations": "Controlling rule and competing positions. Stipulated facts — 5. Prosecution — opening. Defence — opening.\n\nProsecution — Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. The stated condition needs to be distinguished from the fact assumed here. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 7,
+              "logical_coherence": 7,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Factual application and exceptions",
+            "stipulated": [
+              5
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [
+              "Defence R2"
+            ],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.747,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.641,
+                "prior_round": 1
+              }
+            },
+            "applications": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.792,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.658,
+                "prior_round": 1
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": "After the qualification, what remains disputed and what consequence follows on the established facts?"
+          },
+          "observations": "Factual application and exceptions. Stipulated facts — 5. Qualified positions — Defence R2. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1, application distinct.\n\nProsecution — The scope of preliminary inquiry is not to verify the veracity or otherwise of the information received but only to ascertain whether the information reveals any cognizable offence. Answer to Defence R1 assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case. Answer to Prosecution R2 assessed against the record — Its truth had not yet been tested. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — For this simulation, assume the written report disclosed a cognizable offence. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 7,
+              "logical_coherence": 7,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Remaining dispute and consequences",
+            "stipulated": [
+              5
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [
+              "Defence R2",
+              "Defence R3"
+            ],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.677,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.579,
+                "prior_round": 2
+              }
+            },
+            "applications": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.603,
+                "prior_round": 2
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.315,
+                "prior_round": 2
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": null
+          },
+          "observations": "Remaining dispute and consequences. Stipulated facts — 5. Qualified positions — Defence R2, Defence R3. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 2, application distinct.\n\nProsecution — Action must be taken against erring officers who do not register the FIR if information received by him discloses a cognizable offence. Answer to Defence R2 assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. This fact supports the application argued by counsel. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I agree that while ensuring and protecting the rights of the accused and the complainant, a preliminary inquiry should be made time bound and in any case it should not exceed 7 days. Answer to Prosecution R3 assessed against the record — Police initially took no action. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — For this simulation, assume the written report disclosed a cognizable offence. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        }
+      ],
+      "cross_speaker_reuse": [],
+      "verdict": {
+        "round_impacts": [
+          {
+            "round_number": 1,
+            "impact": "Controlling rule and competing positions. Stipulated facts — 5. Prosecution — opening. Defence — opening.\n\nProsecution — Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. The stated condition needs to be distinguished from the fact assumed here. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          {
+            "round_number": 2,
+            "impact": "Factual application and exceptions. Stipulated facts — 5. Qualified positions — Defence R2. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1, application distinct.\n\nProsecution — The scope of preliminary inquiry is not to verify the veracity or otherwise of the information received but only to ascertain whether the information reveals any cognizable offence. Answer to Defence R1 assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case. Answer to Prosecution R2 assessed against the record — Its truth had not yet been tested. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — For this simulation, assume the written report disclosed a cognizable offence. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          {
+            "round_number": 3,
+            "impact": "Remaining dispute and consequences. Stipulated facts — 5. Qualified positions — Defence R2, Defence R3. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 2, application distinct.\n\nProsecution — Action must be taken against erring officers who do not register the FIR if information received by him discloses a cognizable offence. Answer to Defence R2 assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. This fact supports the application argued by counsel. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I agree that while ensuring and protecting the rights of the accused and the complainant, a preliminary inquiry should be made time bound and in any case it should not exceed 7 days. Answer to Prosecution R3 assessed against the record — Police initially took no action. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — For this simulation, assume the written report disclosed a cognizable offence. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          }
+        ],
+        "decisive_round": 1,
+        "verdict": "The court accepts the prosecution submission.",
+        "legal_reasoning": "Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation.",
+        "strongest_prosecution": "Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation.",
+        "strongest_defence": "As to what type and in which cases preliminary inquiry is to be conducted will depend on the facts and circumstances of each case.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nIt only qualifies the answer. My factual basis — Record fact 5.\nApplication — The challenged condition assumes that the information received does not disclose a cognizable offence. The record points the other way. I therefore limit my argument to a hypothetical.\n\nChallenge Defence R2 — scope\nPoint challenged — ascertain whether the information reveals any cognizable offence\nProsecution, are you applying this point here or describing a hypothetical limit?",
+        "key_authorities": [
+          "Lalita Kumari v. Govt. of U.P. & Ors. (Writ Petition (Criminal) No. 68 of 2008, Supreme Court of India, 2013-11-12)"
+        ],
+        "decisive_issue": "If the information already discloses a cognizable offence, can police first test its truth through a preliminary inquiry before registering the FIR?",
+        "what_turned_the_case": "Controlling rule and competing positions. Stipulated facts — 5. Prosecution — opening. Defence — opening.\n\nProsecution — Police cannot first test the truth of the information through a preliminary inquiry before registering the FIR if the information already discloses a cognizable offence, as registration of the FIR is mandatory in such a situation. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — If the information received does not disclose a cognizable offence but indicates the necessity for an inquiry, a preliminary inquiry may be conducted only to ascertain whether cognizable offence is disclosed or not. Submission assessed against the record — For this simulation, assume the written report disclosed a cognizable offence. The stated condition needs to be distinguished from the fact assumed here. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+      },
+      "status": "completed",
+      "case_id": "fbea423c-362a-4e43-abf3-8b4c7a646bae",
+      "round_totals": [
+        {
+          "prosecution": 27,
+          "defence": 24
+        },
+        {
+          "prosecution": 26,
+          "defence": 22
+        },
+        {
+          "prosecution": 26,
+          "defence": 22
+        }
+      ]
+    },
+    "arrest": {
+      "scenario": {
+        "title": "Arrest without reasons (fictional, 2019)",
+        "facts": "A trader was accused of cheating punishable by up to seven years. The trader appeared voluntarily and provided records. Police arrested the trader without a warrant or recorded reasons for necessity. The magistrate received only a copy of the complaint.",
+        "legal_question": "Was arrest automatic on this accusation, and what should the officer and magistrate have examined before detention?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "CrPC Section 41",
+          "IPC Section 420"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "Arrest was not automatic on this accusation, and the officer and magistrate should have examined the necessity for arrest and the reasons for detention before detention.",
+          "public_text": "Arrest was not automatic on this accusation, and the officer and magistrate should have examined the necessity for arrest and the reasons for detention before detention.",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/41736.pdf",
+              "pdf_sha256": "c2e8904d0a464cef553df60dd5e6ef0371acf5ebcde3434e9de15a102eee1b9f",
+              "jurisdiction": "India",
+              "code": "ARNESH",
+              "case_name": "Arnesh Kumar v. State of Bihar & Anr.",
+              "document_id": "sc-arnesh",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Criminal Appeal No. 1277 of 2014, Supreme Court of India, 2014-07-02",
+              "decision_date": "2014-07-02",
+              "year": 2014,
+              "page_start": 17,
+              "page_end": 20,
+              "chunk_id": "sc-arnesh:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "I agree that our endeavour in this judgment is to ensure that police officers do not arrest accused unnecessarily and Magistrate do not authorise detention casually and mechanically.",
+          "public_text": "I agree that our endeavour in this judgment is to ensure that police officers do not arrest accused unnecessarily and Magistrate do not authorise detention casually and mechanically.\n\nChallenge Defence R1 — scope\nPoint challenged — Arrest was not automatic on this accusation, and the officer and magistrate should have examined the necessity for arrest and the reasons for detention before detention.\nProsecution, are you applying this point here or describing a hypothetical limit?",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/41736.pdf",
+              "pdf_sha256": "c2e8904d0a464cef553df60dd5e6ef0371acf5ebcde3434e9de15a102eee1b9f",
+              "jurisdiction": "India",
+              "code": "ARNESH",
+              "case_name": "Arnesh Kumar v. State of Bihar & Anr.",
+              "document_id": "sc-arnesh",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Criminal Appeal No. 1277 of 2014, Supreme Court of India, 2014-07-02",
+              "decision_date": "2014-07-02",
+              "year": 2014,
+              "page_start": 17,
+              "page_end": 20,
+              "chunk_id": "sc-arnesh:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 7,
+              "logical_coherence": 8,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which condition is still unproved and what evidence bears on it?"
+          },
+          "observations": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — Arrest was not automatic on this accusation, and the officer and magistrate should have examined the necessity for arrest and the reasons for detention before detention. Submission assessed against the record — A trader was accused of cheating punishable by up to seven years. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I agree that our endeavour in this judgment is to ensure that police officers do not arrest accused unnecessarily and Magistrate do not authorise detention casually and mechanically. Submission assessed against the record — A trader was accused of cheating punishable by up to seven years. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        }
+      ],
+      "cross_speaker_reuse": [],
+      "verdict": null,
+      "status": "withheld",
+      "case_id": "12d80168-3f08-4e90-8807-725ff41b50b5",
+      "error": "Turn rejected because a citation could not be verified.",
+      "round_totals": [
+        {
+          "prosecution": 26,
+          "defence": 23
+        }
+      ]
+    },
+    "circumstantial": {
+      "scenario": {
+        "title": "The shared workshop (fictional, 2019)",
+        "facts": "A workshop owner was found dead after closing. The accused was seen entering earlier that evening. Three other employees had keys. No witness saw the attack and no weapon was recovered. The accused gave no explanation for the visit.",
+        "legal_question": "Can an unexplained visit alone complete the chain of circumstantial evidence and discharge the prosecution burden of proof?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "IEA Section 101",
+          "IEA Section 102",
+          "IEA Section 106"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The burden of proof lies on the party who would fail if no evidence at all were given, and an unexplained visit alone cannot complete the chain of circumstantial evidence to discharge the prosecution burden of proof.",
+          "public_text": "The burden of proof lies on the party who would fail if no evidence at all were given, and an unexplained visit alone cannot complete the chain of circumstantial evidence to discharge the prosecution burden of proof.",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s102",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 102",
+              "section": "102",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 46,
+              "page_end": 46,
+              "chunk_id": "in-iea-s102:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.",
+          "public_text": "I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.\n\nChallenge Defence R1 — threshold\nPoint challenged — The burden of proof lies on the party who would fail if no evidence at all were given, and an unexplained visit alone cannot complete the chain of circumstantial evidence to discharge the prosecution burden of proof.\nProsecution, do you say the necessary condition is satisfied here?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s102",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 102",
+              "section": "102",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 46,
+              "page_end": 46,
+              "chunk_id": "in-iea-s102:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R2",
+          "side": "prosecution",
+          "point": "I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.",
+          "public_text": "I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — The accused gave no explanation for the visit.\nApplication — The accused's unexplained visit, combined with the other circumstantial evidence, satisfies the prosecution burden of proof, as the burden lies on the party who would fail if no evidence at all were given, and the accused's lack of explanation for the visit further supports the prosecution's case.\n\nChallenge Prosecution R2 — relevance\nPoint challenged — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.\nDefence, does your point settle the issue or only qualify it?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s101",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 101",
+              "section": "101",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 45,
+              "page_end": 46,
+              "chunk_id": "in-iea-s101:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R2",
+          "side": "defence",
+          "point": "–– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist.",
+          "public_text": "–– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nI rely on this point to resolve the issue. My factual basis — Record fact 5.\nApplication — The accused's unexplained visit, as evidence, does not discharge the prosecution's burden of proof, as the burden remains on the prosecution to prove the existence of facts that establish the accused's guilt, and the accused's silence does not fill the gap.\n\nChallenge Defence R2 — scope\nPoint challenged — I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\nProsecution, are you applying this point here or describing a hypothetical limit?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s101",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 101",
+              "section": "101",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 45,
+              "page_end": 46,
+              "chunk_id": "in-iea-s101:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R3",
+          "side": "prosecution",
+          "point": "I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.",
+          "public_text": "I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.\n\nAnswer to Defence R2 — Are you applying this point here or describing a hypothetical limit?\nI apply the point to this record. My factual basis — Record fact 5.\nI cannot establish a further inference from this passage.\n\nChallenge Prosecution R3 — evidence\nPoint challenged — –– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist.\nDefence, does your authority support the outcome or only a narrower point?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s102",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 102",
+              "section": "102",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 46,
+              "page_end": 46,
+              "chunk_id": "in-iea-s102:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R3",
+          "side": "defence",
+          "point": "When a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.",
+          "public_text": "When a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\n\nAnswer to Prosecution R3 — Does your authority support the outcome or only a narrower point?\nI rely on the passage for the outcome. My factual basis — Record fact 5.\nApplication — The passage establishes that the burden of proof lies on the person who desires the court to give judgment, which is the prosecution in this case, and the accused's unexplained visit does not discharge this burden.",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s101",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 101",
+              "section": "101",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 45,
+              "page_end": 46,
+              "chunk_id": "in-iea-s101:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 8,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which condition is still unproved and what evidence bears on it?"
+          },
+          "observations": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — The burden of proof lies on the party who would fail if no evidence at all were given, and an unexplained visit alone cannot complete the chain of circumstantial evidence to discharge the prosecution burden of proof. Submission assessed against the record — The accused gave no explanation for the visit. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side. Submission assessed against the record — The accused was seen entering earlier that evening. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 8
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 8,
+              "precedent_support": 9
+            }
+          },
+          "issues": {
+            "stage": "Factual application and exceptions",
+            "stipulated": [],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.686,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.563,
+                "prior_round": 1
+              }
+            },
+            "applications": {
+              "prosecution": {
+                "status": "similar",
+                "similarity": 0.845,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.584,
+                "prior_round": 1
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": "Which consequence can the record establish and which premise remains unproved?"
+          },
+          "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1, application similar. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person. Answer to Defence R1 assessed against the record — The accused gave no explanation for the visit. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the argument does not show how the passage applies here.\n\nDefence — –– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist. Answer to Prosecution R2 assessed against the record — The accused gave no explanation for the visit. This fact supports the application argued by counsel. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 7,
+              "precedent_support": 8
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            }
+          },
+          "issues": {
+            "stage": "Remaining dispute and consequences",
+            "stipulated": [],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.746,
+                "prior_round": 2
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.723,
+                "prior_round": 1
+              }
+            },
+            "applications": {
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.775,
+                "prior_round": 2
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": null
+          },
+          "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side. Answer to Defence R2 assessed against the record — The accused gave no explanation for the visit. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — When a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person. Answer to Prosecution R3 assessed against the record — The accused was seen entering earlier that evening. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — The accused gave no explanation for the visit. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+        }
+      ],
+      "cross_speaker_reuse": [
+        [
+          "defence R1",
+          "prosecution R3"
+        ],
+        [
+          "prosecution R2",
+          "defence R3"
+        ]
+      ],
+      "verdict": {
+        "round_impacts": [
+          {
+            "round_number": 1,
+            "impact": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — The burden of proof lies on the party who would fail if no evidence at all were given, and an unexplained visit alone cannot complete the chain of circumstantial evidence to discharge the prosecution burden of proof. Submission assessed against the record — The accused gave no explanation for the visit. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side. Submission assessed against the record — The accused was seen entering earlier that evening. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          {
+            "round_number": 2,
+            "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1, application similar. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person. Answer to Defence R1 assessed against the record — The accused gave no explanation for the visit. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the argument does not show how the passage applies here.\n\nDefence — –– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist. Answer to Prosecution R2 assessed against the record — The accused gave no explanation for the visit. This fact supports the application argued by counsel. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          },
+          {
+            "round_number": 3,
+            "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side. Answer to Defence R2 assessed against the record — The accused gave no explanation for the visit. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — When a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person. Answer to Prosecution R3 assessed against the record — The accused was seen entering earlier that evening. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — The accused gave no explanation for the visit. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          }
+        ],
+        "decisive_round": 2,
+        "verdict": "The court accepts the defence submission.",
+        "legal_reasoning": "–– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist.",
+        "strongest_prosecution": "I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — The accused gave no explanation for the visit.\nApplication — The accused's unexplained visit, combined with the other circumstantial evidence, satisfies the prosecution burden of proof, as the burden lies on the party who would fail if no evidence at all were given, and the accused's lack of explanation for the visit further supports the prosecution's case.\n\nChallenge Prosecution R2 — relevance\nPoint challenged — I agree that –– The burden of proof in a suit or proceeding lies on that person who would fail if no evidence at all were given on either side.\nDefence, does your point settle the issue or only qualify it?",
+        "strongest_defence": "–– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nI rely on this point to resolve the issue. My factual basis — Record fact 5.\nApplication — The accused's unexplained visit, as evidence, does not discharge the prosecution's burden of proof, as the burden remains on the prosecution to prove the existence of facts that establish the accused's guilt, and the accused's silence does not fill the gap.\n\nChallenge Defence R2 — scope\nPoint challenged — I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\nProsecution, are you applying this point here or describing a hypothetical limit?",
+        "key_authorities": [
+          "Indian Evidence Act, 1872, section 101"
+        ],
+        "decisive_issue": "Can an unexplained visit alone complete the chain of circumstantial evidence and discharge the prosecution burden of proof?",
+        "what_turned_the_case": "Factual application and exceptions. Prosecution — distinct relative to round 1, application similar. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that when a person is bound to prove the existence of any fact, it is said that the burden of proof lies on that person. Answer to Defence R1 assessed against the record — The accused gave no explanation for the visit. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the argument does not show how the passage applies here.\n\nDefence — –– Whoever desires any Court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts, must prove that those facts exist. Answer to Prosecution R2 assessed against the record — The accused gave no explanation for the visit. This fact supports the application argued by counsel. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+      },
+      "status": "completed",
+      "case_id": "5115cd92-e6c0-4749-aa58-458362dd28f8",
+      "round_totals": [
+        {
+          "prosecution": 26,
+          "defence": 25
+        },
+        {
+          "prosecution": 25,
+          "defence": 26
+        },
+        {
+          "prosecution": 23,
+          "defence": 27
+        }
+      ]
+    },
+    "private_defence": {
+      "scenario": {
+        "title": "The retreating assailant (fictional, 2025)",
+        "facts": "An attacker raised a stick. The shopkeeper disarmed the attacker. The parties agree that the attacker then turned and ran away. The shopkeeper chased and struck the attacker again causing a fracture. No continuing threat is alleged.",
+        "legal_question": "Could the right of private defence justify the later blow after the danger ended, and was that harm necessary?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "BNS Section 34",
+          "BNS Section 35",
+          "BNS Section 37",
+          "BNS Section 38"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The right of private defence can only justify the inflicting of harm that is necessary for the purpose of defence, and the harm must not extend beyond what is necessary to achieve the purpose of defence.",
+          "public_text": "The right of private defence can only justify the inflicting of harm that is necessary for the purpose of defence, and the harm must not extend beyond what is necessary to achieve the purpose of defence.",
+          "sources": [
+            {
+              "document_id": "in-2023-45-s37",
+              "case_name": "Bharatiya Nyaya Sanhita, 2023",
+              "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+              "section": "37",
+              "act_number": 45,
+              "code": "BNS",
+              "year": 2023,
+              "jurisdiction": "India",
+              "document_type": "Statute",
+              "edition": "As enacted, 25 December 2023",
+              "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+              "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+              "page_start": 15,
+              "page_end": 15,
+              "chunk_id": "in-2023-45-s37:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "The right of private defence does not apply when the act does not reasonably cause apprehension of death or grievous hurt, unless done by a public servant acting in good faith under colour of their office, or by direction of such a public servant, or in cases where there is time to seek public protection.",
+          "public_text": "The right of private defence does not apply when the act does not reasonably cause apprehension of death or grievous hurt, unless done by a public servant acting in good faith under colour of their office, or by direction of such a public servant, or in cases where there is time to seek public protection.\n\nChallenge Defence R1 — threshold\nPoint challenged — The right of private defence can only justify the inflicting of harm that is necessary for the purpose of defence, and the harm must not extend beyond what is necessary to achieve the purpose of defence.\nProsecution, do you say the necessary condition is satisfied here?",
+          "sources": [
+            {
+              "document_id": "in-2023-45-s37",
+              "case_name": "Bharatiya Nyaya Sanhita, 2023",
+              "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+              "section": "37",
+              "act_number": 45,
+              "code": "BNS",
+              "year": 2023,
+              "jurisdiction": "India",
+              "document_type": "Statute",
+              "edition": "As enacted, 25 December 2023",
+              "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+              "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+              "page_start": 15,
+              "page_end": 15,
+              "chunk_id": "in-2023-45-s37:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R2",
+          "side": "prosecution",
+          "point": "(2) The right of private defence in no case extends to the inflicting of more harm than it is necessary to inflict for the purpose of defence.",
+          "public_text": "(2) The right of private defence in no case extends to the inflicting of more harm than it is necessary to inflict for the purpose of defence.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — The parties agree that the attacker then turned and ran away.\nApplication — The fact that the attacker turned and ran away satisfies the condition that the danger has ended, and the shopkeeper's later blow was not necessary for the purpose of defence, violating the principle that the right of private defence does not extend to inflicting more harm than necessary.\n\nChallenge Prosecution R2 — scope\nPoint challenged — The right of private defence does not apply when the act does not reasonably cause apprehension of death or grievous hurt, unless done by a public servant acting in good faith under colour of their office, or by direction of such a public servant, or in cases where there is time to seek public protection.\nDefence, are you applying this point here or describing a hypothetical limit?",
+          "sources": [
+            {
+              "document_id": "in-2023-45-s37",
+              "case_name": "Bharatiya Nyaya Sanhita, 2023",
+              "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+              "section": "37",
+              "act_number": 45,
+              "code": "BNS",
+              "year": 2023,
+              "jurisdiction": "India",
+              "document_type": "Statute",
+              "edition": "As enacted, 25 December 2023",
+              "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+              "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+              "page_start": 15,
+              "page_end": 15,
+              "chunk_id": "in-2023-45-s37:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 7,
+              "logical_coherence": 8,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [
+              3
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which exception remains available given the stipulated fact, and why?"
+          },
+          "observations": "Controlling rule and competing positions. Stipulated facts — 3. Prosecution — opening. Defence — opening.\n\nProsecution — The right of private defence can only justify the inflicting of harm that is necessary for the purpose of defence, and the harm must not extend beyond what is necessary to achieve the purpose of defence. Submission assessed against the record — The shopkeeper disarmed the attacker. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — The right of private defence does not apply when the act does not reasonably cause apprehension of death or grievous hurt, unless done by a public servant acting in good faith under colour of their office, or by direction of such a public servant, or in cases where there is time to seek public protection. Submission assessed against the record — No continuing threat is alleged. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        }
+      ],
+      "cross_speaker_reuse": [],
+      "verdict": null,
+      "status": "withheld",
+      "case_id": "ec829d12-1802-46cc-bf5d-2d5cf202fb2b",
+      "error": "Turn rejected because a citation could not be verified.",
+      "round_totals": [
+        {
+          "prosecution": 26,
+          "defence": 23
+        }
+      ]
+    },
+    "confession": {
+      "scenario": {
+        "title": "The recovered watch (fictional, 2019)",
+        "facts": "During police custody a suspect confessed to stealing a watch and identified a hiding place. No magistrate was present. Officers discovered the watch there for the first time. There was no independent eyewitness.",
+        "legal_question": "May the entire confession to the police be proved against the accused, or only information distinctly related to the discovery?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "IEA Section 25",
+          "IEA Section 26",
+          "IEA Section 27"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The entire confession to the police may not be proved against the accused, only information distinctly related to the discovery may be proved.",
+          "public_text": "The entire confession to the police may not be proved against the accused, only information distinctly related to the discovery may be proved.",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s27",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 27",
+              "section": "27",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 21,
+              "page_end": 21,
+              "chunk_id": "in-iea-s27:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "–– Provided that, when any fact is deposed to as discovered inconsequence of information received from a person accused of any offence, in the custody of a police-officer, so much of such information, whether it amounts to a confession or not, as relates distinctly to the fact thereby discovered, may be proved.",
+          "public_text": "–– Provided that, when any fact is deposed to as discovered inconsequence of information received from a person accused of any offence, in the custody of a police-officer, so much of such information, whether it amounts to a confession or not, as relates distinctly to the fact thereby discovered, may be proved.\n\nChallenge Defence R1 — relevance\nPoint challenged — The entire confession to the police may not be proved against the accused, only information distinctly related to the discovery may be proved.\nProsecution, does your point settle the issue or only qualify it?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s27",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 27",
+              "section": "27",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 21,
+              "page_end": 21,
+              "chunk_id": "in-iea-s27:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R2",
+          "side": "prosecution",
+          "point": "I agree that –– No confession made to a police-officer, shall be proved as against a person accused of any offence.",
+          "public_text": "I agree that –– No confession made to a police-officer, shall be proved as against a person accused of any offence.\n\nAnswer to Defence R1 — Does your point settle the issue or only qualify it?\nI rely on this point to resolve the issue. My factual basis — There was no independent eyewitness.\nApplication — The challenged point settles the issue, as the entire confession cannot be proved against the accused, only information distinctly related to the discovery may be proved, which is supported by the evidence that there was no independent eyewitness.\n\nChallenge Prosecution R2 — conflict\nPoint challenged — –– Provided that, when any fact is deposed to as discovered inconsequence of information received from a person accused of any offence, in the custody of a police-officer, so much of such information, whether it amounts to a confession or not, as relates distinctly to the fact thereby discovered, may be proved.\nDefence, do you dispute my position on these facts?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+              "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+              "jurisdiction": "India",
+              "code": "IEA",
+              "document_id": "in-iea-s25",
+              "case_name": "Indian Evidence Act, 1872",
+              "citation": "Indian Evidence Act, 1872, section 25",
+              "section": "25",
+              "year": 1872,
+              "act_number": 1,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 21,
+              "page_end": 21,
+              "chunk_id": "in-iea-s25:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 8,
+              "precedent_support": 8
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which condition is still unproved and what evidence bears on it?"
+          },
+          "observations": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — The entire confession to the police may not be proved against the accused, only information distinctly related to the discovery may be proved. Submission assessed against the record — There was no independent eyewitness. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — –– Provided that, when any fact is deposed to as discovered inconsequence of information received from a person accused of any offence, in the custody of a police-officer, so much of such information, whether it amounts to a confession or not, as relates distinctly to the fact thereby discovered, may be proved. Submission assessed against the record — There was no independent eyewitness. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+        }
+      ],
+      "cross_speaker_reuse": [],
+      "verdict": null,
+      "status": "withheld",
+      "case_id": "600aef96-847d-4228-9c02-f102a9fa98c9",
+      "error": "Turn rejected because a citation could not be verified.",
+      "round_totals": [
+        {
+          "prosecution": 26,
+          "defence": 25
+        }
+      ]
+    },
+    "theft": {
+      "scenario": {
+        "title": "The borrowed camera (fictional, 2019)",
+        "facts": "The owner voluntarily lent a camera for a weekend. Assume the borrower intended to return it when taking possession. Days later the borrower decided to sell it and kept the proceeds.",
+        "legal_question": "Does the later dishonest conversion amount to theft at the initial taking, or dishonest misappropriation of movable property?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "IPC Section 378",
+          "IPC Section 403"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The later dishonest conversion does not amount to theft at the initial taking, but rather it is a case of dishonest misappropriation of movable property.",
+          "public_text": "The later dishonest conversion does not amount to theft at the initial taking, but rather it is a case of dishonest misappropriation of movable property.",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s378",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 378",
+              "section": "378",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 88,
+              "page_end": 88,
+              "chunk_id": "in-ipc-s378:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R1",
+          "side": "defence",
+          "point": "I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft.",
+          "public_text": "I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft.\n\nChallenge Defence R1 — threshold\nPoint challenged — The later dishonest conversion does not amount to theft at the initial taking, but rather it is a case of dishonest misappropriation of movable property.\nProsecution, do you say the necessary condition is satisfied here?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s378",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 378",
+              "section": "378",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 88,
+              "page_end": 88,
+              "chunk_id": "in-ipc-s378:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R2",
+          "side": "prosecution",
+          "point": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.",
+          "public_text": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — Days later the borrower decided to sell it and kept the proceeds.\nApplication — The condition is met because the borrower's initial taking of the camera, with the intention to return it, satisfies the requirement of moving the property in order to take it dishonestly, as stated in the definition of theft.\n\nChallenge Prosecution R2 — relevance\nPoint challenged — I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft.\nDefence, does your point settle the issue or only qualify it?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s378",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 378",
+              "section": "378",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 88,
+              "page_end": 88,
+              "chunk_id": "in-ipc-s378:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R2",
+          "side": "defence",
+          "point": "Explanation.—A dishonest concealment of facts is a deception within the meaning of this section.",
+          "public_text": "Explanation.—A dishonest concealment of facts is a deception within the meaning of this section.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nI rely on this point to resolve the issue. My factual basis — Record fact 3.\nI cannot establish a further inference from this passage.\n\nChallenge Defence R2 — conflict\nPoint challenged — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.\nProsecution, do you dispute my position on these facts?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s415",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 415",
+              "section": "415",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 95,
+              "page_end": 95,
+              "chunk_id": "in-ipc-s415:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "prosecution R3",
+          "side": "prosecution",
+          "point": "I agree that explanation 1.—A thing so long as it is attached to the earth, not being movable property, is not the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth.",
+          "public_text": "I agree that explanation 1.—A thing so long as it is attached to the earth, not being movable property, is not the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth.\n\nAnswer to Defence R2 — Do you dispute my position on these facts?\nYes, I dispute that application. My factual basis — Assume the borrower intended to return it when taking possession.\nI cannot establish a further inference from this passage.\n\nChallenge Prosecution R3 — scope\nPoint challenged — Explanation.—A dishonest concealment of facts is a deception within the meaning of this section.\nDefence, are you applying this point here or describing a hypothetical limit?",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s378",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 378",
+              "section": "378",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 88,
+              "page_end": 88,
+              "chunk_id": "in-ipc-s378:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        },
+        {
+          "label": "defence R3",
+          "side": "defence",
+          "point": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.",
+          "public_text": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.\n\nAnswer to Prosecution R3 — Are you applying this point here or describing a hypothetical limit?\nI apply the point to this record. My factual basis — Record fact 2.\nApplication — The challenged point is inapplicable as the initial taking was not dishonest, as the borrower intended to return the camera, and the later conversion was a separate and distinct act of dishonesty, which constitutes theft.",
+          "sources": [
+            {
+              "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+              "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+              "jurisdiction": "India",
+              "code": "IPC",
+              "document_id": "in-ipc-s378",
+              "case_name": "Indian Penal Code, 1860",
+              "citation": "Indian Penal Code, 1860, section 378",
+              "section": "378",
+              "year": 1860,
+              "act_number": 45,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 88,
+              "page_end": 88,
+              "chunk_id": "in-ipc-s378:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 8
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 8,
+              "precedent_support": 9
+            }
+          },
+          "issues": {
+            "stage": "Controlling rule and competing positions",
+            "stipulated": [
+              2
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              },
+              "defence": {
+                "status": "opening",
+                "similarity": null,
+                "prior_round": null
+              }
+            },
+            "applications": {},
+            "evidence_gaps": [],
+            "next_question": "Which exception remains available given the stipulated fact, and why?"
+          },
+          "observations": "Controlling rule and competing positions. Stipulated facts — 2. Prosecution — opening. Defence — opening.\n\nProsecution — The later dishonest conversion does not amount to theft at the initial taking, but rather it is a case of dishonest misappropriation of movable property. Submission assessed against the record — The owner voluntarily lent a camera for a weekend. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft. Submission assessed against the record — Assume the borrower intended to return it when taking possession. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 9,
+              "precedent_support": 8
+            },
+            "defence": {
+              "legal_validity": 7,
+              "logical_coherence": 7,
+              "precedent_support": 7
+            }
+          },
+          "issues": {
+            "stage": "Factual application and exceptions",
+            "stipulated": [
+              2
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.695,
+                "prior_round": 1
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.282,
+                "prior_round": 1
+              }
+            },
+            "applications": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.603,
+                "prior_round": 1
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": "Which consequence can the record establish and which premise remains unproved?"
+          },
+          "observations": "Factual application and exceptions. Stipulated facts — 2. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Answer to Defence R1 assessed against the record — Days later the borrower decided to sell it and kept the proceeds. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Explanation.—A dishonest concealment of facts is a deception within the meaning of this section. Answer to Prosecution R2 assessed against the record — Assume the borrower intended to return it when taking possession. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Days later the borrower decided to sell it and kept the proceeds. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the submission could tie the cited passage more closely to the disputed facts."
+        },
+        {
+          "scores": {
+            "prosecution": {
+              "legal_validity": 8,
+              "logical_coherence": 7,
+              "precedent_support": 8
+            },
+            "defence": {
+              "legal_validity": 9,
+              "logical_coherence": 9,
+              "precedent_support": 9
+            }
+          },
+          "issues": {
+            "stage": "Remaining dispute and consequences",
+            "stipulated": [
+              2
+            ],
+            "contested": [],
+            "gaps": {
+              "prosecution": "none",
+              "defence": "none"
+            },
+            "concessions": [],
+            "novelty": {
+              "prosecution": {
+                "status": "distinct",
+                "similarity": 0.623,
+                "prior_round": 2
+              },
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.45,
+                "prior_round": 1
+              }
+            },
+            "applications": {
+              "defence": {
+                "status": "distinct",
+                "similarity": 0.39,
+                "prior_round": 1
+              }
+            },
+            "evidence_gaps": [],
+            "next_question": null
+          },
+          "observations": "Remaining dispute and consequences. Stipulated facts — 2. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that explanation 1.—A thing so long as it is attached to the earth, not being movable property, is not the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth. Answer to Defence R2 assessed against the record — Days later the borrower decided to sell it and kept the proceeds. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Answer to Prosecution R3 assessed against the record — The owner voluntarily lent a camera for a weekend. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+        }
+      ],
+      "cross_speaker_reuse": [
+        [
+          "prosecution R2",
+          "defence R3"
+        ]
+      ],
+      "verdict": {
+        "round_impacts": [
+          {
+            "round_number": 1,
+            "impact": "Controlling rule and competing positions. Stipulated facts — 2. Prosecution — opening. Defence — opening.\n\nProsecution — The later dishonest conversion does not amount to theft at the initial taking, but rather it is a case of dishonest misappropriation of movable property. Submission assessed against the record — The owner voluntarily lent a camera for a weekend. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft. Submission assessed against the record — Assume the borrower intended to return it when taking possession. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          },
+          {
+            "round_number": 2,
+            "impact": "Factual application and exceptions. Stipulated facts — 2. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Answer to Defence R1 assessed against the record — Days later the borrower decided to sell it and kept the proceeds. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Explanation.—A dishonest concealment of facts is a deception within the meaning of this section. Answer to Prosecution R2 assessed against the record — Assume the borrower intended to return it when taking possession. Counsel has yet to explain how this fact leads to the proposed outcome. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Days later the borrower decided to sell it and kept the proceeds. Explain how the two connect. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          {
+            "round_number": 3,
+            "impact": "Remaining dispute and consequences. Stipulated facts — 2. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that explanation 1.—A thing so long as it is attached to the earth, not being movable property, is not the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth. Answer to Defence R2 assessed against the record — Days later the borrower decided to sell it and kept the proceeds. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Answer to Prosecution R3 assessed against the record — The owner voluntarily lent a camera for a weekend. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          }
+        ],
+        "decisive_round": 3,
+        "verdict": "The court accepts the defence submission.",
+        "legal_reasoning": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.",
+        "strongest_prosecution": "Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.\n\nAnswer to Defence R1 — Do you say the necessary condition is satisfied here?\nYes, I rely on the condition being met. My factual basis — Days later the borrower decided to sell it and kept the proceeds.\nApplication — The condition is met because the borrower's initial taking of the camera, with the intention to return it, satisfies the requirement of moving the property in order to take it dishonestly, as stated in the definition of theft.\n\nChallenge Prosecution R2 — relevance\nPoint challenged — I agree that explanation 2.—A moving effected by the same act which effects the severance may be a theft.\nDefence, does your point settle the issue or only qualify it?",
+        "strongest_defence": "Explanation.—A dishonest concealment of facts is a deception within the meaning of this section.\n\nAnswer to Prosecution R2 — Does your point settle the issue or only qualify it?\nI rely on this point to resolve the issue. My factual basis — Record fact 3.\nI cannot establish a further inference from this passage.\n\nChallenge Defence R2 — conflict\nPoint challenged — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.\nProsecution, do you dispute my position on these facts?",
+        "key_authorities": [
+          "Indian Penal Code, 1860, section 378"
+        ],
+        "decisive_issue": "Does the later dishonest conversion amount to theft at the initial taking, or dishonest misappropriation of movable property?",
+        "what_turned_the_case": "Remaining dispute and consequences. Stipulated facts — 2. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — I agree that explanation 1.—A thing so long as it is attached to the earth, not being movable property, is not the subject of theft; but it becomes capable of being the subject of theft as soon as it is severed from the earth. Answer to Defence R2 assessed against the record — Days later the borrower decided to sell it and kept the proceeds. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Theft.—Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. Answer to Prosecution R3 assessed against the record — The owner voluntarily lent a camera for a weekend. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — Assume the borrower intended to return it when taking possession. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+      },
+      "status": "completed",
+      "case_id": "8d8d53d3-0d68-4c59-970b-849f532d1c95",
+      "round_totals": [
+        {
+          "prosecution": 25,
+          "defence": 26
+        },
+        {
+          "prosecution": 25,
+          "defence": 21
+        },
+        {
+          "prosecution": 23,
+          "defence": 27
+        }
+      ]
+    },
+    "bail": {
+      "scenario": {
+        "title": "Threats before arrest (fictional, 2019)",
+        "facts": "An applicant fears arrest for a non-bailable offence. The applicant has no previous convictions and offers to cooperate. The complainant produced messages asking a witness to withdraw. Authorship has not been established.",
+        "legal_question": "How should the court consider anticipatory bail and conditions addressing witness influence and cooperation?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "CrPC Section 438"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The court should consider anticipatory bail and conditions addressing witness influence and cooperation by giving the Public Prosecutor a reasonable opportunity to be heard and considering the presence of the applicant at the time of final hearing and passing of final order, and by including conditions such as making oneself available for interrogation and not influencing witnesses, in the light of the facts of the particular case.",
+          "public_text": "The court should consider anticipatory bail and conditions addressing witness influence and cooperation by giving the Public Prosecutor a reasonable opportunity to be heard and considering the presence of the applicant at the time of final hearing and passing of final order, and by including conditions such as making oneself available for interrogation and not influencing witnesses, in the light of the facts of the particular case.",
+          "sources": [
+            {
+              "source": "https://shillongpolice.gov.in/Indian_Penal_Law_Acts/02_The_Code_of_Criminal_Procedure_1973.pdf",
+              "pdf_sha256": "50f5138a7f5c4a8150f64b23e1fa6aab0a3444f05cf0924beac6d0b62c453447",
+              "jurisdiction": "India",
+              "code": "CRPC",
+              "document_id": "in-crpc-s438",
+              "case_name": "Code of Criminal Procedure, 1973",
+              "citation": "Code of Criminal Procedure, 1973, section 438",
+              "section": "438",
+              "year": 1974,
+              "act_number": 2,
+              "document_type": "Statute",
+              "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+              "page_start": 237,
+              "page_end": 238,
+              "chunk_id": "in-crpc-s438:chunk:2",
+              "chunk_index": 2
+            }
+          ]
+        }
+      ],
+      "rounds": [],
+      "cross_speaker_reuse": [],
+      "verdict": null,
+      "status": "withheld",
+      "case_id": "1af4e5f6-5452-41dc-b04c-f9fea878429a",
+      "error": "Turn rejected because a citation could not be verified.",
+      "round_totals": []
+    },
+    "constitutional": {
+      "scenario": {
+        "title": "The silent march (fictional)",
+        "facts": "Students organised a peaceful unarmed march. The district authority prohibited every public assembly across the city for a month. Officials cited public order but provided no specific threat assessment. Organisers offered a shorter route.",
+        "legal_question": "How should the constitutional freedoms of speech and peaceful assembly be weighed against the public order restriction and narrower alternatives?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "Constitution of India Article 19"
+        ]
+      },
+      "submissions": [
+        {
+          "label": "prosecution R1",
+          "side": "prosecution",
+          "point": "The constitutional freedoms of speech and peaceful assembly should be weighed against the public order restriction and narrower alternatives by considering the necessity for arrest and the reasons behind it, as well as the report furnished by the police officer and the Magistrate's authorization for further detention.",
+          "public_text": "The constitutional freedoms of speech and peaceful assembly should be weighed against the public order restriction and narrower alternatives by considering the necessity for arrest and the reasons behind it, as well as the report furnished by the police officer and the Magistrate's authorization for further detention.",
+          "sources": [
+            {
+              "source": "https://api.sci.gov.in/jonew/judis/41736.pdf",
+              "pdf_sha256": "c2e8904d0a464cef553df60dd5e6ef0371acf5ebcde3434e9de15a102eee1b9f",
+              "jurisdiction": "India",
+              "code": "ARNESH",
+              "case_name": "Arnesh Kumar v. State of Bihar & Anr.",
+              "document_id": "sc-arnesh",
+              "court": "Supreme Court of India",
+              "document_type": "Judgment",
+              "citation": "Criminal Appeal No. 1277 of 2014, Supreme Court of India, 2014-07-02",
+              "decision_date": "2014-07-02",
+              "year": 2014,
+              "page_start": 17,
+              "page_end": 20,
+              "chunk_id": "sc-arnesh:chunk:0",
+              "chunk_index": 0
+            }
+          ]
+        }
+      ],
+      "rounds": [],
+      "cross_speaker_reuse": [],
+      "verdict": null,
+      "status": "withheld",
+      "case_id": "50e25355-6d02-42eb-9b8c-4816489c7ed2",
+      "error": "Turn rejected because a citation could not be verified.",
+      "round_totals": []
+    }
+  }
+}

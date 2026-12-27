@@ -76,7 +76,11 @@ def test_scoring_excludes_prior_assessments_and_unrelated_passages():
     assert result.observations.count("implicit") == 2
     assert "no authority was supplied" in result.observations
     assert "tie the cited passage" in result.observations
-    for label in ("Validity 7/10", "Coherence 6/10", "Precedent 8/10", "addresses a related issue"):
+    assert result.scores.defence.precedent_support == 0
+    assert result.scores.defence.legal_validity == 4
+    for label in ("Validity 7/10", "Validity 4/10", "Precedent 8/10", "Precedent 0/10"):
+        assert result.observations.count(label) == 1
+    for label in ("Coherence 6/10", "addresses a related issue"):
         assert result.observations.count(label) == 2
 
 

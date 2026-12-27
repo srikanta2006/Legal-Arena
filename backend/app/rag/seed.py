@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[3] / "data" / "statutes"
 def load_sections():
     records = []
     hashes = {}
-    files = [ROOT / "sections.jsonl", ROOT.parent / "historical.jsonl"]
+    files = [ROOT / "sections.jsonl", ROOT.parent / "historical.jsonl", ROOT.parent / "additional.jsonl"]
     for line in (line for path in files for line in path.read_text(encoding="utf-8").splitlines()):
         row = json.loads(line)
         meta = row["metadata"]
         code = meta["code"]
-        if code not in {"BNS", "BNSS", "BSA", "IPC", "CRPC", "IEA", "ARNESH", "LALITA", "ARJUN"}:
+        if code not in {"BNS", "BNSS", "BSA", "IPC", "CRPC", "IEA", "ARNESH", "LALITA", "ARJUN", "CHAIN", "COI"}:
             raise ValueError(code)
         folder = ROOT.parent / "landmark_cases" if meta["document_type"] == "Judgment" else ROOT
         if code not in hashes:

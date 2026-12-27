@@ -5,6 +5,14 @@ LegalArena is an adversarial multi-agent AI system for automated legal reasoning
 
 ---
 
+## Shared courtroom engine
+
+The configured Groq and Ollama clients use the same evidence selection, argument checks, challenge tracking, round scoring and verdict review. Provider settings control transport and model choice. Results can differ between models. The engine is for educational simulations and requires independent review.
+
+Set `LLM_PROVIDER` in `backend/.env` to `ollama` or `groq`. Use `OLLAMA_MODEL=llama3:latest` and `GROQ_MODEL=openai/gpt-oss-120b` for separate model choices. Supply `GROQ_API_KEY` only through the environment for cloud runs. Leave `LLM_BASE_URL` unset to use provider defaults. Select local embeddings separately for offline use.
+
+From `backend`, refresh the index with `python -m app.rag.seed` using the same embedding configuration as the server. Run `python -m pytest -q tests`. To repeat the [eight-case evaluation](docs/SHARED_COURTROOM_BENCHMARK.md), start `python -m uvicorn app.main:app --host 127.0.0.1 --port 8011` and run `python benchmark_scenarios.py --output .pytest_cache/trials` in a second backend terminal. Choose a fresh output directory per run. This creates eight case records in the configured database.
+
 ## 🚀 Progress Tracking
 
 - [x] **Phase 1 — PROJECT INITIALIZATION**

@@ -2,6 +2,7 @@
 import re
 
 NAMES = {
+    "COI": "constitution of india",
     "IPC": "indian penal code",
     "CRPC": "code of criminal procedure",
     "IEA": "indian evidence act",
@@ -22,9 +23,9 @@ def references(text):
     for code, pattern in PATTERNS.items():
         for match in pattern.finditer(text):
             codes.add(code)
-            after = re.match(r"[\s.:,-]*(?:s(?:ec(?:tion)?)?\.?\s*|§\s*)?" + NUMBER,
+            after = re.match(r"[\s.:,-]*(?:s(?:ec(?:tion)?)?\.?\s*|article\s*|§\s*)?" + NUMBER,
                              text[match.end():], re.I)
-            before = re.search(r"(?:\bs(?:ec(?:tion)?)?\.?\s*|§\s*)" + NUMBER +
+            before = re.search(r"(?:\bs(?:ec(?:tion)?)?\.?\s*|article\s*|§\s*)" + NUMBER +
                                r"\s+(?:of\s+(?:the\s+)?)?$", text[:match.start()], re.I)
             if after or before:
                 sections.add((code, (after or before)[1].upper()))

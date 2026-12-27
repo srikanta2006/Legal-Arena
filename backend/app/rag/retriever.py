@@ -10,7 +10,7 @@ from app.rag.vectorstore import get_vectorstore
 
 def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
              *, applicable_laws: list[str] | None = None, hybrid: bool = True,
-             judgment_context: bool = False) -> list[Document]:
+             judgment_context: bool = False, full_context: bool = False) -> list[Document]:
     """Keep the best matching chunk per authority in similarity order."""
     if top_k == -1:
         top_k = settings.RETRIEVER_TOP_K
@@ -44,4 +44,9 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
             center = selected.get(doc.metadata.get("document_id"))
             if center is not None and 0 < abs(doc.metadata["chunk_index"] - center) <= 2:
                 results.append(doc)
+    if hybrid and full_context:
+        selected_ids = {doc.metadata.get("document_id") for doc in results}
+        present = {doc.metadata.get("chunk_id") for doc in results}
+        results.extend(doc for doc in documents if doc.metadata.get("document_id") in selected_ids
+                       and doc.metadata.get("chunk_id") not in present)
     return results

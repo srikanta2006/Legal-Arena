@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.schemas import Source
 from app.rag.citations import CitationError
-from app.services.llm import OllamaChat, ProviderLimitError, get_llm, invoke_with_backoff
+from app.services.llm import CourtroomChat, ProviderLimitError, get_llm, invoke_with_backoff
 
 
 class UnsupportedClaim(CitationError):
@@ -56,7 +56,7 @@ class LocalFinding(ReviewModel):
     passages: list[int] = Field(max_length=3)
 
 
-def _local_review(model, statements, sources, case_record):
+def _numbered_review(model, statements, sources, case_record):
     """Resolve numbered verbatim passages in code instead of asking the model to copy them."""
     passages = {}
     for key, source in sources.items():
@@ -157,8 +157,8 @@ def _review(statements, sources, case_record=None):
     }
     with tracing_context(enabled=False):
         llm = get_llm()
-        if isinstance(llm, OllamaChat):
-            return _local_review(llm, statements, sources, case_record)
+        if isinstance(llm, CourtroomChat):
+            return _numbered_review(llm, statements, sources, case_record)
         model = llm.with_structured_output(Review)
         return invoke_with_backoff(model, [SystemMessage(content=INSTRUCTIONS),
                              HumanMessage(content=json.dumps(payload, ensure_ascii=False))])

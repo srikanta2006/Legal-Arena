@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     
     LLM_PROVIDER: str = "openai"
     LLM_MODEL: str = "gpt-4o"
+    GROQ_MODEL: Optional[str] = None
+    OLLAMA_MODEL: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
     GROQ_API_KEY: Optional[str] = None
     LLM_BASE_URL: Optional[str] = None

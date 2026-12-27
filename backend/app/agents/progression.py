@@ -82,7 +82,7 @@ def progress(state, facts, gaps):
             reasons = {i: application(old) or points[i] for i, old in history.items()}
             applications[side] = compare([application(text)], reasons)[0]
         for i, public in {**history, n: text}.items():
-            if re.search(r"\n(I accept the main point|I offer it only|It only qualifies|I do not claim|I qualify my position|I cannot establish the condition|I offer a conditional|It qualifies the outcome|The passage supports a conditional)", public):
+            if re.search(r"\n(I accept the main point|I offer it only|It only qualifies|I do not claim|I qualify the argument|I qualify my position|I cannot establish the condition|I offer a conditional|It qualifies the outcome|The passage supports a conditional)", public):
                 concessions.append(f"{side.title()} R{i}")
     question = None
     stale = [side for side, item in novelty.items() if item.status in ("repeat", "similar")

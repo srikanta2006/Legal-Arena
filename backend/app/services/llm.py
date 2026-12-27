@@ -28,11 +28,25 @@ def invoke_with_backoff(chain, payload):
         raise ProviderLimitError() from None
 
 
-class OllamaChat(ChatOpenAI):
+class CourtroomChat(ChatOpenAI):
+    """Common structured contract. Only wire encoding differs by endpoint."""
+    def with_structured_output(self, schema, **kwargs):
+        return super().with_structured_output(schema, method="function_calling", **kwargs)
+
+
+class GroqChat(CourtroomChat):
+    """GPT-OSS supports native schema output. Retain tools for older Groq models."""
+    def with_structured_output(self, schema, **kwargs):
+        if self.model_name.startswith("openai/gpt-oss-"):
+            return ChatOpenAI.with_structured_output(self, schema, method="json_schema", **kwargs)
+        return super().with_structured_output(schema, **kwargs)
+
+
+class OllamaChat(CourtroomChat):
     """Use Ollama's JSON schema support, including for models without tool calling."""
 
     def with_structured_output(self, schema, **kwargs):
-        return super().with_structured_output(schema, method="json_schema", **kwargs)
+        return ChatOpenAI.with_structured_output(self, schema, method="json_schema", **kwargs)
 
 
 def get_llm():
@@ -42,7 +56,9 @@ def get_llm():
         if (parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
                 or parsed.username or parsed.query or parsed.fragment or parsed.path not in {"", "/v1"}):
             raise ValueError("Ollama requires a local HTTP endpoint")
-        model = settings.LLM_MODEL if settings.LLM_MODEL != "gpt-4o" else "llama3:latest"
+        model = settings.OLLAMA_MODEL or settings.LLM_MODEL
+        if not settings.OLLAMA_MODEL and (model == "gpt-4o" or model.startswith("openai/gpt-oss-")):
+            model = "llama3:latest"
         return OllamaChat(
             model=model, api_key="ollama", base_url=url if parsed.path else url + "/v1",
             temperature=0, timeout=180, max_retries=0,
@@ -58,13 +74,16 @@ def get_llm():
     if is_groq:
         api_key = settings.GROQ_API_KEY or settings.OPENAI_API_KEY
         base_url = settings.LLM_BASE_URL or "https://api.groq.com/openai/v1"
-        # If user left default OpenAI model name in .env, switch to top Groq model
-        model = settings.LLM_MODEL if settings.LLM_MODEL not in ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"] else "openai/gpt-oss-120b"
-        return ChatOpenAI(
+        model = settings.GROQ_MODEL or settings.LLM_MODEL
+        if not settings.GROQ_MODEL and (":" in model or model in {"gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"}):
+            model = "openai/gpt-oss-120b"
+        if urlsplit(base_url).hostname in ("localhost", "127.0.0.1", "::1"):
+            raise ValueError("Remove the Ollama LLM_BASE_URL before using Groq")
+        return GroqChat(
             model=model,
             api_key=api_key,
             base_url=base_url,
-            temperature=0.2
+            temperature=0
         )
     elif settings.LLM_PROVIDER == "openai":
         kwargs = {
@@ -74,6 +93,6 @@ def get_llm():
         }
         if settings.LLM_BASE_URL:
             kwargs["base_url"] = settings.LLM_BASE_URL
-        return ChatOpenAI(**kwargs)
+        return CourtroomChat(**kwargs)
     else:
         raise ValueError(f"Unsupported LLM Provider: {settings.LLM_PROVIDER}")
