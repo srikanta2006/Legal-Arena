@@ -119,4 +119,10 @@ def bind(state, allowed):
             rights, ("in-coi-a19", "public order, decency"))
         add("expression", "assembly restrictions", "Public order can justify reasonable restrictions imposed by law on peaceful assembly.",
             rights, ("in-coi-a19", "public order, reasonable restrictions"))
+    # Keep an expressly disputed exception attached to the general premise.
+    discovery = next((p for p in result if p.issue == "discovery"), None)
+    if discovery and "discovery" in question.lower():
+        result = [Principle(p.issue, p.rule + " " + discovery.rule,
+                            tuple(dict.fromkeys(p.sources + discovery.sources)))
+                  if p.issue in {"police confession", "custody"} else p for p in result]
     return result

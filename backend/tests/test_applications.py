@@ -48,3 +48,17 @@ def test_failed_review_cannot_be_published(monkeypatch):
     rule = Principle("access", "Access requires a key.", ("id",))
     assert court.draft_application(None, data, ["The guard appeared."], [rule], "", [])[2] is None
     assert len(attempts) == 2
+
+
+def test_expanded_repetition_and_speculative_story():
+    old = "Warehouse audit showed boxes missing, which limits the scope of the alternative explanations for the loss."
+    longer = ("The warehouse audit showing boxes missing limits the scope of alternative explanations for the loss, "
+              "which satisfies the rule that circumstances supporting conviction must be fully established.")
+    assert court.duplicate_application(longer, [old])
+    assert not court.audit(None, "The lost badge could have been a ruse to cover their tracks.",
+                           ["The badge was lost."], "Who entered?", ["Proof is required."])
+
+
+def test_discovery_cannot_be_disposed_of_by_magistrate_absence_alone():
+    assert not court.audit(None, "The confession is barred under the discovery exception because no magistrate attended.",
+                           ["No magistrate attended."], "What may be proved?", ["A limited discovery rule applies."])

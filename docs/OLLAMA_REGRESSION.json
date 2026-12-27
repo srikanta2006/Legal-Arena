@@ -1,0 +1,1605 @@
+{
+  "manifest_sha256": "f3ea8926fa8e98d408117318182be41632bafeb513a2d68459244e78c77d426d",
+  "cosine_threshold": 0.84,
+  "cases": {
+    "custody": {
+      "title": "Fictional record 2",
+      "facts": "A detainee confessed to a constable and described where a missing seal lay buried. Acting only on that information, officers unearthed the seal for the first time. No magistrate attended.",
+      "legal_question": "Can the prosecution prove this police confession using the discovery exception?",
+      "jurisdiction": "India",
+      "applicable_laws": [
+        "IEA Section 25",
+        "IEA Section 26",
+        "IEA Section 27"
+      ]
+    },
+    "proof": {
+      "title": "Fictional record 4",
+      "facts": "A warehouse audit showed boxes missing. A badge assigned to the accused was used that night. The badge had been reported lost a week earlier. No camera recorded the entrant.",
+      "legal_question": "Does the circumstantial evidence exclude alternative explanations for the loss?",
+      "jurisdiction": "India",
+      "applicable_laws": [
+        "IEA Section 101",
+        "IEA Section 106"
+      ]
+    }
+  },
+  "before": {
+    "totals": {
+      "completed": 2,
+      "rounds": 6,
+      "submissions": 12,
+      "sourced": 12,
+      "applications": 5,
+      "replies": 8,
+      "applied_replies": 3,
+      "application_pairs": 6,
+      "similar_pairs": 0,
+      "repeated_openings": 1
+    },
+    "trials": {
+      "custody": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 1,
+          "replies": 4,
+          "applied_replies": 0,
+          "application_pairs": 0,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 1
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule.",
+              "public_text": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule.\n\nMy submission is limited to custody. My factual basis — No magistrate attended.",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s26",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 26",
+                  "section": "26",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s26:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "A confession made to a police officer cannot be proved against an accused as a whole.",
+              "public_text": "A confession made to a police officer cannot be proved against an accused as a whole.\n\nI rely on this fact. My factual basis — Record fact 3.\nApplication — The prosecution cannot prove the police confession using the discovery exception because no magistrate attended, which satisfies the rule that a custodial confession is barred against its maker unless made in the immediate presence of a magistrate.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+              "public_text": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nI cannot establish every condition for discovery from this fact. My factual basis — Acting only on that information, officers unearthed the seal for the first time.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "I revisit police confession using record fact 1.",
+              "public_text": "I revisit police confession using record fact 1.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI limit my submission to police confession. My factual basis — A detainee confessed to a constable and described where a missing seal lay buried.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "I have no additional authority on police confession.",
+              "public_text": "I have no additional authority on police confession.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nThis is the evidence I rely on for police confession. My factual basis — Record fact 1.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "I have no additional authority on police confession.",
+              "public_text": "I have no additional authority on police confession.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nI leave the factual dispute about police confession open. My factual basis — Record fact 1.",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which condition is still unproved and what evidence bears on it?"
+              },
+              "observations": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening, application opening.\n\nProsecution — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. Submission assessed against the record — No magistrate attended. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A confession made to a police officer cannot be proved against an accused as a whole. Submission assessed against the record — No magistrate attended. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 7,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.351,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.566,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — No magistrate attended. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Acting only on that information, officers unearthed the seal for the first time. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I revisit police confession using record fact 1. Answer to Prosecution R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 7,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.433,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.631,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — I have no additional authority on police confession. Answer to Defence R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I have no additional authority on police confession. Answer to Prosecution R3 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — A detainee confessed to a constable and described where a missing seal lay buried. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            }
+          ],
+          "cross_speaker_reuse": [
+            [
+              "prosecution R3",
+              "defence R3"
+            ]
+          ],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening, application opening.\n\nProsecution — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. Submission assessed against the record — No magistrate attended. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A confession made to a police officer cannot be proved against an accused as a whole. Submission assessed against the record — No magistrate attended. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — No magistrate attended. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — Acting only on that information, officers unearthed the seal for the first time. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I revisit police confession using record fact 1. Answer to Prosecution R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — I have no additional authority on police confession. Answer to Defence R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I have no additional authority on police confession. Answer to Prosecution R3 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The point concerns a related issue. It leaves the effect of this fact unresolved. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — A detainee confessed to a constable and described where a missing seal lay buried. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              }
+            ],
+            "decisive_round": 1,
+            "verdict": "The prosecution cannot prove the police confession using the discovery exception because no magistrate attended, which satisfies the rule that a custodial confession is barred against its maker unless made in the immediate presence of a magistrate.",
+            "legal_reasoning": "A confession made to a police officer cannot be proved against an accused as a whole. A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+            "strongest_prosecution": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule.\n\nMy submission is limited to custody. My factual basis — No magistrate attended.",
+            "strongest_defence": "A confession made to a police officer cannot be proved against an accused as a whole.\n\nI rely on this fact. My factual basis — Record fact 3.\nApplication — The prosecution cannot prove the police confession using the discovery exception because no magistrate attended, which satisfies the rule that a custodial confession is barred against its maker unless made in the immediate presence of a magistrate.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+            "key_authorities": [
+              "Indian Evidence Act, 1872, section 25",
+              "Indian Evidence Act, 1872, section 26",
+              "Indian Evidence Act, 1872, section 27"
+            ],
+            "decisive_issue": "Can the prosecution prove this police confession using the discovery exception?",
+            "what_turned_the_case": "The prosecution cannot prove the police confession using the discovery exception because no magistrate attended, which satisfies the rule that a custodial confession is barred against its maker unless made in the immediate presence of a magistrate. Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening, application opening.\n\nProsecution — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. Submission assessed against the record — No magistrate attended. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A confession made to a police officer cannot be proved against an accused as a whole. Submission assessed against the record — No magistrate attended. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          "status": "completed",
+          "case_id": "d8bbede0-fbbe-4048-b695-45e11561e87a",
+          "round_totals": [
+            {
+              "prosecution": 26,
+              "defence": 25
+            },
+            {
+              "prosecution": 23,
+              "defence": 25
+            },
+            {
+              "prosecution": 23,
+              "defence": 25
+            }
+          ]
+        }
+      },
+      "proof": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 4,
+          "replies": 4,
+          "applied_replies": 3,
+          "application_pairs": 6,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 0
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.",
+              "public_text": "Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.\n\nMy submission is limited to alternatives. My factual basis — A warehouse audit showed boxes missing.",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "A party seeking judgment on facts it asserts bears the burden of proving them.",
+              "public_text": "A party seeking judgment on facts it asserts bears the burden of proving them.\n\nI rely on this fact. My factual basis — Record fact 1.\nApplication — The circumstantial evidence does not fully establish the loss, as the audit only shows missing boxes, not the accused's involvement.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s101",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 101",
+                  "section": "101",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 45,
+                  "page_end": 46,
+                  "chunk_id": "in-iea-s101:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence.",
+              "public_text": "Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nI cannot establish every condition for complete chain from this fact. My factual basis — A badge assigned to the accused was used that night.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "A person bears the burden of proving a fact especially within that person's knowledge.",
+              "public_text": "A person bears the burden of proving a fact especially within that person's knowledge.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 1.\nApplication — warehouse audit showed boxes missing, which limits the scope of the alternative explanations for the loss.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s106",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 106",
+                  "section": "106",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 47,
+                  "page_end": 47,
+                  "chunk_id": "in-iea-s106:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "I revisit complete chain using record fact 1.",
+              "public_text": "I revisit complete chain using record fact 1.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nI rely on this fact. My factual basis — Record fact 1.\nApplication — The warehouse audit showing boxes missing limits the scope of alternative explanations for the loss, which satisfies the rule that circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "I revisit alternatives using record fact 3.",
+              "public_text": "I revisit alternatives using record fact 3.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nI rely on this fact. My factual basis — The badge had been reported lost a week earlier.\nApplication — The fact that the badge had been reported lost a week earlier limits the scope of alternative explanations for the loss, as it suggests the accused may have been the one who reported the badge lost, which could have been a ruse to cover their tracks.",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which condition is still unproved and what evidence bears on it?"
+              },
+              "observations": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening, application opening.\n\nProsecution — Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. Submission assessed against the record — A warehouse audit showed boxes missing. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — A party seeking judgment on facts it asserts bears the burden of proving them. Submission assessed against the record — A warehouse audit showed boxes missing. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.709,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.67,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.617,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Answer to Defence R1 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — A badge assigned to the accused was used that night. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A person bears the burden of proving a fact especially within that person's knowledge. Answer to Prosecution R2 assessed against the record — A badge assigned to the accused was used that night. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — A warehouse audit showed boxes missing. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 8,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.459,
+                    "prior_round": 2
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.259,
+                    "prior_round": 2
+                  }
+                },
+                "applications": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.654,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.535,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 2, application distinct. Defence — distinct relative to round 2, application distinct.\n\nProsecution — I revisit complete chain using record fact 1. Answer to Defence R2 assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I revisit alternatives using record fact 3. Answer to Prosecution R3 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            }
+          ],
+          "cross_speaker_reuse": [],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening, application opening.\n\nProsecution — Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. Submission assessed against the record — A warehouse audit showed boxes missing. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — A party seeking judgment on facts it asserts bears the burden of proving them. Submission assessed against the record — A warehouse audit showed boxes missing. This fact supports the application argued by counsel. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Answer to Defence R1 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. The reply relies on a different fact — A badge assigned to the accused was used that night. Explain how the two connect. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A person bears the burden of proving a fact especially within that person's knowledge. Answer to Prosecution R2 assessed against the record — A badge assigned to the accused was used that night. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. The reply relies on a different fact — A warehouse audit showed boxes missing. Explain how the two connect. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 2, application distinct. Defence — distinct relative to round 2, application distinct.\n\nProsecution — I revisit complete chain using record fact 1. Answer to Defence R2 assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I revisit alternatives using record fact 3. Answer to Prosecution R3 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              }
+            ],
+            "decisive_round": 3,
+            "verdict": "The circumstantial evidence does not fully exclude alternative explanations for the loss, as the reported lost badge and lack of camera recording create reasonable grounds consistent with innocence.",
+            "legal_reasoning": "A party seeking judgment on facts it asserts bears the burden of proving them. Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. A person bears the burden of proving a fact especially within that person's knowledge.",
+            "strongest_prosecution": "Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.\n\nMy submission is limited to alternatives. My factual basis — A warehouse audit showed boxes missing.",
+            "strongest_defence": "A person bears the burden of proving a fact especially within that person's knowledge.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 1.\nApplication — warehouse audit showed boxes missing, which limits the scope of the alternative explanations for the loss.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+            "key_authorities": [
+              "Indian Evidence Act, 1872, section 101",
+              "Baldev Singh v. State of Haryana (Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01)",
+              "Indian Evidence Act, 1872, section 106"
+            ],
+            "decisive_issue": "Does the circumstantial evidence exclude alternative explanations for the loss?",
+            "what_turned_the_case": "The circumstantial evidence does not fully exclude alternative explanations for the loss, as the reported lost badge and lack of camera recording create reasonable grounds consistent with innocence. Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 2, application distinct. Defence — distinct relative to round 2, application distinct.\n\nProsecution — I revisit complete chain using record fact 1. Answer to Defence R2 assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I revisit alternatives using record fact 3. Answer to Prosecution R3 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          "status": "completed",
+          "case_id": "783129cb-f2c7-4f6f-8e8e-4b236c536767",
+          "round_totals": [
+            {
+              "prosecution": 25,
+              "defence": 26
+            },
+            {
+              "prosecution": 24,
+              "defence": 25
+            },
+            {
+              "prosecution": 26,
+              "defence": 23
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "totals": {
+      "completed": 2,
+      "rounds": 6,
+      "submissions": 12,
+      "sourced": 12,
+      "applications": 3,
+      "replies": 8,
+      "applied_replies": 3,
+      "application_pairs": 1,
+      "similar_pairs": 0,
+      "repeated_openings": 0
+    },
+    "trials": {
+      "custody": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 2,
+          "replies": 4,
+          "applied_replies": 2,
+          "application_pairs": 1,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 0
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+              "public_text": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nMy submission is limited to police confession. My factual basis — Acting only on that information, officers unearthed the seal for the first time.",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+              "public_text": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nMy submission is limited to custody. My factual basis — Record fact 2.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s26",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 26",
+                  "section": "26",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s26:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+              "public_text": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nI cannot establish every condition for discovery from this fact. My factual basis — Record fact 2.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "I apply police confession to record fact 2.",
+              "public_text": "I apply police confession to record fact 2.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 2.\nApplication — limits the scope of the discovery exception, as the officers' actions were directly related to the information supplied by the detainee.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "I apply police confession to record fact 1.",
+              "public_text": "I apply police confession to record fact 1.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nI qualify the argument. My factual basis — A detainee confessed to a constable and described where a missing seal lay buried.\nApplication — The record affirmatively establishes that the confession cannot be used as a whole, but only the information distinctly related to the discovered fact (the location of the missing seal) may be proved under the discovery exception.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "I cannot advance police confession beyond record fact 2.",
+              "public_text": "I cannot advance police confession beyond record fact 2.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nI leave the factual dispute about police confession open. My factual basis — Record fact 2.",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s25",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 25",
+                  "section": "25",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s25:chunk:0",
+                  "chunk_index": 0
+                },
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s27",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 27",
+                  "section": "27",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 21,
+                  "page_end": 21,
+                  "chunk_id": "in-iea-s27:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which condition is still unproved and what evidence bears on it?"
+              },
+              "observations": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening.\n\nProsecution — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — No magistrate attended. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "review",
+                    "similarity": 0.858,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.52,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.498,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Evidence gaps — 1. Prosecution — review relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I apply police confession to record fact 2. Answer to Prosecution R2 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [
+                  "Prosecution R3"
+                ],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.624,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.82,
+                    "prior_round": 2
+                  }
+                },
+                "applications": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.692,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Evidence gaps — 1. Qualified positions — Prosecution R3. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 2.\n\nProsecution — I apply police confession to record fact 1. Answer to Defence R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I cannot advance police confession beyond record fact 2. Answer to Prosecution R3 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            }
+          ],
+          "cross_speaker_reuse": [],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening.\n\nProsecution — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — No magistrate attended. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Evidence gaps — 1. Prosecution — review relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — I apply police confession to record fact 2. Answer to Prosecution R2 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Evidence gaps — 1. Qualified positions — Prosecution R3. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 2.\n\nProsecution — I apply police confession to record fact 1. Answer to Defence R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I cannot advance police confession beyond record fact 2. Answer to Prosecution R3 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              }
+            ],
+            "decisive_round": 3,
+            "verdict": "The prosecution cannot prove the police confession using the discovery exception, as the confession cannot be used as a whole, but only the information distinctly related to the discovered fact (the location of the missing seal) may be proved under the discovery exception.",
+            "legal_reasoning": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+            "strongest_prosecution": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nMy submission is limited to police confession. My factual basis — Acting only on that information, officers unearthed the seal for the first time.",
+            "strongest_defence": "I apply police confession to record fact 2.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 2.\nApplication — limits the scope of the discovery exception, as the officers' actions were directly related to the information supplied by the detainee.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+            "key_authorities": [
+              "Indian Evidence Act, 1872, section 25",
+              "Indian Evidence Act, 1872, section 27",
+              "Indian Evidence Act, 1872, section 26"
+            ],
+            "decisive_issue": "Can the prosecution prove this police confession using the discovery exception?",
+            "what_turned_the_case": "The prosecution cannot prove the police confession using the discovery exception, as the confession cannot be used as a whole, but only the information distinctly related to the discovered fact (the location of the missing seal) may be proved under the discovery exception. Remaining dispute and consequences. Evidence gaps — 1. Qualified positions — Prosecution R3. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 2.\n\nProsecution — I apply police confession to record fact 1. Answer to Defence R2 assessed against the record — A detainee confessed to a constable and described where a missing seal lay buried. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I cannot advance police confession beyond record fact 2. Answer to Prosecution R3 assessed against the record — Acting only on that information, officers unearthed the seal for the first time. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+          },
+          "status": "completed",
+          "case_id": "f2dd0d12-83b3-4d92-9a15-f34ce7c65416",
+          "round_totals": [
+            {
+              "prosecution": 26,
+              "defence": 25
+            },
+            {
+              "prosecution": 23,
+              "defence": 26
+            },
+            {
+              "prosecution": 26,
+              "defence": 22
+            }
+          ]
+        }
+      },
+      "proof": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 1,
+          "replies": 4,
+          "applied_replies": 1,
+          "application_pairs": 0,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 0
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.",
+              "public_text": "Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence.\n\nMy submission is limited to alternatives. My factual basis — A warehouse audit showed boxes missing.",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "A party seeking judgment on facts it asserts bears the burden of proving them.",
+              "public_text": "A party seeking judgment on facts it asserts bears the burden of proving them.\n\nMy submission is limited to burden. My factual basis — A badge assigned to the accused was used that night.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s101",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 101",
+                  "section": "101",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 45,
+                  "page_end": 46,
+                  "chunk_id": "in-iea-s101:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence.",
+              "public_text": "Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nI cannot establish every condition for complete chain from this fact. My factual basis — The badge had been reported lost a week earlier.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "A person bears the burden of proving a fact especially within that person's knowledge.",
+              "public_text": "A person bears the burden of proving a fact especially within that person's knowledge.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 2.\nApplication — limits the scope of the prosecution's point, as the badge's reported loss a week earlier raises a reasonable ground consistent with innocence, which the prosecution must address.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                  "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                  "jurisdiction": "India",
+                  "code": "IEA",
+                  "document_id": "in-iea-s106",
+                  "case_name": "Indian Evidence Act, 1872",
+                  "citation": "Indian Evidence Act, 1872, section 106",
+                  "section": "106",
+                  "year": 1872,
+                  "act_number": 1,
+                  "document_type": "Statute",
+                  "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                  "page_start": 47,
+                  "page_end": 47,
+                  "chunk_id": "in-iea-s106:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "I cannot advance complete chain beyond record fact 4.",
+              "public_text": "I cannot advance complete chain beyond record fact 4.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nThis is the evidence I rely on for complete chain. My factual basis — No camera recorded the entrant.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "I cannot advance alternatives beyond record fact 1.",
+              "public_text": "I cannot advance alternatives beyond record fact 1.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nI leave the factual dispute about alternatives open. My factual basis — Record fact 1.",
+              "sources": [
+                {
+                  "source": "https://api.sci.gov.in/jonew/judis/33193.pdf",
+                  "pdf_sha256": "f807ed867f34c2203377dab6fcc976879ac5df721995474ff3dfe26652edfc7d",
+                  "jurisdiction": "India",
+                  "code": "CHAIN",
+                  "document_id": "sc-chain",
+                  "case_name": "Baldev Singh v. State of Haryana",
+                  "court": "Supreme Court of India",
+                  "document_type": "Judgment",
+                  "citation": "Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01",
+                  "year": 2008,
+                  "decision_date": "2008-12-01",
+                  "page_start": 8,
+                  "page_end": 9,
+                  "chunk_id": "sc-chain:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 8,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which condition is still unproved and what evidence bears on it?"
+              },
+              "observations": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening.\n\nProsecution — Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. Submission assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A party seeking judgment on facts it asserts bears the burden of proving them. Submission assessed against the record — A badge assigned to the accused was used that night. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 8,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.709,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.67,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.299,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Answer to Defence R1 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — A person bears the burden of proving a fact especially within that person's knowledge. Answer to Prosecution R2 assessed against the record — A badge assigned to the accused was used that night. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 9
+                },
+                "defence": {
+                  "legal_validity": 8,
+                  "logical_coherence": 7,
+                  "precedent_support": 8
+                }
+              },
+              "issues": {
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.377,
+                    "prior_round": 2
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.28,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [
+                  1
+                ],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1.\n\nProsecution — I cannot advance complete chain beyond record fact 4. Answer to Defence R2 assessed against the record — No camera recorded the entrant. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I cannot advance alternatives beyond record fact 1. Answer to Prosecution R3 assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+            }
+          ],
+          "cross_speaker_reuse": [],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Evidence gaps — 1. Prosecution — opening. Defence — opening.\n\nProsecution — Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. Submission assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — A party seeking judgment on facts it asserts bears the burden of proving them. Submission assessed against the record — A badge assigned to the accused was used that night. The point concerns a related issue. It leaves the effect of this fact unresolved. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Answer to Defence R1 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — A person bears the burden of proving a fact especially within that person's knowledge. Answer to Prosecution R2 assessed against the record — A badge assigned to the accused was used that night. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Evidence gaps — 1. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1.\n\nProsecution — I cannot advance complete chain beyond record fact 4. Answer to Defence R2 assessed against the record — No camera recorded the entrant. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — I cannot advance alternatives beyond record fact 1. Answer to Prosecution R3 assessed against the record — A warehouse audit showed boxes missing. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts."
+              }
+            ],
+            "decisive_round": 2,
+            "verdict": "The circumstantial evidence does not exclude alternative explanations for the loss, as the reported loss of the badge a week earlier raises a reasonable ground consistent with innocence, and the prosecution has not addressed this point.",
+            "legal_reasoning": "A party seeking judgment on facts it asserts bears the burden of proving them. Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Circumstances supporting conviction must be fully established and exclude alternative explanations consistent with innocence. A person bears the burden of proving a fact especially within that person's knowledge.",
+            "strongest_prosecution": "Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nI cannot establish every condition for complete chain from this fact. My factual basis — The badge had been reported lost a week earlier.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+            "strongest_defence": "A person bears the burden of proving a fact especially within that person's knowledge.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nI rely on this fact. My factual basis — Record fact 2.\nApplication — limits the scope of the prosecution's point, as the badge's reported loss a week earlier raises a reasonable ground consistent with innocence, which the prosecution must address.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+            "key_authorities": [
+              "Indian Evidence Act, 1872, section 101",
+              "Baldev Singh v. State of Haryana (Criminal Appeal No. 320 of 2007, Supreme Court of India, 2008-12-01)",
+              "Indian Evidence Act, 1872, section 106"
+            ],
+            "decisive_issue": "Does the circumstantial evidence exclude alternative explanations for the loss?",
+            "what_turned_the_case": "The circumstantial evidence does not exclude alternative explanations for the loss, as the reported loss of the badge a week earlier raises a reasonable ground consistent with innocence, and the prosecution has not addressed this point. Factual application and exceptions. Evidence gaps — 1. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Circumstantial evidence must form a complete chain excluding reasonable grounds consistent with innocence. Answer to Defence R1 assessed against the record — The badge had been reported lost a week earlier. The stated condition needs to be distinguished from the fact assumed here. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 7/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — A person bears the burden of proving a fact especially within that person's knowledge. Answer to Prosecution R2 assessed against the record — A badge assigned to the accused was used that night. The stated condition needs to be distinguished from the fact assumed here. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          },
+          "status": "completed",
+          "case_id": "e5d8b821-d9d0-4cda-9e3e-51cc07a7c1c5",
+          "round_totals": [
+            {
+              "prosecution": 26,
+              "defence": 23
+            },
+            {
+              "prosecution": 23,
+              "defence": 26
+            },
+            {
+              "prosecution": 24,
+              "defence": 23
+            }
+          ]
+        }
+      }
+    }
+  }
+}

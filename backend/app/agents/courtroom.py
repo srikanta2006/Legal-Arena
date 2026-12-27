@@ -63,6 +63,12 @@ def fact_index(number, facts):
 
 def audit(model, text, facts, question, rules):
     """No model-created law, mixed citations or invented facts in an application."""
+    if re.search(r"\b(?:could|might|may|would) have been\b|\b(?:perhaps|presumably|speculate|possibly)\b", text, re.I):
+        return False
+    if ("confession" in text.lower() and "magistrate" in text.lower()
+            and any("discovery" in rule.lower() for rule in rules)
+            and not re.search(r"\b(?:distinctly|portion|part|limited|only|except|subject to)\b", text, re.I)):
+        return False
     if (unsupported_inference(text, facts) or not 5 <= len(text.split()) <= 55 or not re.fullmatch(r"[^?!\n.]+\.?", text)
             or not set(tokens(text)).intersection(tokens(" ".join(facts)))
             or repeated(text, rules + facts)):
@@ -132,7 +138,9 @@ def choose_pool(rules, previous):
     if not fresh:
         revisited = [rule for rule in rules if not any(
             rule.issue in old and old != rule.rule for old in previous)]
-        return revisited or rules
+        # Prefer the least revisited issue once all distinct rules have been heard.
+        counts = [sum(r.issue in old for old in previous if old != r.rule) for r in rules]
+        return revisited or [r for r, count in zip(rules, counts) if count == min(counts)]
     scored = compare([r.rule for r in fresh], dict(enumerate(previous, 1)))
     return [r for r, score in zip(fresh, scored) if score.status == "distinct"] or fresh
 
@@ -146,6 +154,13 @@ def duplicate_application(text, earlier):
     peers = [old for old in earlier if bool(re.search(negative, old, re.I)) == polarity]
     if not peers:
         return False
+    # Detect a recycled clause even when extra boilerplate dilutes whole-sentence similarity.
+    words = set(tokens(text))
+    for peer in peers:
+        old = set(tokens(peer))
+        shorter = min(len(words), len(old))
+        if shorter >= 7 and len(words & old) / shorter >= .88:
+            return True
     if repeated(text, peers):
         return True
     return compare([text], dict(enumerate(peers, 1)))[0].status in {"repeat", "similar"}
@@ -173,6 +188,8 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
             plea = None
         i = fact_index(plea.issue, pool) if plea else None
         j = fact_index(plea.fact, facts) if plea else None
+        if attempt and (plea is None or plea.issue not in request["rules"] or plea.fact not in request["facts"]):
+            break
         if i is not None:
             chosen = pool[i]
         if j is not None:
@@ -189,8 +206,17 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
                     return chosen, fact, plea
                 feedback = "Narrow the inference. Explain what this fact proves or leaves unproved under this rule."
         if not attempt:
-            suggested = relevant_fact(facts, chosen.rule, prior_facts + [fact])
-            request = {**data, "revision": feedback, "suggested_fact": suggested + 1}
+            unused = [f for f in facts if f not in prior_facts and f != fact]
+            choices = unused or facts
+            focus = choices[relevant_fact(choices, chosen.rule, prior_facts + [fact])]
+            suggested = facts.index(focus) + 1
+            request = {"revision": feedback, "side": data["side"],
+                       "question": pending or data["question"], "case_question": data["question"],
+                       "facts": {suggested: focus}, "rules": {pool.index(chosen) + 1: chosen.rule},
+                       "earlier_applications": data["earlier_applications"]}
+            instruction = ("Use the sole numbered fact and rule. Copy their numbers exactly. " + role +
+                           " Explain one consequence or limitation in a single sentence beginning with a concrete "
+                           "detail from this fact. Do not speculate or supply missing facts. No citations.")
     return chosen, facts[relevant_fact(facts, chosen.rule, prior_facts)], None
 
 
@@ -231,9 +257,10 @@ def public_turn(model, state, side, retrieve):
         keys = list(chosen.sources)
         point = chosen.rule
         if point in previous:
-            point = f"I revisit {chosen.issue} using record fact {facts.index(fact) + 1}."
-            if point in previous:
-                point = f"I have no additional authority on {chosen.issue}."
+            point = (f"I apply {chosen.issue} to record fact {facts.index(fact) + 1}." if plea else
+                     f"I cannot advance {chosen.issue} beyond record fact {facts.index(fact) + 1}.")
+            if not plea and point in previous:
+                point = f"I leave {chosen.issue} unresolved on the existing evidence."
         if plea:
             reason = plea.application.strip()
             stance = {"supports": "I rely on this fact.", "limits": "I qualify the argument.",
