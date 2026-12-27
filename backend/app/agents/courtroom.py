@@ -3,6 +3,7 @@ import json
 import re
 from typing import Literal
 
+from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ValidationError
 
@@ -75,7 +76,7 @@ def audit(model, text, facts, question, rules):
             "A restatement without a concrete factual inference does not answer the question.",
             dict(facts=facts, issue=question, rules=rules, application=text))
         return verdict.supported and verdict.answers_question and not verdict.assumes_missing_fact
-    except (CitationError, ValidationError):
+    except (CitationError, ValidationError, OutputParserException):
         return False
 
 
@@ -136,6 +137,63 @@ def choose_pool(rules, previous):
     return [r for r, score in zip(fresh, scored) if score.status == "distinct"] or fresh
 
 
+def duplicate_application(text, earlier):
+    """Compare with both advocates' public explanations. Let the audit check reversals."""
+    if not earlier:
+        return False
+    negative = r"\b(?:no|not|never|without|cannot)\b"
+    polarity = bool(re.search(negative, text, re.I))
+    peers = [old for old in earlier if bool(re.search(negative, old, re.I)) == polarity]
+    if not peers:
+        return False
+    if repeated(text, peers):
+        return True
+    return compare([text], dict(enumerate(peers, 1)))[0].status in {"repeat", "similar"}
+
+
+def draft_application(model, data, facts, pool, pending, prior_facts):
+    """Two private attempts. Publish only the exact rule and fact reviewed together."""
+    role = ("Show what the record affirmatively establishes and concede missing conditions."
+            if data["side"] == "prosecution" else
+            "Test the opponent's inference against an exception, alternative explanation or missing condition.")
+    instruction = (
+        "Select issue and fact by number. " + role +
+        " Write one sentence of 15 to 35 words. Name the concrete event and explain why it "
+        "satisfies or limits the selected rule. Answer the opponent's last question directly. "
+        "Advance a different inference from earlier applications. Do not add citations, labels, "
+        "invented facts or assumed guilt. Keep disputed facts conditional."
+    )
+    request = data
+    chosen = pool[0]
+    fact = facts[relevant_fact(facts, chosen.rule, prior_facts)]
+    for attempt in range(2):
+        try:
+            plea = ask(model, Plea, instruction, request)
+        except (ValidationError, OutputParserException):
+            plea = None
+        i = fact_index(plea.issue, pool) if plea else None
+        j = fact_index(plea.fact, facts) if plea else None
+        if i is not None:
+            chosen = pool[i]
+        if j is not None:
+            fact = facts[j]
+        text = plea.application.strip() if plea else ""
+        feedback = "Use valid numbered choices and include concrete words from the selected fact."
+        if i is not None and j is not None and set(tokens(text)) & set(tokens(fact)):
+            if duplicate_application(text, data["earlier_applications"]) or repeated(text, data["prior_points"]):
+                feedback = "That inference was already covered. Explain a distinct consequence or limitation."
+            else:
+                issue = {"question": data["question"], "selected_fact": fact,
+                         "answer_this": pending or data["question"]}
+                if audit(model, text, facts, issue, [chosen.rule]):
+                    return chosen, fact, plea
+                feedback = "Narrow the inference. Explain what this fact proves or leaves unproved under this rule."
+        if not attempt:
+            suggested = relevant_fact(facts, chosen.rule, prior_facts + [fact])
+            request = {**data, "revision": feedback, "suggested_fact": suggested + 1}
+    return chosen, facts[relevant_fact(facts, chosen.rule, prior_facts)], None
+
+
 def public_turn(model, state, side, retrieve):
     other = "defence" if side == "prosecution" else "prosecution"
     n, limit = state.get("round_number", 1), state.get("max_rounds", 3)
@@ -167,45 +225,19 @@ def public_turn(model, state, side, retrieve):
     prior_facts.extend(f for f in facts if " My factual basis — " + f in target)
     data["unresolved_evidence"] = record_limits(facts)
     data["unused_fact_numbers"] = [i for i, f in enumerate(facts, 1) if f not in prior_facts]
-    plea = None
-    if pool:
-        try:
-            plea = ask(model, Plea,
-                "Pick a numbered rule (issue) and a numbered fact (fact) from the given lists. "
-                "Write one short sentence directly answering the last challenge, or opening the argument. Prefer a new material fact. A lack of evidence is not proof of the opposite. "
-                "Explain how that specific fact changes the inference under only that rule. "
-                "Advance the open issue. Do not repeat a prior argument. Concede adverse facts. "
-                "Do not add law, citations, allegations or speculate. Keep contested facts conditional.",
-                data)
-        except ValidationError:
-            pass
-
     keys, reason, fact, stance = [], "", "", ""
     if pool:
-        index = fact_index(plea.issue, pool) if plea else None
-        chosen = pool[index if index is not None else 0]
+        chosen, fact, plea = draft_application(model, data, facts, pool, pending, prior_facts)
         keys = list(chosen.sources)
         point = chosen.rule
-        fact_no = fact_index(plea.fact, facts) if plea else None
-        if fact_no is None:
-            fact_no = relevant_fact(facts, point, prior_facts)
-        fact = facts[fact_no]
         if point in previous:
-            focused = relevant_fact(facts, point, prior_facts)
-            label = "The qualification I rely on" if side == "defence" else "The inference to examine"
-            point = f"{label} concerns {chosen.issue} in light of record fact {focused + 1}."
+            point = f"I revisit {chosen.issue} using record fact {facts.index(fact) + 1}."
             if point in previous:
-                point = f"I have no additional evidence on {chosen.issue}."
-            fact_no = focused
-            fact = facts[fact_no]
+                point = f"I have no additional authority on {chosen.issue}."
         if plea:
+            reason = plea.application.strip()
             stance = {"supports": "I rely on this fact.", "limits": "I qualify the argument.",
                       "unresolved": "I leave that point open."}[plea.position]
-        if (plea and index is not None and not state.get("facts_only")
-                and not repeated(plea.application, data["earlier_applications"] + previous)
-                and set(tokens(plea.application)) & set(tokens(fact))
-                and audit(model, plea.application.strip(), facts, pending or question, [chosen.rule])):
-            reason = plea.application.strip()
         if not reason:
             kind = pending.splitlines()[0].split(" — ")[-1] if pending else "opening"
             stance = {
@@ -214,9 +246,6 @@ def public_turn(model, state, side, retrieve):
                 "evidence": f"This is the evidence I rely on for {chosen.issue}.",
                 "conflict": f"I leave the factual dispute about {chosen.issue} open.",
             }.get(kind, f"My submission is limited to {chosen.issue}.")
-        elif repeated(reason, earlier):
-            reason = ""
-            stance = f"I have no new support for the point about {chosen.issue}."
     elif state.get("facts_only"):
         point = "I restrict this submission to the record."
         fact = facts[relevant_fact(facts, question, prior_facts)]
