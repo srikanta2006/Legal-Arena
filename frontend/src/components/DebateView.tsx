@@ -113,7 +113,7 @@ export default function DebateView({trial,changeCase,moot}:{trial:Case|null;chan
       <div className="brand"><Icon name="scales"/>LegalArena</div>
       <h1 title={info.title}>{info.title}</h1>
       <div className="controls">
-        <span className="mode">{session?"You · "+session.side:trial?"Educational simulation":"Sample trial"}</span>
+        <span className="mode">{session?session.level+" · "+session.side:trial?"Educational simulation":"Sample trial"}</span>
         <span className="round">{verdict?"Verdict":"Round "+round+" of 3"}</span>
         <button className="desktop" aria-label={immersive?"Show analytical mode":"Enter immersive mode"} title={immersive?"Analytical mode":"Immersive mode"} onClick={()=>{setLeft(immersive);setRight(immersive);}}><Icon name={immersive?"shrink":"expand"}/></button>
       </div>

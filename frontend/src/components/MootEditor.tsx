@@ -1,9 +1,11 @@
 import {useState} from "react";
 import type {Moot,Session} from "./moot";
+import {argument,BriefEditor,Counsel,Learning} from "./Advocacy";
 
 export function Report({session:s}:{session:Session}){
   const marks=s.history.map(r=>r.evaluation.scores[s.side]);
   return <section className="performance">
+    <Learning session={s}/>
     <h3>Your {s.side} score · {marks.reduce((sum,m)=>sum+m.legal_validity+m.logical_coherence+m.precedent_support,0)} / 90</h3>
     {marks.map((m,i)=><details key={i}><summary>Round {i+1} · Validity {m.legal_validity} · Coherence {m.logical_coherence} · Precedent {m.precedent_support}</summary>
       <p>{s.history[i].evaluation.observations}</p></details>)}
@@ -15,20 +17,26 @@ export default function MootEditor({moot,close}:{moot:Moot;close:()=>void}){
   const s=moot.ticket!.session;
   const [search,setSearch]=useState("");
   const [choice,choose]=useState("");
+  const [words,setWords]=useState(0);
   const rule=s.authorities[Number(choice)-1];
   const previous=s.history.at(-1);
   const opponent=s.side==="defence"?s.current[0]?.argument:previous?.defence_argument;
   async function send(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
-    const fields=Object.fromEntries(new FormData(e.currentTarget));
-    if(await moot.submit({...fields,premise:Number(fields.premise),authority:Number(choice)||null}))close();
+    if(await moot.submit(argument(e.currentTarget,s,choice)))close();
   }
-  return <form className="registration moot" onSubmit={send}>
-    <h3>Round {s.history.length+1} · You represent the {s.side}</h3>
+  return <form className="registration moot" onSubmit={send} onInput={e=>{
+    if(s.level==="expert")return;
+    const data=new FormData(e.currentTarget);
+    setWords([data.get("application"),data.get("conclusion")].join(" ").trim().split(/\s+/).filter(Boolean).length);
+  }}>
+    <h3>{s.level.toUpperCase()} · Round {s.history.length+1} · You represent the {s.side}</h3>
     <p>{s.case.legal_question}</p>
     {opponent&&<details open><summary>Opposing argument</summary><p>{opponent}</p></details>}
     {previous&&<details><summary>Judge’s feedback</summary><p>{[previous.evaluation.observations,...previous.evaluation.questions,...previous.evaluation.clarifications].join("\n")}</p></details>}
     <fieldset disabled={moot.busy}>
+      {s.level==="expert"?<BriefEditor moot={moot}/>:<>
+      <Counsel moot={moot} choice={choice} choose={choose}/>
       <label>Fact from the record<select required name="premise" defaultValue=""><option value="" disabled>Select a fact</option>
         {s.facts.map((f,i)=><option value={i+1} key={i}>{i+1}. {f}</option>)}</select></label>
       {s.authorities.length?<label>Find a retrieved rule<input type="search" placeholder="Search issue, citation or passage" value={search} onChange={e=>setSearch(e.target.value)}/></label>:<p>No verified rule matched this case. Only factual submissions are available.</p>}
@@ -37,13 +45,16 @@ export default function MootEditor({moot,close}:{moot:Moot;close:()=>void}){
         {s.authorities.map((a,i)=>(String(i+1)===choice||[a.issue,a.rule,...a.sources.flatMap(x=>[x.citation,x.case_name,x.relevant_text])].join(" ").toLowerCase().includes(search.trim().toLowerCase()))&&
           <option value={i+1} key={i}>{a.issue} · {a.sources[0].citation}</option>)}</select></label>
       {rule&&<><p>{rule.rule}</p>{rule.sources.map((x,i)=><details key={i}><summary>{x.case_name} · {x.citation}</summary><p>{x.relevant_text}</p></details>)}</>}
-      {opponent&&<label>Response<select name="response"><option value="challenge">Challenge</option><option value="qualify">Qualify</option><option value="concede">Concede</option></select></label>}
-      <p>Use one sentence per field, up to 54 words combined. Citations are attached automatically.</p>
+      <p>Use one sentence per field. Citations are attached automatically.</p>
       <label>Application<textarea name="application" required minLength={6} maxLength={600} rows={3} placeholder="Apply your rule to the selected fact and answer any opposing challenge."/></label>
       <label>Conclusion<input name="conclusion" required minLength={3} maxLength={300}/></label>
-      {opponent&&!(s.side==="defence"&&s.history.length===2)&&<label>Challenge for opposing counsel<select name="challenge">
+      <p>{words} / 54 words {words>54&&" · Shorten your submission before sending."}</p>
+      </>}
+      {opponent&&<label>Response<select name="response"><option value="challenge">Challenge</option><option value="qualify">Qualify</option><option value="concede">Concede</option></select></label>}
+      {s.level==="expert"&&!(s.side==="defence"&&s.history.length===2)&&<label>Question for opposing counsel (optional)<input name="question" maxLength={240}/></label>}
+      {s.level!=="expert"&&opponent&&!(s.side==="defence"&&s.history.length===2)&&<label>Challenge for opposing counsel<select name="challenge">
         {["threshold","scope","evidence","conflict","consequence"].map(x=><option key={x}>{x}</option>)}</select></label>}
-      <footer><button className="primary">{moot.busy?"Checking evidence…":"Submit to court"}</button></footer>
+      <footer><button className="primary" disabled={words>54}>{moot.busy?"Checking evidence…":"Submit to court"}</button></footer>
     </fieldset>
     {moot.error&&<p role="alert">{moot.error}</p>}
   </form>;

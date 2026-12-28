@@ -111,6 +111,34 @@ input,textarea{display:block;margin-top:.35em;width:100%;background:#050c18;colo
 .registration .primary{margin-left:auto}
 .registration select{display:block;width:100%;min-width:0;margin-top:.45em;padding:.65em;border:1px solid #87663a;border-radius:.4em;background:#081324;color:white}
 .registration fieldset{min-width:0}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.65em}
+.levels legend{font:700 1.1em var(--serif)}
+.registration .levels label,.coach{background:#faf9f5;color:#14263d;border:1px solid #c8c1b4;padding:1em;border-radius:10px;line-height:1.5}
+.registration .levels label{cursor:pointer;font-weight:400;margin:.65em 0}
+.levels label:has(:checked){outline:3px solid #ddb260;outline-offset:1px}
+.levels input,.reference input{display:inline-block;width:1em;vertical-align:middle;margin:0 .6em 0 0;accent-color:#315ea8}
+.levels strong{display:inline;color:#14263d}
+.levels span{display:block;margin-top:.4em}
+.coach{margin:1em 0;color-scheme:light}
+.coach :is(h3,small,summary),.registration .coach label{color:#14263d}
+.moot .coach details{background:#efebe1}
+.coach input{background:white;color:#14263d}
+.coach button{background:#14263d;color:white;border-color:#14263d}
+.coach :focus-visible,.levels :focus-visible{outline-color:#315ea8}
+.registration .reference{cursor:pointer;font-weight:400}
+dialog:has(.registration){color-scheme:light;border-color:#d4c7ae;max-width:min(94vw,900px)}
+.popup:has(.registration){--cream:#14263d;--gold:#856121;--line:#d6cbb5;background:#fafaf8;color:#24384d}
+.popup:has(.registration) header{background:#fafaf8}
+.popup:has(.registration) button{background:white;color:#14263d;border-color:#aab6c2}
+.popup:has(.registration) button.primary,.registration .coach button{background:#14263d;color:white;border-color:#14263d}
+.popup:has(.registration) :focus-visible{outline-color:#315ea8}
+.registration :is(input,textarea,select){background:white;color:#14263d;border-color:#b8c3ce}
+.registration .coach,.registration .levels label{background:white;border-color:#d2d7da}
+.registration .levels label:has(:checked){background:#fbf5e6}
+.registration.moot details{background:#f0ede6}
+.registration.moot .coach details{background:#f4f6f8}
+.registration [role=alert]{color:#85233c;background:#fff1f2}
+.registration button:disabled{opacity:.65}
 .moot details,.performance details{border-left:2px solid var(--line);padding:.6em 1em;margin:.65em 0;background:#081324}
 .moot summary,.performance summary{color:var(--gold)}
 .moot details p{white-space:pre-line;overflow-wrap:anywhere;max-height:14em;overflow:auto}

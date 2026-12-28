@@ -15,7 +15,23 @@ From `backend`, refresh the index with `python -m app.rag.seed` using the same e
 
 ## Moot Court
 
-Choose **New case → Trial mode → Moot Court** and play prosecution or defence for three rounds. AI simulation remains the default. With the backend running and the legal index populated, try **Use sample facts**. Select **Argue** on your turn, pick a record fact and inspect the retrieved passages before applying a rule. Use one sentence each for the application and conclusion. The server attaches citations. Without a matching rule, restrict the submission to facts.
+Choose **New case → Trial mode → Moot Court** and play prosecution or defence for three rounds. AI simulation remains the default. With the backend running and the legal index populated, try **Use sample facts**. Select **Argue** on your turn.
+
+### Adaptive Moot Court
+
+Pick a level at registration. Both sides use the same scoring rubric. The opponent and judge receive public submissions and verified evidence. Their inputs exclude assistance level, help requests, draft reviews and usage counters.
+
+| Level | Available help | Your submission |
+| --- | --- | --- |
+| Guided | Four steps, reading prompts, vocabulary, rule lookup, hints and opt-in draft review | Choose a fact, inspect a rule and write the application and conclusion yourself |
+| Assisted (default) | Search retrieved passages and ask the model to identify a relevant rule | Independently develop your position and reply |
+| Expert | Manual lookup by case name or statutory citation | Write a brief of up to 3,500 characters, select up to eight facts and attach up to five passages |
+
+Guided and Assisted use one sentence per field, up to 54 words combined. In Expert, write complete sentences with your conclusion last. Select the main fact first in record order. The system tracks the first supported legal statement and the primary premise in the single public IRAC summary. All selected facts are referenced in the public brief. Enter citations separately in all modes. If no authority is available, restrict your submission to factual observations.
+
+Help uses bounded AI selection from the case's retrieved rules and a set of coaching prompts. It does not offer open-ended legal advice or compose a submission. Review sends your draft to the configured model only when requested. Normal submission also requires model verification. The application persists aggregate request counts, never private coaching transcripts or rejected drafts. Check your provider's retention settings before using sensitive material. The report highlights the lowest combined scoring category for practice. Scores carry no assistance penalty.
+
+The optional `level` on `POST /api/moot` is `guided`, `assisted` or `expert`. Existing sessions default to Assisted. Use the session header for both additional endpoints. Send `query` to `POST /api/moot/library` for literal citation lookup. Send `revision`, `action` (research, hint or review) and optional `question` to `POST /api/moot/help`. Only review takes a `draft`. Each successful request for help returns a fresh session revision without consuming the human turn. Expert submissions use `submission`, `premises` (one-based fact numbers), `citations` (library chunk IDs) and optional `question` and `response`.
 
 The same judge evaluates both parties for validity, coherence and precedent support. Each round is worth 30 points. The final report shows your scores and strongest point. Educational use only. Model review may reject a sound argument, miss an error or produce an incomplete reply. Use fictional or anonymized facts.
 
@@ -62,6 +78,8 @@ The reasoning baseline is tagged `reasoning-pre-moot-v1`. Moot Court reuses its 
   - Stream completed turns after [citation verification](docs/rag_design.md#citation-verification). Raw model tokens stay private.
 - [x] **Phase 17 — MOOT COURT MODE**
   - Play either side against AI with resumable turns, evidence checks and judicial scoring
+- [x] **Phase 17.1 — ADAPTIVE MOOT COURT**
+  - Guided, Assisted and Expert levels with a separate learning report
 - [ ] **Phase 18 — EVALUATION SYSTEM**
   - Implement evaluation system for agent performance
 - [ ] **Phase 19 — TESTING**

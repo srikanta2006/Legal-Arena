@@ -7,6 +7,7 @@ export default function CaseForm({onSubmit, onSample,onMoot}: {onSubmit:(c:Case)
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [filled,setFilled] = useState(false);
+  const [side,setSide] = useState("");
   const values = filled ? sample : undefined;
   async function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,7 +25,7 @@ export default function CaseForm({onSubmit, onSample,onMoot}: {onSubmit:(c:Case)
       const registered=await response.json();
       if(!field("side"))return onSubmit(registered);
       const started=await fetch(api+"/api/moot",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({case_id:registered.case_id,side:field("side")})});
+        body:JSON.stringify({case_id:registered.case_id,side:field("side"),level:field("level")})});
       if(!started.ok){setError("Could not prepare the moot. Check the backend and legal index.");return;}
       onMoot(await started.json());
     } catch { setError("Could not register this case. Check the backend connection and try again."); }
@@ -32,9 +33,15 @@ export default function CaseForm({onSubmit, onSample,onMoot}: {onSubmit:(c:Case)
   }
   return <form onSubmit={submit} className="registration">
     <p>Educational simulation only. Use fictional or anonymized facts. A live trial sends submissions to your configured model provider and may use API credits.</p>
-    <label>Trial mode<select name="side" disabled={busy}>
+    <label>Trial mode<select name="side" disabled={busy} value={side} onChange={e=>setSide(e.target.value)}>
       <option value="">AI simulation</option><option value="prosecution">Moot Court · Play prosecution</option>
       <option value="defence">Moot Court · Play defence</option></select></label>
+    {side&&<fieldset className="levels" disabled={busy}>
+      <legend>Choose assistance for all three rounds</legend>
+      {[["guided","Guided","Learn with a coach and request draft feedback."],["assisted","Assisted","Find relevant law and build your own argument."],["expert","Expert","Research manually and write a full brief."]].map(([id,title,detail])=>
+        <label key={id}><input type="radio" name="level" value={id} defaultChecked={id==="assisted"}/>
+          <strong>{title}</strong><span>{detail}</span></label>)}
+    </fieldset>}
     <p>Moot turns are saved on the server. Refresh this tab to resume. Starting another trial replaces your session link.</p>
     <fieldset disabled={busy} key={String(filled)}>
       <label>Case title<input name="title" required defaultValue={values?.title} placeholder="State v. …"/></label>

@@ -5,8 +5,10 @@ import { api, type Trial, type Turn } from "./trial";
 type Side = "prosecution" | "defence";
 type Review = { scores: Scores; questions: string[]; clarifications: string[]; observations: string };
 type Round = { round_number: number; prosecution_argument: string; defence_argument: string;
+  issue_record?: {submissions: Partial<Record<Side,{responds_to:string|null;response:string}>>};
   prosecution_sources: Authority[]; defence_sources: Authority[]; evaluation: Review };
 export type Session = {
+  level:"guided"|"assisted"|"expert"; usage:Record<string,number>;
   case: Case; side: Side; revision: number; next_turn: Side | "judge" | "verdict" | "complete";
   facts: string[]; authorities: { issue: string; rule: string; sources: Authority[] }[];
   history: Round[]; current: {side: Side; argument: string; sources: Authority[]}[];
@@ -87,6 +89,17 @@ export function useMoot(){
     const timer=setTimeout(()=>void move(ticket),50);
     return ()=>clearTimeout(timer);
   },[ticket,human]);
-  return {ticket,open,error,busy,human,restoring,submit:(draft?:object)=>ticket&&move(ticket,draft)};
+  async function request(path:"library"|"help",body:object){
+    if(!ticket)throw new Error("Session unavailable.");
+    setBusy(true);
+    try{
+      const res=await fetch(endpoint+"/"+path,{method:"POST",headers:headers(ticket.token),body:JSON.stringify(body)});
+      const result=await res.json();
+      if(!res.ok)throw new Error(typeof result.detail==="string"?result.detail:"Check the request and try again.");
+      if(result.session)setTicket(prev=>prev===ticket?{...ticket,session:result.session}:prev);
+      return result;
+    }finally{setBusy(false);}
+  }
+  return {ticket,open,error,busy,human,restoring,request,submit:(draft?:object)=>ticket&&move(ticket,draft)};
 }
 export type Moot = ReturnType<typeof useMoot>;
