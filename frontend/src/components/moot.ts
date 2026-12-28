@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import type { Authority, Case, Scores, Verdict } from "@/types";
-import { api, type Trial, type Turn } from "./trial";
+import type { Authority, Case, Scores, Verdict,PublicIssues } from "@/types";
+import { api, attachPoints, type Trial, type Turn } from "./trial";
 
 type Side = "prosecution" | "defence";
 type Review = { scores: Scores; questions: string[]; clarifications: string[]; observations: string };
 type Round = { round_number: number; prosecution_argument: string; defence_argument: string;
-  issue_record?: {submissions: Partial<Record<Side,{responds_to:string|null;response:string}>>};
+  issue_record?: PublicIssues;
   prosecution_sources: Authority[]; defence_sources: Authority[]; evaluation: Review };
 export type Session = {
   level:"guided"|"assisted"|"expert"; usage:Record<string,number>;
@@ -23,16 +23,16 @@ export function transcript(s:Session): Trial {
   const turns: Turn[] = [];
   for(const r of s.history){
     const round = r.round_number, e = r.evaluation;
-    turns.push({role:"Prosecution", round, text:r.prosecution_argument, sources:r.prosecution_sources},
+    turns.push(...attachPoints([{role:"Prosecution", round, text:r.prosecution_argument, sources:r.prosecution_sources},
       {role:"Defence", round, text:r.defence_argument, sources:r.defence_sources},
-      {role:"Judge", round, text:e.observations, scores:e.scores, questions:[...e.questions,...e.clarifications]});
+      {role:"Judge", round, text:e.observations, scores:e.scores, questions:[...e.questions,...e.clarifications]}],round,r.issue_record));
   }
   const round = Math.min(3,s.history.length+1);
   for(const t of s.current) turns.push({role:t.side==="prosecution"?"Prosecution":"Defence",round,text:t.argument,sources:t.sources});
   return {turns,round,connected:true,verdict:s.verdict??undefined};
 }
 
-async function resume(token:string):Promise<Session>{
+export async function resume(token:string):Promise<Session>{
   const res=await fetch(endpoint,{headers:headers(token),cache:"no-store"});
   if(!res.ok) throw new Error("Cannot reopen the trial.");
   return res.json();

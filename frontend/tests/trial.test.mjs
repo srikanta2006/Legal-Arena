@@ -1,6 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initial, receive, exampleVerdict } from "../src/components/trial.ts";
+import { initial, receive, exampleVerdict, attachPoints } from "../src/components/trial.ts";
+
+test("the map attaches only published point fields to the matching role and round",()=>{
+  const rows=[{role:"Defence",round:1},{role:"Defence",round:2},{role:"Prosecution",round:2}];
+  const points=attachPoints(rows,2,{submissions:{defence:{issue:"Consent",premise:2,private_notes:"excluded"}}});
+  assert.equal(points[1].point.issue,"Consent");
+  assert.equal(points[1].point.premise,2);
+  assert.ok(!("private_notes" in points[1].point));
+  assert.equal(points[0],rows[0]);
+  assert.equal(points[2],rows[2]);
+  assert.equal(rows[1].point,undefined);
+});
 
 test("only completed public submissions enter the transcript, with source metadata", () => {
   const source = { document_id: "fixture", page: 1 };

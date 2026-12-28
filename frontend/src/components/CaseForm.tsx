@@ -1,58 +1,56 @@
-import { useState } from "react";
-import type { Case, CaseCreate } from "@/types";
-import { api, sample } from "./trial";
+import {useState} from "react";
+import type {Case} from "@/types";
+import type {Ticket} from "./moot";
+import {api,sample} from "./trial";
+import Icon from "./Icon";
+import type {Go} from "./Workspace";
 
-import type { Ticket } from "./moot";
-export default function CaseForm({onSubmit, onSample,onMoot}: {onSubmit:(c:Case)=>void; onSample?:()=>void;onMoot:(t:Ticket)=>void}) {
-  const [busy,setBusy] = useState(false);
-  const [error,setError] = useState("");
-  const [filled,setFilled] = useState(false);
-  const [side,setSide] = useState("");
-  const values = filled ? sample : undefined;
-  async function submit(e:React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const field = (key:string)=>String(form.get(key)??"").trim();
-    const data: CaseCreate = {title:field("title"),facts:field("facts"),legal_question:field("question"),
-      jurisdiction:field("jurisdiction"),applicable_laws:field("laws").split(",").map(x=>x.trim()).filter(Boolean)};
-    if (!data.title || !data.facts || !data.legal_question || !data.jurisdiction || !data.applicable_laws.length) {
-      setError("Complete all fields before starting the trial."); return;
+const blank={title:"",facts:"",legal_question:"",jurisdiction:"India",laws:""};
+export default function CaseForm({go,onStart,initial}:{go:Go;onStart:(c:Case,t?:Ticket)=>void;initial:string}){
+  const [data,set]=useState(blank),[step,next]=useState(0),[busy,wait]=useState(false),[error,fail]=useState("");
+  const [side,role]=useState(initial==="moot"?"prosecution":""),[level,select]=useState("assisted");
+  const fields={title:"Case title",facts:"Statement of facts",legal_question:"Legal question",jurisdiction:"Jurisdiction",laws:"Applicable laws"};
+  const laws=data.laws.split(",").map(x=>x.trim()).filter(Boolean);
+  async function send(e:React.FormEvent){
+    e.preventDefault();fail("");
+    if(!laws.length||Object.values(data).some(x=>!x.trim())){fail("Complete all fields and enter at least one law.");next(0);return;}
+    if(step<2){next(step+1);return;}
+    wait(true);
+    async function post(path:string,payload:object){
+      const r=await fetch(api+"/api/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      if(!r.ok)throw new Error();
+      return r.json();
     }
-    setBusy(true); setError("");
-    try {
-      const response = await fetch(api+"/api/cases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-      if (!response.ok) throw new Error();
-      const registered=await response.json();
-      if(!field("side"))return onSubmit(registered);
-      const started=await fetch(api+"/api/moot",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({case_id:registered.case_id,side:field("side"),level:field("level")})});
-      if(!started.ok){setError("Could not prepare the moot. Check the backend and legal index.");return;}
-      onMoot(await started.json());
-    } catch { setError("Could not register this case. Check the backend connection and try again."); }
-    finally { setBusy(false); }
+    try{
+      const c=await post("cases",{title:data.title.trim(),facts:data.facts.trim(),legal_question:data.legal_question.trim(),jurisdiction:data.jurisdiction.trim(),applicable_laws:laws});
+      onStart(c,side?await post("moot",{case_id:c.case_id,side,level}):undefined);
+    }catch{fail("Could not start the trial. Check the API connection and legal index, then try again.");}
+    finally{wait(false);}
   }
-  return <form onSubmit={submit} className="registration">
-    <p>Educational simulation only. Use fictional or anonymized facts. A live trial sends submissions to your configured model provider and may use API credits.</p>
-    <label>Trial mode<select name="side" disabled={busy} value={side} onChange={e=>setSide(e.target.value)}>
-      <option value="">AI simulation</option><option value="prosecution">Moot Court · Play prosecution</option>
-      <option value="defence">Moot Court · Play defence</option></select></label>
-    {side&&<fieldset className="levels" disabled={busy}>
-      <legend>Choose assistance for all three rounds</legend>
-      {[["guided","Guided","Learn with a coach and request draft feedback."],["assisted","Assisted","Find relevant law and build your own argument."],["expert","Expert","Research manually and write a full brief."]].map(([id,title,detail])=>
-        <label key={id}><input type="radio" name="level" value={id} defaultChecked={id==="assisted"}/>
-          <strong>{title}</strong><span>{detail}</span></label>)}
-    </fieldset>}
-    <p>Moot turns are saved on the server. Refresh this tab to resume. Starting another trial replaces your session link.</p>
-    <fieldset disabled={busy} key={String(filled)}>
-      <label>Case title<input name="title" required defaultValue={values?.title} placeholder="State v. …"/></label>
-      <label>Statement of facts<textarea name="facts" required rows={4} defaultValue={values?.facts}/></label>
-      <label>Legal question<textarea name="question" required rows={2} defaultValue={values?.legal_question}/></label>
-      <label>Jurisdiction<input required name="jurisdiction" defaultValue="India"/></label>
-      <label>Applicable laws, comma-separated<input required name="laws" defaultValue={values?.applicable_laws.join(", ")} placeholder="IPC, CrPC"/></label>
-    </fieldset>
-    {error && <p role="alert">{error}</p>}
-    <footer><button type="button" disabled={busy} onClick={()=>setFilled(!filled)}>{filled?"Clear form":"Use sample facts"}</button>
-      {onSample && <button type="button" disabled={busy} onClick={onSample}>Return to demo</button>}
-      <button className="primary" disabled={busy}>{busy?"Registering…":"Start live trial"}</button></footer>
-  </form>;
+  return <section className="inner">
+    <button className="bare" onClick={()=>go("workspace")} disabled={busy}>← Back to workspace</button>
+    <h1>New case</h1>
+    <div className="steps">{["Case details","Choose mode","Review"].map((label,i)=>
+      <button key={label} disabled={i>step||busy} aria-current={step===i?"step":undefined} className="bare eyebrow" onClick={()=>next(i)}><b>{i<step?"✓":i+1}</b>{label}</button>)}</div>
+    <div className="split"><form className="paper registration" onSubmit={send}><fieldset disabled={busy}>
+      {step===0?(Object.keys(fields) as (keyof typeof fields)[]).map(k=>{
+        const props={name:k,required:true,value:data[k],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>set({...data,[k]:e.target.value})};
+        return <label className="field" key={k}><span className="eyebrow">{fields[k]}</span>{k==="facts"||k==="legal_question"?<textarea {...props} rows={k==="facts"?5:3}/>:<input {...props} placeholder={k==="laws"?"IPC Section 378, separate laws with commas":"State v. …"}/>}</label>;
+      }):step===1?<><h2>Choose your role</h2>
+        <div className="choices">{["","prosecution","defence"].map((v,i)=><label key={v}><input type="radio" name="side" value={v} checked={side===v} onChange={()=>role(v)}/>
+        <strong>{["AI simulation","Prosecution","Defence"][i]}</strong><small>{["Observe both AI advocates.","Present the case in Moot Court.","Respond in Moot Court."][i]}</small></label>)}</div>
+        {side&&<><h3>Choose assistance for all three rounds</h3><div className="choices">{["guided","assisted","expert"].map((v,i)=><label key={v}>
+          <input type="radio" name="level" value={v} checked={level===v} onChange={()=>select(v)}/><strong>{v}</strong>
+          <small>{["Learn step by step with hints and draft review.","Research the law. Build your own reply.","Find sources manually and write a full brief."][i]}</small></label>)}</div></>}
+      </>:<><div className="eyebrow">{side?"Moot Court · "+side+" · "+level:"AI simulation"} · Three rounds</div><h2>{data.title}</h2>
+        <p>{data.facts}</p><h3>{data.legal_question}</h3><p>{data.jurisdiction} · {laws.join(", ")}</p>
+        <p className="notice">Use fictional or anonymized facts. Submissions go to your configured model provider and may use API credits. This tab saves trial history. Moot Court also saves accepted turns on the server.</p></>}
+      {error&&<p role="alert">{error}</p>}
+      <footer className="between"><button type="button" onClick={()=>step?next(step-1):go("workspace")}>{step?"Back":"Cancel"}</button>
+      <button className="primary">{busy?"Preparing…":step===2?"Start live trial →":"Continue →"}</button></footer>
+    </fieldset></form>
+    <aside className="paper parchment"><div className="books"/><h2>{["Preparing your case","How it works","Before you start"][step]}</h2>
+      {(step===0?["Use only relevant facts.","Frame a specific question.","Identify the applicable laws."]:step===1?["Observe or argue either side.","Choose your level of support.","The judge uses the same rubric."]:["Check the record for accuracy.","Remove personal details.","Review the selected role."]).map((t,i)=><p className="withIcon" key={t}><Icon name={i===0?"note":i===1?"scales":"book"}/>{t}</p>)}
+      {!step&&<button type="button" className="bare underline" onClick={()=>{const {applicable_laws,...details}=sample;set({...details,laws:applicable_laws.join(", ")});fail("");}}>Use sample facts</button>}
+    </aside></div></section>;
 }

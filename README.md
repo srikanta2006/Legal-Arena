@@ -15,7 +15,7 @@ From `backend`, refresh the index with `python -m app.rag.seed` using the same e
 
 ## Moot Court
 
-Choose **New case → Trial mode → Moot Court** and play prosecution or defence for three rounds. AI simulation remains the default. With the backend running and the legal index populated, try **Use sample facts**. Select **Argue** on your turn.
+Choose **Enter Moot Court**, fill in the case details, then select prosecution or defence for three rounds. **New case** defaults to AI simulation. With the backend running and the legal index populated, try **Use sample facts**. Select **Argue** on your turn.
 
 ### Adaptive Moot Court
 
@@ -35,9 +35,15 @@ The optional `level` on `POST /api/moot` is `guided`, `assisted` or `expert`. Ex
 
 The same judge evaluates both parties for validity, coherence and precedent support. Each round is worth 30 points. The final report shows your scores and strongest point. Educational use only. Model review may reject a sound argument, miss an error or produce an incomplete reply. Use fictional or anonymized facts.
 
-Each accepted turn is saved to SQLite at `MOOT_DB`. Refresh the same tab to resume. Unsaved drafts are lost on refresh. Starting another trial or closing the tab can lose access to the previous session. The database retains the record and public submissions until manually cleared. Protect the file and use a persistent volume on a single backend host. This mode uses a bearer token in tab storage and has no account recovery or automatic retention policy.
+Each accepted turn is saved to SQLite at `MOOT_DB`. Refresh the same tab to resume. Unsaved drafts are lost on refresh or leaving the editor. Use the case library to reopen another trial within the tab. The database retains the record and public submissions until manually cleared. Protect the file and use a persistent volume on a single backend host. This mode uses a bearer token in tab storage and has no account recovery or automatic retention policy.
 
 Register through `POST /api/cases`, then send `case_id` and `side` to `POST /api/moot`. Pass the returned token in `X-Moot-Session` for `GET /api/moot` and `POST /api/moot/advance`. Send the latest revision on every move and include an argument only on the human turn. A 409 means the turn is leased or stale. Reload the last checkpoint before retrying. A crashed worker's lease expires after ten minutes.
+
+### Light workspace
+
+Open **Workspace → New case** or choose a mode on the landing page. Registration covers facts, participation and review. The courtroom provides collapsible panels, a public transcript, a searchable evidence reader and a round-specific argument map. The built-in watch example is illustrative and uses a historical excerpt from the curated corpus. Live trials use their own sources.
+
+The library uses browser session storage for that tab's case records, public AI simulation snapshots and Moot Court access tokens. Refreshing during an AI stream interrupts it. Reopening the saved record never starts another paid run. Removing an entry forgets the local link or snapshot and leaves server checkpoints untouched. Closing the tab can lose access. Configure `NEXT_PUBLIC_API_URL` before building the frontend when the API is hosted separately.
 
 The reasoning baseline is tagged `reasoning-pre-moot-v1`. Moot Court reuses its advocate and judge nodes. The human editor supplies structured public arguments and never receives private strategy or retrieval queries.
 

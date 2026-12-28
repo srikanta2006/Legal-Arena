@@ -18,7 +18,12 @@ interface Score {
 }
 
 export type Scores = { prosecution: Score; defence: Score };
-export type Authority = { case_name: string; citation: string; relevant_text?: string; metadata?: {source?: string; page_start?: number} };
+export type PublicPoint = {
+  issue:string; rule:string; application:string|null; conclusion:string;
+  premise:number; responds_to:string|null; response:string;
+};
+export type PublicIssues = {submissions:Partial<Record<"prosecution"|"defence",PublicPoint>>};
+export type Authority = { case_name: string; citation: string; relevant_text?: string; metadata?: {source?: string; page_start?: number; chunk_id?:string;document_type?:string} };
 
 export interface Verdict {
   strongest_prosecution?: string;
@@ -37,7 +42,7 @@ export type StreamEvent =
   | { event: 'round_started'; round_number: number }
   | { event: 'prosecution_completed'; data: { prosecution_argument: string; prosecution_sources: Authority[] } }
   | { event: 'defence_completed'; data: { defence_argument: string; defence_sources: Authority[] } }
-  | { event: 'judge_completed'; data: { judge_observations: string; judge_scores: Scores; judge_questions: string[]; required_clarifications: string[] } }
+  | { event: 'judge_completed'; data: { judge_observations: string; judge_scores: Scores; judge_questions: string[]; required_clarifications: string[];issue_record?:PublicIssues } }
   | { event: 'final_verdict_completed'; data: { final_verdict_details: Verdict } }
   | { event: 'debate_completed' }
   | { event: 'error'; message: string };

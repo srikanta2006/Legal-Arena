@@ -1,4 +1,4 @@
-import type { CaseCreate, StreamEvent, Scores, Authority, Verdict } from "@/types";
+import type { CaseCreate, StreamEvent, Scores, Authority, Verdict,PublicPoint,PublicIssues } from "@/types";
 
 export const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 export const sample: CaseCreate = {
@@ -7,7 +7,17 @@ export const sample: CaseCreate = {
   jurisdiction: "India", applicable_laws: ["IPC Section 378"]
 };
 export type Role = "Prosecution" | "Defence" | "Judge";
-export type Turn = { role: Role; round: number; text: string; sources?: Authority[]; scores?: Scores; questions?: string[] };
+export type Turn = { role: Role; round: number; text: string; sources?: Authority[]; scores?: Scores; questions?: string[];point?:PublicPoint };
+export function attachPoints(turns:Turn[],round:number,record?:PublicIssues):Turn[]{
+  if(!record)return turns;
+  return turns.map(t=>{
+    if(t.round!==round||t.role==="Judge")return t;
+    const point=record.submissions[t.role==="Prosecution"?"prosecution":"defence"];
+    if(!point)return t;
+    const {issue,rule,application,conclusion,premise,responds_to,response}=point;
+    return {...t,point:{issue,rule,application,conclusion,premise,responds_to,response}};
+  });
+}
 export type Trial = {round: number; turns: Turn[]; verdict?: Verdict; error?: string; connected?: boolean};
 export const initial: Trial = {round:1,turns:[]};
 export function receive(state: Trial, event: StreamEvent): Trial {
@@ -20,7 +30,10 @@ export function receive(state: Trial, event: StreamEvent): Trial {
     case "round_started": return {...state,round:event.round_number};
     case "prosecution_completed": return append({role:"Prosecution",text:event.data.prosecution_argument,sources:event.data.prosecution_sources});
     case "defence_completed": return append({role:"Defence",text:event.data.defence_argument,sources:event.data.defence_sources});
-    case "judge_completed": return append({role:"Judge",text:event.data.judge_observations,scores:event.data.judge_scores,questions:[...event.data.judge_questions,...event.data.required_clarifications]});
+    case "judge_completed": {
+      const next=append({role:"Judge",text:event.data.judge_observations,scores:event.data.judge_scores,questions:[...event.data.judge_questions,...event.data.required_clarifications]});
+      return {...next,turns:attachPoints(next.turns,round,event.data.issue_record)};
+    }
     case "final_verdict_completed": return {...state,verdict:event.data.final_verdict_details};
     case "error": return {...state,error:event.message};
     default: return state;
