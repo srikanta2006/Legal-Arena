@@ -56,3 +56,14 @@ def test_provider_backoff_is_bounded(monkeypatch, delay):
         with pytest.raises(llm.ProviderLimitError):
             llm.invoke_with_backoff(chain, {})
         sleep.assert_not_called()
+
+
+def test_provider_outage_hides_request_details():
+    import httpx
+    from openai import APIConnectionError
+    from app.services.llm import ProviderUnavailable, invoke_with_backoff
+    chain = Mock()
+    chain.invoke.side_effect = APIConnectionError(request=httpx.Request("POST", "https://example.org/private"))
+    with pytest.raises(ProviderUnavailable) as error:
+        invoke_with_backoff(chain, {})
+    assert "private" not in str(error.value)

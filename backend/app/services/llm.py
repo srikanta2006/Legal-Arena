@@ -1,5 +1,5 @@
 from langchain_openai import ChatOpenAI
-from openai import RateLimitError
+from openai import APIError, RateLimitError
 import time
 from urllib.parse import urlsplit
 from app.config import settings
@@ -7,6 +7,10 @@ from app.config import settings
 
 class ProviderLimitError(Exception):
     """The model provider could not accept this request within the retry window."""
+
+
+class ProviderUnavailable(Exception):
+    """Safe error for public transports. Never forward SDK exception text."""
 
 
 def invoke_with_backoff(chain, payload):
@@ -21,11 +25,15 @@ def invoke_with_backoff(chain, payload):
             raise ProviderLimitError() from None
         if not 0 <= seconds <= 60:
             raise ProviderLimitError() from None
+    except APIError:
+        raise ProviderUnavailable() from None
     time.sleep(seconds + 1)
     try:
         return chain.invoke(payload)
     except RateLimitError:
         raise ProviderLimitError() from None
+    except APIError:
+        raise ProviderUnavailable() from None
 
 
 class CourtroomChat(ChatOpenAI):
@@ -66,7 +74,7 @@ def get_llm():
 
     # Detect Groq via provider, explicit GROQ_API_KEY, or gsk_ key prefix
     is_groq = (
-        settings.LLM_PROVIDER == "groq"
+        settings.LLM_PROVIDER.lower() == "groq"
         or bool(settings.GROQ_API_KEY)
         or bool(settings.OPENAI_API_KEY and settings.OPENAI_API_KEY.startswith("gsk_"))
     )
@@ -85,7 +93,7 @@ def get_llm():
             base_url=base_url,
             temperature=0
         )
-    elif settings.LLM_PROVIDER == "openai":
+    elif settings.LLM_PROVIDER.lower() == "openai":
         kwargs = {
             "model": settings.LLM_MODEL,
             "api_key": settings.OPENAI_API_KEY,

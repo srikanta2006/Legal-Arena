@@ -12,7 +12,7 @@ from app.rag.citations import CitationError, revision
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
 from app.models.issues import Submission
 from app.models.schemas import PublicRound, Source, StrategyMemory
-from app.services.llm import ProviderLimitError
+from app.services.llm import ProviderLimitError, ProviderUnavailable
 
 
 class Turn(BaseModel):
@@ -129,7 +129,7 @@ def private_call(agent, data):
                 # Retry malformed structured replies privately, without echoing raw provider data.
                 logging.getLogger(__name__).warning("Invalid structured reply, attempt %d", attempt + 1)
                 continue
-            except (PrivacyError, ProviderLimitError):
+            except (PrivacyError, ProviderLimitError, ProviderUnavailable):
                 raise
             except Exception as exc:
                 logging.getLogger(__name__).warning("Turn failed (%s)", type(exc).__name__)

@@ -163,7 +163,7 @@ def choose_pool(rules, previous):
     return [r for r, score in zip(fresh, scored) if score.status == "distinct"] or fresh
 
 
-def duplicate_application(text, earlier):
+def duplicate_application(text, earlier, *, retry=False):
     """Compare with both advocates' public explanations. Let the audit check reversals."""
     if not earlier:
         return False
@@ -181,7 +181,9 @@ def duplicate_application(text, earlier):
             return True
     if repeated(text, peers):
         return True
-    return compare([text], dict(enumerate(peers, 1)))[0].status in {"repeat", "similar"}
+    # On a redraft the judge's novelty report handles semantic similarity.
+    # Exact and extended repetitions remain blocked above, as do failed audits.
+    return not retry and compare([text], dict(enumerate(peers, 1)))[0].status in {"repeat", "similar"}
 
 
 def draft_application(model, data, facts, pool, pending, prior_facts):
@@ -235,7 +237,7 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
         text = plea.application.strip() if plea else ""
         feedback = "Use valid numbered choices and include concrete words from the selected fact."
         if i is not None and j is not None and fact in available(chosen) and set(tokens(text)) & set(tokens(fact)):
-            if duplicate_application(text, data["earlier_applications"]) or repeated(text, data["prior_points"]):
+            if duplicate_application(text, data["earlier_applications"], retry=bool(attempt)) or repeated(text, data["prior_points"]):
                 feedback = "That inference was already covered. Explain a distinct consequence or limitation."
             else:
                 issue = {"question": data["question"], "selected_fact": fact,
@@ -252,7 +254,7 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
                                        and re.findall(r"\w+", conclusion.casefold()) ==
                                        re.findall(r"\w+", opponent["conclusion"].casefold()))
                     valid = (
-                        3 <= len(conclusion.split()) <= 24 and re.fullmatch(r"[^?!\n.]+\.?", conclusion)
+                        3 <= len(conclusion.split()) <= 40 and re.fullmatch(r"[^?!\n.]+\.?", conclusion)
                         and re.fullmatch(r"[^?!\n.]+\.?", text)
                         and not (same_conclusion and plea.response == "challenge")
                         and not repeated(conclusion, [text]) and not unsupported_inference(conclusion, facts))
@@ -375,7 +377,9 @@ def public_turn(model, state, side, retrieve):
         status = "stipulated" if number in fixed else "disputed" if number in contested else "recorded"
         reason = plea.application.strip() if plea else ""
         response = ("opening" if not opposing else plea.response if plea else "unanswered")
-        conclusion = plea.conclusion.strip() if plea else f"The effect of this fact on {chosen.issue} remains open."
+        conclusion = plea.conclusion.strip() if plea else (
+            f"I cannot establish {chosen.issue} from fact {number} alone. "
+            "This point remains open for the court.")
         item = Submission(turn=turn_id(side, n), issue=chosen.issue, rule=chosen.rule,
                           authorities=tuple(keys), premise=number, premise_status=status,
                           application=reason or None, hypothesis=hypothesis, conclusion=conclusion, response=response,

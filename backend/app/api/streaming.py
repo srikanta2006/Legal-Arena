@@ -5,7 +5,7 @@ from app.rag.citations import CitationError
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
 from fastapi.responses import StreamingResponse
 from app.services.case_service import get_case
-from app.services.llm import ProviderLimitError
+from app.services.llm import ProviderLimitError, ProviderUnavailable
 from app.graph.debate_graph import create_debate_graph
 
 router = APIRouter()
@@ -61,6 +61,8 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
                    if isinstance(exc, CitationError) else "The debate could not complete this turn.")
         if isinstance(exc, ProviderLimitError):
             message = "The model provider reached its request or token limit. Retry after the limit resets."
+        elif isinstance(exc, ProviderUnavailable):
+            message = "Model request failed. Check the provider configuration and connection, then retry."
         elif isinstance(exc, UnsupportedClaim):
             message = "Turn withheld because the evidence did not support a claim or citation."
         elif isinstance(exc, ReviewUnavailable):

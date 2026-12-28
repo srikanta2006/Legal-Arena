@@ -124,7 +124,7 @@ def conditional_argument(model, ask, data, rule, facts, used, duplicate):
                     continue
                 draft = Reading(fact=indices[answer.choice-1], interpretation=answer.interpretation)
                 reason = re.sub(r"^because\s+", "", answer.reason.strip(), flags=re.I).rstrip(". ")
-                if not 4 <= len(reason.split()) <= 22 or repeated(reason, [draft.interpretation]):
+                if not 4 <= len(reason.split()) <= 36 or repeated(reason, [draft.interpretation]):
                     continue
             else:
                 draft = ask(model, Reading if effect_limit else BranchDraft, instruction, request)
@@ -138,7 +138,7 @@ def conditional_argument(model, ask, data, rule, facts, used, duplicate):
                 effect += " because " + reason
             if premise.startswith("The "):
                 premise = "the " + premise[4:]
-            if any(not 3 <= len(part.split()) <= 32 or not re.fullmatch(r"[^.?!\n;]+", part)
+            if any(not 3 <= len(part.split()) <= 55 or not re.fullmatch(r"[^.?!\n;]+", part)
                    for part in (premise, effect)):
                 continue
             text = f"If {premise}, then {effect}."
@@ -147,7 +147,7 @@ def conditional_argument(model, ask, data, rule, facts, used, duplicate):
             # Compare interpretations without the shared wording of the legal test.
             readings = [s[3:].split(", then ", 1)[0] if s.startswith("If ") else s for s in earlier]
             if (not any(len(word) >= 4 for word in shared)
-                    or unsupported_inference(text, facts) or duplicate(premise, readings)
+                    or unsupported_inference(text, facts) or duplicate(premise, readings, retry=bool(attempt))
                     or repeated(effect, [premise, rule.rule])
                     or re.search(r"\b(?:guilty|innocent|convict|acquit|verdict|justified|unjustified)\b", text, re.I)):
                 continue

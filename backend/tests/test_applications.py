@@ -11,6 +11,8 @@ def test_semantic_duplicate_preserves_rebuttal(monkeypatch):
     monkeypatch.setattr(court, "compare", lambda *args: [SimpleNamespace(status="similar")])
     prior = ["Delay in reporting undermines the reliability of this allegation."]
     assert court.duplicate_application("Late reporting makes that account less reliable.", prior)
+    assert not court.duplicate_application("Late reporting makes that account less reliable.", prior, retry=True)
+    assert court.duplicate_application(prior[0], prior, retry=True)
     assert not court.duplicate_application("Delay in reporting does not undermine reliability.", prior)
 
 
