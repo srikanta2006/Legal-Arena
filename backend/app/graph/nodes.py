@@ -10,6 +10,7 @@ from langchain_core.exceptions import OutputParserException
 
 from app.rag.citations import CitationError, revision
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
+from app.models.issues import Submission
 from app.models.schemas import PublicRound, Source, StrategyMemory
 from app.services.llm import ProviderLimitError
 
@@ -26,14 +27,18 @@ class Turn(BaseModel):
 
 
 class ProsecutionTurn(Turn):
+    defence_irac: Submission | None = None
     defence_argument: str | None = None
 
 
 class DefenceTurn(Turn):
+    prosecution_irac: Submission | None = None
     prosecution_argument: str | None = None
 
 
 class JudicialTurn(BaseModel):
+    prosecution_irac: Submission | None = None
+    defence_irac: Submission | None = None
     model_config = ConfigDict(extra="forbid")
     case_facts: str
     legal_question: str
@@ -166,6 +171,10 @@ def advocate(side: Literal["prosecution", "defence"], agent):
                 line.removeprefix("Application — ") for row in history
                 for text in (row.prosecution_argument, row.defence_argument) for line in text.splitlines()
                 if line.startswith("Application — ")]
+            public = [item for row in history if row.issue_record
+                      for item in row.issue_record.submissions.values()]
+            if public:
+                data["premises"] = [(item.issue, item.premise) for item in public]
         if memory is not None:
             data[memory_key] = memory.model_copy(deep=True)
         result = Context().run(private_call, agent, data)
@@ -176,8 +185,19 @@ def advocate(side: Literal["prosecution", "defence"], agent):
         memory = next_memory.model_copy(deep=True)
         if result.get("remember_public_argument"):
             memory.previous_arguments.append(result[side + "_argument"].split("\n\n", 1)[0])
-        return {side + "_argument": result[side + "_argument"],
-                side + "_sources": result.get(side + "_sources", [])}
+        out = {side + "_argument": result[side + "_argument"],
+               side + "_sources": result.get(side + "_sources", [])}
+        item = result.get(side + "_irac")
+        if item is not None:
+            if type(item) is not Submission or item.authorities != tuple(
+                    source.metadata["chunk_id"] for source in out[side + "_sources"]):
+                raise PrivacyError("Invalid public submission")
+            for value in (item.issue, item.rule, item.application, item.hypothesis, item.conclusion, item.turn, item.responds_to):
+                if value and value not in out[side + "_argument"]:
+                    raise PrivacyError("Unpublished field in submission")
+        if side + "_irac" in result:
+            out[side + "_irac"] = item
+        return out
 
     return run
 

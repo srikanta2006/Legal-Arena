@@ -8,8 +8,11 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ValidationError
 
 from app.agents.limits import record_limits, relevant_fact, unsupported_inference
+from app.agents.elements import checklist, event_context, time_gap
+from app.agents.conditional import conditional_argument
 from app.agents.local import case_sentences, repeated, turn_id
-from app.agents.progression import application, compare, stage
+from app.agents.progression import application, compare, stage, fact_roles
+from app.models.issues import Submission
 from app.graph.nodes import protect_argument
 from app.models.schemas import AgentOutput, StrategyMemory
 from app.rag.citations import CitationError, check_prose, evidence, verify_argument
@@ -24,6 +27,8 @@ class Plea(BaseModel):
     fact: int
     position: Literal["supports", "limits", "unresolved"]
     application: str
+    conclusion: str
+    response: Literal["challenge", "qualify", "concede"]
 
 
 class Audit(BaseModel):
@@ -63,6 +68,14 @@ def fact_index(number, facts):
 
 def audit(model, text, facts, question, rules):
     """No model-created law, mixed citations or invented facts in an application."""
+    if re.search(r"\b(?:selected rule|recorded fact that|effect of this fact on)\b", text, re.I):
+        return False
+    if re.search(r"\b(?:unarmed|without arms|did not involve arms)\b", text, re.I) and not any(
+            re.search(r"\b(?:unarmed|without arms|no weapons|did not involve arms)\b", fact, re.I) for fact in facts):
+        return False
+    if re.search(r"\b(?:asked|requested|sought|asking|requesting)\b.{0,80}\bpermission\b", text, re.I) and re.search(
+            r"\b(?:satisfies|establishes|proves|demonstrates|constitutes)\b.{0,40}\bconsent\b", text, re.I):
+        return False
     if re.search(r"\b(?:could|might|may|would) have been\b|\b(?:perhaps|presumably|speculate|possibly)\b", text, re.I):
         return False
     if ("confession" in text.lower() and "magistrate" in text.lower()
@@ -79,7 +92,12 @@ def audit(model, text, facts, question, rules):
             "Independently check the proposed application against ONLY the given rules and facts. "
             "Reject any unsupported clause, assumed guilt, unproved allegation treated as fact, "
             "reversal of a condition, missing exception, contradiction, topic change or new rule. "
-            "A restatement without a concrete factual inference does not answer the question.",
+            "A restatement without a concrete factual inference does not answer the question. "
+            "For submissions verify the selected premise against the condition list. Reject a claim "
+            "that all conditions hold because one does. Reject unconditional reliance on a disputed fact. "
+            "Check the application and conclusion together. The selected premise must "
+            "support the inference. When there is an opponent, require a direct challenge, qualification "
+            "or concession on that premise. Opposing claims are not evidence.",
             dict(facts=facts, issue=question, rules=rules, application=text))
         return verdict.supported and verdict.answers_question and not verdict.assumes_missing_fact
     except (CitationError, ValidationError, OutputParserException):
@@ -178,11 +196,31 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
         "Advance a different inference from earlier applications. Do not add citations, labels, "
         "invented facts or assumed guilt. Keep disputed facts conditional."
     )
+    opponent = data.get("counterpoint")
     request = data
     chosen = pool[0]
     fact = facts[relevant_fact(facts, chosen.rule, prior_facts)]
+    used = set(data.get("used_issue_fact_pairs", []))
+    def available(rule):
+        context = data.get("event_context") or range(1, len(facts) + 1)
+        return [facts[i-1] for i in context if (rule.issue, i) not in used] or [facts[i-1] for i in context]
     for attempt in range(2):
         try:
+            if data.get("irac"):
+                instruction += (" Use IRAC. In application explain how the selected fact meets or fails "
+                                "one condition. In conclusion give its specific consequence in at most 14 words. "
+                                "Use separate single sentences. Never cite sources in prose. "
+                                + ("Set response to challenge, qualify or concede. Directly address the opposing "
+                                   "premise and explain what it cannot establish or what you accept."
+                                   if opponent else "Use challenge for the initial claim."))
+            if data.get("interrupted"):
+                instruction += (
+                    " The sequence includes an intervening event. In application name the event and "
+                    "explain one inference it weakens or leaves open. Distinguish the earlier threat "
+                    "from danger when force was used. Avoid deciding ultimate justification. In conclusion "
+                    "start with 'It remains unclear whether' and name the specific unresolved condition. "
+                    "Do not quote the condition number. Fact IDs refer to the original case numbering."
+                )
             plea = ask(model, Plea, instruction, request)
         except (ValidationError, OutputParserException):
             plea = None
@@ -196,28 +234,54 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
             fact = facts[j]
         text = plea.application.strip() if plea else ""
         feedback = "Use valid numbered choices and include concrete words from the selected fact."
-        if i is not None and j is not None and set(tokens(text)) & set(tokens(fact)):
+        if i is not None and j is not None and fact in available(chosen) and set(tokens(text)) & set(tokens(fact)):
             if duplicate_application(text, data["earlier_applications"]) or repeated(text, data["prior_points"]):
                 feedback = "That inference was already covered. Explain a distinct consequence or limitation."
             else:
                 issue = {"question": data["question"], "selected_fact": fact,
+                         "conditions": [term for _, term in checklist([chosen], data["question"])],
                          "answer_this": pending or data["question"]}
-                if audit(model, text, facts, issue, [chosen.rule]):
+                claim = text
+                if data.get("irac"):
+                    conclusion = plea.conclusion.strip()
+                    if data.get("interrupted") and not re.search(
+                            r"\b(?:unclear|unknown|unresolved|insufficient|cannot|whether|unless|depends|if|uncertain|not established)\b",
+                            conclusion, re.I):
+                        conclusion = ""
+                    same_conclusion = (opponent and opponent.get("conclusion")
+                                       and re.findall(r"\w+", conclusion.casefold()) ==
+                                       re.findall(r"\w+", opponent["conclusion"].casefold()))
+                    valid = (
+                        3 <= len(conclusion.split()) <= 24 and re.fullmatch(r"[^?!\n.]+\.?", conclusion)
+                        and re.fullmatch(r"[^?!\n.]+\.?", text)
+                        and not (same_conclusion and plea.response == "challenge")
+                        and not repeated(conclusion, [text]) and not unsupported_inference(conclusion, facts))
+                    if not valid:
+                        claim = ""
+                    else:
+                        issue.update(counterpoint=opponent, response=plea.response, conclusion=conclusion)
+                        claim = text.rstrip(".") + ", therefore " + conclusion
+                if claim and audit(model, claim, facts, issue, [chosen.rule]):
                     return chosen, fact, plea
                 feedback = "Narrow the inference. Explain what this fact proves or leaves unproved under this rule."
         if not attempt:
-            unused = [f for f in facts if f not in prior_facts and f != fact]
-            choices = unused or facts
+            candidates = available(chosen)
+            unused = [f for f in candidates if f not in prior_facts and f != fact]
+            choices = unused or candidates
             focus = choices[relevant_fact(choices, chosen.rule, prior_facts + [fact])]
             suggested = facts.index(focus) + 1
-            request = {"revision": feedback, "side": data["side"],
+            request = {"counterpoint": opponent, "revision": feedback, "side": data["side"],
+                       "conditions": [term for _, term in checklist([chosen], data["question"])],
                        "question": pending or data["question"], "case_question": data["question"],
                        "facts": {suggested: focus}, "rules": {pool.index(chosen) + 1: chosen.rule},
                        "earlier_applications": data["earlier_applications"]}
+            if data.get("interrupted"):
+                request["surrounding_events"] = data["facts"]
             instruction = ("Use the sole numbered fact and rule. Copy their numbers exactly. " + role +
                            " Explain one consequence or limitation in a single sentence beginning with a concrete "
                            "detail from this fact. Do not speculate or supply missing facts. No citations.")
-    return chosen, facts[relevant_fact(facts, chosen.rule, prior_facts)], None
+    candidates = available(chosen)
+    return chosen, candidates[relevant_fact(candidates, chosen.rule, prior_facts)], None
 
 
 def public_turn(model, state, side, retrieve):
@@ -232,47 +296,95 @@ def public_turn(model, state, side, retrieve):
     facts = case_sentences(state)
     previous = prior_points(state, target)
     rules = candidate_rules(state, allowed)
-    pool = choose_pool(rules, previous)
+    pool = choose_pool(rules, [p.split("\nRule — ")[-1] for p in previous])
     pending = target.split("\n\n")[-1] if target else ""
     if not pending.startswith("Challenge "):
         pending = ""
     expected = turn_id(other, n - int(side == "prosecution"))
     if pending and not pending.startswith(f"Challenge {expected} — "):
         raise CitationError()
+    opposing = state.get(other + "_irac")
+    if opposing and (opposing.turn != expected or opposing.premise > len(facts)):
+        raise CitationError()
+    used_pairs = set(state.get("premises", []))
+    if opposing:
+        used_pairs.add((opposing.issue, opposing.premise))
+    if used_pairs:
+        counts = {r.issue: sum(name == r.issue for name, _ in used_pairs) for r in rules}
+        pool = [r for r in rules if counts[r.issue] == min(counts.values())]
+    if side == "defence" and opposing and (opposing.hypothesis or opposing.response == "unanswered"):
+        # Independently retrieve the rule before debating the other reading.
+        paired = [r for r in rules if r.issue == opposing.issue and r.rule == opposing.rule]
+        pool = paired or pool
     earlier = list(state.get("prior_applications", []))
     if application(target):
         earlier.append(application(target))
-    data = {"side": side, "phase": stage(n, limit), "question": question,
-            "facts": dict(enumerate(facts, 1)), "opponent": target,
+    counterpoint = None
+    if opposing:
+        counterpoint = dict(turn=opposing.turn, premise=facts[opposing.premise - 1],
+                            status=opposing.premise_status, issue=opposing.issue,
+                            application=opposing.application,
+                            conclusion=opposing.conclusion if opposing.application else None)
+    data = {"irac": True, "counterpoint": counterpoint, "used_issue_fact_pairs": sorted(used_pairs),
+            "conditions": {i: [term for _, term in checklist([r], question)] for i, r in enumerate(pool, 1)},
+            "side": side, "phase": stage(n, limit), "question": question,
+            "facts": dict(enumerate(facts, 1)), "challenge": pending,
             "agenda": state.get("agenda"), "prior_points": previous,
             "earlier_applications": earlier,
             "rules": {i: r.rule for i, r in enumerate(pool, 1)}}
     prior_facts = list(state.get("cited_facts", []))
+    if any(group == "private defence" for group, _ in checklist(rules, question)):
+        context = event_context(facts)
+        if context:
+            data.update(event_context=context, interrupted=time_gap(facts, context))
+            data["facts"] = {i: facts[i-1] for i in context}
     prior_facts.extend(f for f in facts if " My factual basis — " + f in target)
     data["unresolved_evidence"] = record_limits(facts)
-    data["unused_fact_numbers"] = [i for i, f in enumerate(facts, 1) if f not in prior_facts]
+    data["unused_fact_numbers"] = [i for i, f in data["facts"].items() if f not in prior_facts]
+    item = None
     keys, reason, fact, stance = [], "", "", ""
     if pool:
-        chosen, fact, plea = draft_application(model, data, facts, pool, pending, prior_facts)
+        fixed, contested = fact_roles(facts)
+        branch = None
+        # Prefer an expressly conditional reply to a disputed or interrupted narrative.
+        chosen = pool[0]
+        conditional_first = bool(data.get("interrupted") or contested or (opposing and opposing.hypothesis)
+                                 or any(key.startswith("in-iea-s27:") for key in chosen.sources))
+        if conditional_first:
+            branch = conditional_argument(model, ask, data, chosen, facts, used_pairs, duplicate_application)
+        if not branch and conditional_first:
+            # Do not replace a failed competing interpretation with an unconditional assertion.
+            candidates = [f for i, f in data["facts"].items() if (chosen.issue, i) not in used_pairs]
+            candidates = candidates or list(data["facts"].values())
+            fact = candidates[relevant_fact(candidates, chosen.rule, prior_facts)]
+            plea = None
+        elif not branch:
+            chosen, fact, plea = draft_application(model, data, facts, pool, pending, prior_facts)
+            if not plea and not conditional_first and checklist([chosen], question):
+                branch = conditional_argument(model, ask, data, chosen, facts, used_pairs, duplicate_application)
+        hypothesis = None
+        if branch:
+            number, hypothesis, effect = branch
+            fact = facts[number - 1]
+            plea = Plea(issue=pool.index(chosen) + 1, fact=number, position="limits",
+                        application=f"If {hypothesis}, then {effect}.",
+                        conclusion="This consequence depends on the proposed interpretation.",
+                        response="qualify")
         keys = list(chosen.sources)
-        point = chosen.rule
+        number = facts.index(fact) + 1
+        status = "stipulated" if number in fixed else "disputed" if number in contested else "recorded"
+        reason = plea.application.strip() if plea else ""
+        response = ("opening" if not opposing else plea.response if plea else "unanswered")
+        conclusion = plea.conclusion.strip() if plea else f"The effect of this fact on {chosen.issue} remains open."
+        item = Submission(turn=turn_id(side, n), issue=chosen.issue, rule=chosen.rule,
+                          authorities=tuple(keys), premise=number, premise_status=status,
+                          application=reason or None, hypothesis=hypothesis, conclusion=conclusion, response=response,
+                          responds_to=opposing.turn if opposing else None,
+                          opposing_premise=opposing.premise if opposing else None)
+        point = f"Issue — {item.issue}\nRule — {item.rule}"
         if point in previous:
-            point = (f"I apply {chosen.issue} to record fact {facts.index(fact) + 1}." if plea else
-                     f"I cannot advance {chosen.issue} beyond record fact {facts.index(fact) + 1}.")
-            if not plea and point in previous:
-                point = f"I leave {chosen.issue} unresolved on the existing evidence."
-        if plea:
-            reason = plea.application.strip()
-            stance = {"supports": "I rely on this fact.", "limits": "I qualify the argument.",
-                      "unresolved": "I leave that point open."}[plea.position]
-        if not reason:
-            kind = pending.splitlines()[0].split(" — ")[-1] if pending else "opening"
-            stance = {
-                "threshold": f"I cannot establish every condition for {chosen.issue} from this fact.",
-                "scope": f"I limit my submission to {chosen.issue}.",
-                "evidence": f"This is the evidence I rely on for {chosen.issue}.",
-                "conflict": f"I leave the factual dispute about {chosen.issue} open.",
-            }.get(kind, f"My submission is limited to {chosen.issue}.")
+            point = f"Issue — {item.issue}\nPremise — {public_fact(fact, facts)}\nRule — {item.rule}"
+        stance = f"{item.turn} relies on {status} fact {number}."
     elif state.get("facts_only"):
         point = "I restrict this submission to the record."
         fact = facts[relevant_fact(facts, question, prior_facts)]
@@ -288,8 +400,12 @@ def public_turn(model, state, side, retrieve):
         if fact in state.get("cited_facts", []) or " My factual basis — " + fact in target:
             fact = f"Record fact {facts.index(fact) + 1}."
         argument += prefix + stance + " My factual basis — " + fact
+        if item and opposing:
+            argument += f"\nCounterpoint — {opposing.turn}, fact {opposing.premise} ({item.response})."
         if reason:
             argument += "\nApplication — " + reason
+        if item:
+            argument += "\nConclusion — " + item.conclusion
     elif pending:
         argument += "\nThe available material is insufficient. My factual basis — Unresolved."
     if target and not (side == "defence" and n == limit):
@@ -302,4 +418,4 @@ def public_turn(model, state, side, retrieve):
     check_prose(argument)
     protect_argument(argument, memory, saved, query=query)
     return {side + "_argument": argument, side + "_sources": sources,
-            side + "_memory": saved, "remember_public_argument": False}
+            side + "_irac": item, side + "_memory": saved, "remember_public_argument": False}

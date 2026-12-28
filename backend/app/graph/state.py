@@ -1,5 +1,6 @@
 from typing import TypedDict, Annotated, List, Optional
 import operator
+from app.models.issues import Submission
 from app.models.schemas import Source, JudgeScores, FinalVerdictOutput, PublicRound
 
 class DebateInput(TypedDict):
@@ -11,6 +12,8 @@ class DebateInput(TypedDict):
 
 
 class DebateState(DebateInput):
+    prosecution_irac: Optional[Submission]
+    defence_irac: Optional[Submission]
     prosecution_argument: str
     prosecution_sources: List[Source]
 

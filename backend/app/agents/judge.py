@@ -13,6 +13,9 @@ from app.agents.progression import progress, describe_issue
 from app.graph.state import DebateState
 from app.agents.limits import bounded_finding
 from app.agents.courtroom import ask, audit, public_fact, public_rules
+from app.rag.hybrid import tokens
+from app.agents import elements
+from app.models.schemas import ReviewedVerdict
 
 
 def _context(state, *, final):
@@ -67,7 +70,7 @@ def _local_evaluation(model, state, transcript, allowed):
     """Constrain the shared assessment to scores and a public issue for the next round."""
     prompt = ChatPromptTemplate.from_messages([
         ("system", "Score both submissions for validity, coherence and precedent support from 0 to 10. "
-         "Evaluate each answer against its attached question and fact. Penalize evasive replies. Evaluate this pair independently against the facts and cited evidence. Penalize omitted conditions, irrelevant citations and failure to respond. Allow ties. Identify each side’s main gap independently: missing condition, weak factual application, weak response, or none. "
+         "Evaluate each answer against its attached question and fact. Credit a conditional argument only for a defensible inference and a responsive consequence, never as proof. Penalize evasive replies. Evaluate this pair independently against the facts and cited evidence. Penalize omitted conditions, irrelevant citations and failure to respond. Allow ties. Identify each side’s main gap independently: missing condition, weak factual application, weak response, or none. "
          "Reserve 9-10 for a direct answer applying the stipulated facts. A hypothetical exception alone does not establish applicability. Assess each side's own point, never credit an opponent's words repeated in a question. Choose the most important remaining issue: facts, evidence or rebuttal."),
         ("user", "Question: {question}\nCase: {facts}\nPublic record: {record}"),
     ])
@@ -77,6 +80,11 @@ def _local_evaluation(model, state, transcript, allowed):
         entry["argument"] = expand_fact_references(entry["argument"], state)
     keys = {key for argument in current.values() for key in argument["cited_chunks"]}
     record = {"submissions": current, "evidence": {k: allowed[k].relevant_text for k in sorted(keys)}}
+    previous = state.get("debate_history", [])
+    if previous and previous[-1].issue_record:
+        target = previous[-1].issue_record.submissions.get("defence")
+        if target:
+            record["prior_defence_premise_for_reply_only"] = target.model_dump(exclude={"authorities"})
     result = invoke_with_backoff(prompt | model.with_structured_output(LocalEvaluation), {
         "question": state["legal_question"], "facts": state["case_facts"], "record": json.dumps(record),
     })
@@ -88,6 +96,13 @@ def _local_evaluation(model, state, transcript, allowed):
         ("user", "Question: {question}\nFacts: {facts}\nRecord: {record}\nMarks: {marks}"),
     ])
     facts = case_sentences(state)
+    for side in current:
+        item = state.get(side + "_irac")
+        if item and not item.application:
+            marks = getattr(result.scores, side)
+            marks.logical_coherence = min(5, marks.logical_coherence)
+            marks.legal_validity = min(7, marks.legal_validity)
+            setattr(result, side + "_gap", "response" if item.responds_to else "application")
     rationale = invoke_with_backoff(explain | model.with_structured_output(RoundReasons), {
         "question": state["legal_question"], "facts": json.dumps(dict(enumerate(facts, 1))),
         "record": json.dumps(record), "marks": result.model_dump_json(),
@@ -121,9 +136,14 @@ def _local_evaluation(model, state, transcript, allowed):
         if basis.fact > len(facts):
             basis.fact = 1
             basis.application = "unresolved"
-        fact = facts[basis.fact - 1]
+        item = state.get(side + "_irac")
+        fact = facts[(item.premise if item else basis.fact) - 1]
         application = basis.application
-        match = condition_fact(point, facts)
+        match = None if item else condition_fact(point, facts)
+        if item and not item.application:
+            application = "unresolved"
+            basis.validity = "condition_missing"
+            basis.coherence = "unanswered" if item.responds_to else "partial"
         if match:
             fact, opposite = match
             application = "exception" if opposite else "supports"
@@ -136,20 +156,25 @@ def _local_evaluation(model, state, transcript, allowed):
             "secondary": "The point concerns a related issue. It leaves the effect of this fact unresolved.",
             "unresolved": "Counsel has yet to explain how this fact leads to the proposed outcome.",
         }[application]
+        if item and item.hypothesis:
+            assessment_text = "The argument tests a conditional interpretation. The premise remains unproved."
         answer = next((part for part in current[side]["argument"].split("\n\n")
                        if part.startswith("Answer to ")), None)
         heading = answer.split(" — ")[0] if answer else "Submission"
         reasons = [f"{side.title()} — {point}", f"{heading} assessed against the record — {fact} {assessment_text}"]
-        if answer:
-            lines = answer.splitlines()
-            reply, _, cited_fact = lines[1].partition(" My factual basis — ")
+        if answer or (item and item.responds_to):
+            lines = (answer or current[side]["argument"]).splitlines()
+            basis_line = next((line for line in lines if " My factual basis — " in line), "")
+            reply, _, cited_fact = basis_line.partition(" My factual basis — ")
             applied = any(line.startswith("Application — ") for line in lines)
             quality = basis.quality
+            if item and item.responds_to:
+                reasons.append(f"Reply to {item.responds_to} on fact {item.opposing_premise} — {item.response}.")
             if not applied or not current[side]["cited_chunks"]:
                 quality = "partial" if cited_fact in facts else "evasive"
             elif quality == "opening":
                 quality = "partial"
-            elif quality == "conceded" and not reply.startswith(("I accept", "I offer", "I do not", "It only", "I rely on it only")):
+            elif quality == "conceded" and not (item and item.response == "concede") and not reply.startswith(("I accept", "I offer", "I do not", "It only", "I rely on it only")):
                 quality = "partial"
             if quality == "full" and cited_fact != fact and application == "unresolved":
                 quality = "partial"
@@ -305,26 +330,49 @@ def unresolved_record(model, state, issue):
     return review.depends_on_conflict and review.independent_fact not in independent
 
 
+def supported_finding(model, text, facts, question, rules):
+    """Require an actual record detail beyond restating the question."""
+    details = set(tokens(" ".join(facts))) - set(tokens(question))
+    common = set("that this their there these those they them which what when were been also have "
+                 "after before only more about would could should because other while under".split())
+    if not any(len(term) >= 4 and term not in common for term in details.intersection(tokens(text))):
+        return False
+    return audit(model, text, facts, question, rules)
+
+
 def _local_verdict(model, state, transcript, allowed):
     """Choose from verified submissions. Preserve the full record and original citations."""
     history = state["debate_history"]
     facts = case_sentences(state)
     rules = public_rules(state, allowed)
+    findings = elements.assess(model, ask, facts, elements.checklist(rules, state["legal_question"]))
     rows = json.loads(transcript)
     for row, entry in zip(rows, history, strict=True):
         row.pop("evaluation")
         if entry.issue_record:
             row["issues"] = describe_issue(entry.issue_record)
         for side in ("prosecution", "defence"):
+            submission = entry.issue_record.submissions.get(side) if entry.issue_record else None
+            if submission:
+                if submission.hypothesis:
+                    row[side] = submission.model_dump(include={"turn", "issue", "premise", "premise_status",
+                                                               "responds_to", "opposing_premise", "response"})
+                    row[side]["conditional_only"] = True
+                else:
+                    row[side] = submission.model_dump(exclude={"authorities"})
+                continue
             text = expand_fact_references(row[side]["argument"], state)
             row[side] = text.split("\n\nChallenge ")[0]
     decision = ask(model, LocalDecision,
         "Decide the precise legal question, not a generic winner or definition. "
         "Treat allegations as unproved and conditions as binding. Use all rounds and only supplied rules. "
+        "Follow each opposing premise link. Compare the challenged inference with the answering fact. "
+        "An unanswered premise or concession is not proof. Premises refer to numbered facts starting at one. "
         "In one sentence of at most forty words give a specific answer explaining how the facts affect the outcome. "
         "Contrast competing conditions where relevant. Choose undecided when neither side proves its premise. "
         "Do not invent citations, remedies, findings or facts. Use only round numbers provided.",
         dict(question=state["legal_question"], facts=facts, rounds=rows,
+             conditions=[f.model_dump(exclude={"authorities"}) for f in findings],
              rules=[p.rule for p in rules]))
     rounds = {r.round_number: r for r in history}
     for field in ("decisive_round", "supporting_round", "strongest_prosecution_round", "strongest_defence_round"):
@@ -345,11 +393,18 @@ def _local_verdict(model, state, transcript, allowed):
         gap = " ".join(public_fact(facts[i-1], facts) for i in issue.evidence_gaps)
         reasoning = " ".join([*([r.rule for r in rules[:2]]), gap,
                               "Neither account is independently established. The disputed premise remains open."])
+    elif elements.gaps(findings):
+        outcome = elements.limited_result(findings)
+        reasoning = " ".join(dict.fromkeys(r.rule for r in rules))
+    elif any(f.group == "discovery exception" for f in findings):
+        outcome = ("The discovery exception supports only the information distinctly related to "
+                   "the proved discovery. It does not extend to the whole confession.")
+        reasoning = " ".join(dict.fromkeys(r.rule for r in rules))
     elif boundary:
         outcome, reasoning, fact_number = boundary
-        reasoning = f"Record fact {fact_number} — {facts[fact_number - 1]} " + reasoning
+        reasoning = f"Record fact {fact_number} — {public_fact(facts[fact_number - 1], facts)} " + reasoning
     else:
-        supported = audit(model, conclusion, facts, state["legal_question"], [r.rule for r in rules])
+        supported = supported_finding(model, conclusion, facts, state["legal_question"], [r.rule for r in rules])
         if not supported:
             # Use a reviewed, case-specific submission only if it answers the full question.
             from app.agents.progression import application
@@ -358,7 +413,13 @@ def _local_verdict(model, state, transcript, allowed):
                                               pair[1] != decision.accepted_side))
             for entry, side in candidates:
                 alternative = application(getattr(entry, side + "_argument"))
-                if alternative and audit(model, alternative, facts, state["legal_question"], [r.rule for r in rules]):
+                item = entry.issue_record.submissions.get(side) if entry.issue_record else None
+                if item and item.hypothesis:
+                    continue
+                if item and item.application:
+                    alternative = item.application.rstrip(".") + ", so " + (
+                        "the " + item.conclusion[4:] if item.conclusion.startswith("The ") else item.conclusion)
+                if alternative and supported_finding(model, alternative, facts, state["legal_question"], [r.rule for r in rules]):
                     conclusion, supported = alternative, True
                     decisive = entry
                     break
@@ -369,8 +430,14 @@ def _local_verdict(model, state, transcript, allowed):
             outcome = "Insufficient support for a definitive finding."
             reasoning = " ".join([r.rule for r in rules] + [
                 "The proposed application of these rules could not be verified against the record."])
+    if findings:
+        references = sorted({item.fact for item in findings if item.fact}
+                            | {number for item in findings for number in item.context})
+        evidence = " ".join(f"Record fact {i} — {public_fact(facts[i-1], facts)}" for i in references)
+        reasoning = "\n\n".join(filter(None, (reasoning, elements.describe(findings), evidence)))
     check_prose(reasoning, outcome)
-    return FinalVerdictOutput(
+    return ReviewedVerdict(
+        elements=findings,
         verdict=outcome, legal_reasoning=reasoning,
         strongest_prosecution=rounds[decision.strongest_prosecution_round].prosecution_argument,
         strongest_defence=rounds[decision.strongest_defence_round].defence_argument,

@@ -31,6 +31,8 @@ def test_court_reconstructs_only_public_sources(corpus, case, required):
     state = SCENARIOS[case]
     available = evidence(corpus)
     pool = courtroom.candidate_rules(state, available)
+    checks = judge.elements.checklist(pool, state["legal_question"])
+    assert checks and all(set(rule.sources) <= available.keys() for rule in checks.values())
     assert required <= {p.issue for p in pool}
     actual = {k: available[k] for p in pool for k in p.sources}
     rebuilt = courtroom.public_rules({"legal_question": state["legal_question"]}, actual)
@@ -60,7 +62,9 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
     def wire(self, schema, **kwargs):
         traces[-1].append((schema.__name__, kwargs["method"]))
         answer = {
-            courtroom.Plea: dict(issue=1, fact=1, position="supports",
+            judge.elements.Selections: dict(findings=[dict(element=1, fact=1, status="supported")]),
+            judge.elements.PremiseCheck: dict(relation="direct", excerpt="disclosed a cognizable offence"),
+            courtroom.Plea: dict(issue=1, fact=1, position="supports", conclusion="Registration is required.", response="challenge",
                                 application="The report disclosed a cognizable offence so registration follows."),
             courtroom.Audit: dict(supported=True, answers_question=True, assumes_missing_fact=False),
             judge.LocalEvaluation: dict(scores=dict(prosecution=marks, defence=marks), focus="facts",
@@ -87,6 +91,7 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
     assert results[2]["final_verdict_details"] == results[1]["final_verdict_details"]
     assert [name for name, _ in traces[0]] == [name for name, _ in traces[1]]
     assert results[0]["final_verdict_details"] == results[1]["final_verdict_details"]
+    assert results[0]["final_verdict_details"].elements[0].fact == 1
     assert results[0]["debate_history"] == results[1]["debate_history"]
     first, second, closing = results[0]["debate_history"]
     assert first.issue_record and "Challenge Defence R1" in first.defence_argument
@@ -94,6 +99,16 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
     assert second.evaluation.scores.prosecution.logical_coherence <= 7
     assert "Challenge Defence R3" not in closing.defence_argument
     assert not application(first.defence_argument)
+    opening = first.issue_record.submissions["prosecution"]
+    assert opening.application and opening.conclusion == "Registration is required."
+    assert opening.premise == 1 and opening.responds_to is None
+    assert opening.authorities == tuple(s.metadata["chunk_id"] for s in first.prosecution_sources)
+    for row in (first, second, closing):
+        reply = row.issue_record.submissions["defence"]
+        assert reply.responds_to == row.issue_record.submissions["prosecution"].turn
+        assert reply.response == "unanswered" and not reply.application
+        assert row.evaluation.scores.defence.logical_coherence <= 5
+    assert second.issue_record.submissions["prosecution"].responds_to == "Defence R1"
     assert len(results[0]["final_verdict_details"].round_impacts) == 3
 
 def test_switch_from_local_model_to_groq(monkeypatch):

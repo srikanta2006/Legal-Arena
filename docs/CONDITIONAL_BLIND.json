@@ -1,0 +1,2289 @@
+{
+  "railway": {
+    "manifest_sha256": "2e83913a25e0054be4087d89c8b63c510a701675bb9b3d42f4b9af0dde099cd7",
+    "cosine_threshold": 0.84,
+    "cases": {
+      "holdout": {
+        "title": "Fictional holdout dispute (2025)",
+        "facts": "On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform. Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. Rohan, fearing for his safety, took a step back and reached into his bag for his personal alarm, a pepper spray, which he had carried with him since a previous incident. Ramesh, noticing Rohan's defensive move, took a step closer and growled menacingly. Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. The platform's announcement system, which was broadcasting a safety message, momentarily interrupted the situation, allowing the railway authorities to arrive promptly and take Ramesh into custody.",
+        "legal_question": "Does private defence justify the force used given its timing and necessity?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "BNS Section 34",
+          "BNS Section 37",
+          "BNS Section 40"
+        ]
+      }
+    },
+    "before": {
+      "totals": {
+        "completed": 1,
+        "rounds": 3,
+        "submissions": 6,
+        "sourced": 6,
+        "applications": 0,
+        "replies": 4,
+        "applied_replies": 0,
+        "application_pairs": 0,
+        "similar_pairs": 0,
+        "repeated_openings": 0,
+        "traced": 6,
+        "linked": 5,
+        "linked_applications": 0,
+        "repeated_premises": 0,
+        "conditional_applications": 0,
+        "conditional_replies": 0,
+        "elements": 2,
+        "verified_conditions": 0
+      },
+      "trials": {
+        "holdout": {
+          "metrics": {
+            "completed": 1,
+            "rounds": 3,
+            "submissions": 6,
+            "sourced": 6,
+            "applications": 0,
+            "replies": 4,
+            "applied_replies": 0,
+            "application_pairs": 0,
+            "similar_pairs": 0,
+            "matches": [],
+            "repeated_openings": 0,
+            "traced": 6,
+            "linked": 5,
+            "linked_applications": 0,
+            "repeated_premises": 0,
+            "conditional_applications": 0,
+            "conditional_replies": 0,
+            "elements": 2,
+            "verified_conditions": 0
+          },
+          "record": {
+            "submissions": [
+              {
+                "label": "prosecution R1",
+                "side": "prosecution",
+                "point": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.",
+                "public_text": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nConclusion — The effect of this fact on necessity remains open.",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s37",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                    "section": "37",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 15,
+                    "page_end": 15,
+                    "chunk_id": "in-2023-45-s37:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R1",
+                "side": "defence",
+                "point": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                "public_text": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nDefence R1 relies on recorded fact 7. My factual basis — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nCounterpoint — Prosecution R1, fact 6 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R2",
+                "side": "prosecution",
+                "point": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                "public_text": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 8. My factual basis — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.\nCounterpoint — Defence R1, fact 7 (unanswered).\nConclusion — The effect of this fact on onset remains open.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R2",
+                "side": "defence",
+                "point": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.",
+                "public_text": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 7. My factual basis — Record fact 7.\nCounterpoint — Prosecution R2, fact 8 (unanswered).\nConclusion — The effect of this fact on necessity remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s37",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                    "section": "37",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 15,
+                    "page_end": 15,
+                    "chunk_id": "in-2023-45-s37:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R3",
+                "side": "prosecution",
+                "point": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                "public_text": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Defence R2, fact 7 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R3",
+                "side": "defence",
+                "point": "Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                "public_text": "Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Prosecution R3, fact 6 (unanswered).\nConclusion — The effect of this fact on onset remains open.",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              }
+            ],
+            "rounds": [
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R1",
+                      "issue": "necessity",
+                      "rule": "Private defence permits no more harm than is necessary for protection.",
+                      "authorities": [
+                        "in-2023-45-s37:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on necessity remains open.",
+                      "responds_to": null,
+                      "opposing_premise": null,
+                      "response": "opening"
+                    },
+                    "defence": {
+                      "turn": "Defence R1",
+                      "issue": "duration",
+                      "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 7,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on duration remains open.",
+                      "responds_to": "Prosecution R1",
+                      "opposing_premise": 6,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Controlling rule and competing positions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "application",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    },
+                    "defence": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": "Which opposing inference is unsupported by the cited passage?"
+                },
+                "observations": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Explain how the facts meet the test.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R2",
+                      "issue": "onset",
+                      "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 8,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on onset remains open.",
+                      "responds_to": "Defence R1",
+                      "opposing_premise": 7,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R2",
+                      "issue": "necessity",
+                      "rule": "Private defence permits no more harm than is necessary for protection.",
+                      "authorities": [
+                        "in-2023-45-s37:chunk:0"
+                      ],
+                      "premise": 7,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on necessity remains open.",
+                      "responds_to": "Prosecution R2",
+                      "opposing_premise": 8,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Factual application and exceptions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.399,
+                      "prior_round": 1
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.39,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": "Which consequence can the record establish and which premise remains unproved?"
+                },
+                "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R3",
+                      "issue": "duration",
+                      "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on duration remains open.",
+                      "responds_to": "Defence R2",
+                      "opposing_premise": 7,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R3",
+                      "issue": "onset",
+                      "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on onset remains open.",
+                      "responds_to": "Prosecution R3",
+                      "opposing_premise": 6,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Remaining dispute and consequences",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.431,
+                      "prior_round": 2
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.6,
+                      "prior_round": 2
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": null
+                },
+                "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              }
+            ],
+            "cross_speaker_reuse": [],
+            "verdict": {
+              "round_impacts": [
+                {
+                  "round_number": 1,
+                  "impact": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Explain how the facts meet the test.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                },
+                {
+                  "round_number": 2,
+                  "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                },
+                {
+                  "round_number": 3,
+                  "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                }
+              ],
+              "decisive_round": 2,
+              "verdict": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used.",
+              "legal_reasoning": "Private defence permits no more harm than is necessary for protection. Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nPrivate defence — harm limited to what was necessary for protection is unverified. Private defence — reasonable apprehension of bodily danger at the time of force is unverified.\n\nRecord fact 6 — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Record fact 7 — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Record fact 8 — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.",
+              "strongest_prosecution": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nConclusion — The effect of this fact on necessity remains open.",
+              "strongest_defence": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 7. My factual basis — Record fact 7.\nCounterpoint — Prosecution R2, fact 8 (unanswered).\nConclusion — The effect of this fact on necessity remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "key_authorities": [
+                "Bharatiya Nyaya Sanhita, 2023, section 37",
+                "Bharatiya Nyaya Sanhita, 2023, section 40"
+              ],
+              "decisive_issue": "Does private defence justify the force used given its timing and necessity?",
+              "what_turned_the_case": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used. Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly.",
+              "elements": [
+                {
+                  "group": "private defence",
+                  "condition": "harm limited to what was necessary for protection",
+                  "authorities": [
+                    "in-2023-45-s37:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "unverified",
+                  "fact": null,
+                  "context": [
+                    6,
+                    7,
+                    8
+                  ],
+                  "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+                },
+                {
+                  "group": "private defence",
+                  "condition": "reasonable apprehension of bodily danger at the time of force",
+                  "authorities": [
+                    "in-2023-45-s40:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "unverified",
+                  "fact": null,
+                  "context": [
+                    6,
+                    7,
+                    8
+                  ],
+                  "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+                }
+              ]
+            },
+            "status": "completed",
+            "case_id": "dfc90178-a103-4eb6-8d4e-fb300b6ed7ac",
+            "round_totals": [
+              {
+                "prosecution": 20,
+                "defence": 21
+              },
+              {
+                "prosecution": 20,
+                "defence": 21
+              },
+              {
+                "prosecution": 20,
+                "defence": 21
+              }
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "totals": {
+        "completed": 1,
+        "rounds": 3,
+        "submissions": 6,
+        "sourced": 6,
+        "applications": 3,
+        "replies": 4,
+        "applied_replies": 1,
+        "application_pairs": 3,
+        "similar_pairs": 0,
+        "repeated_openings": 0,
+        "traced": 6,
+        "linked": 5,
+        "linked_applications": 2,
+        "repeated_premises": 0,
+        "conditional_applications": 1,
+        "conditional_replies": 0,
+        "elements": 2,
+        "verified_conditions": 0
+      },
+      "trials": {
+        "holdout": {
+          "metrics": {
+            "completed": 1,
+            "rounds": 3,
+            "submissions": 6,
+            "sourced": 6,
+            "applications": 3,
+            "replies": 4,
+            "applied_replies": 1,
+            "application_pairs": 3,
+            "similar_pairs": 0,
+            "matches": [],
+            "repeated_openings": 0,
+            "traced": 6,
+            "linked": 5,
+            "linked_applications": 2,
+            "repeated_premises": 0,
+            "conditional_applications": 1,
+            "conditional_replies": 0,
+            "elements": 2,
+            "verified_conditions": 0
+          },
+          "record": {
+            "submissions": [
+              {
+                "label": "prosecution R1",
+                "side": "prosecution",
+                "point": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.",
+                "public_text": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nApplication — If Ajay's timely intervention caused Ramesh to momentarily freeze, allowing Rohan to react further, then the case for harm limited to what was necessary for protection becomes weaker.\nConclusion — This consequence depends on the proposed interpretation.",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s37",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                    "section": "37",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 15,
+                    "page_end": 15,
+                    "chunk_id": "in-2023-45-s37:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R1",
+                "side": "defence",
+                "point": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.",
+                "public_text": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.\n\nDefence R1 relies on recorded fact 7. My factual basis — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nCounterpoint — Prosecution R1, fact 6 (challenge).\nApplication — The unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further, which weakens the case for harm limited to what was necessary for protection.\nConclusion — It remains unclear whether the force used was justified given its timing and necessity.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s37",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                    "section": "37",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 15,
+                    "page_end": 15,
+                    "chunk_id": "in-2023-45-s37:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R2",
+                "side": "prosecution",
+                "point": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                "public_text": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 8. My factual basis — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.\nCounterpoint — Defence R1, fact 7 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R2",
+                "side": "defence",
+                "point": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                "public_text": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Prosecution R2, fact 8 (challenge).\nApplication — Ajay's timely intervention limits the application of Prosecution R2 by introducing an intervening event that weakens the case for harm limited to what was necessary for protection.\nConclusion — It remains unclear whether the force used by Rohan was justified given the timing and necessity, considering the unexpected interruption by Ajay.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R3",
+                "side": "prosecution",
+                "point": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                "public_text": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Defence R2, fact 6 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R3",
+                "side": "defence",
+                "point": "Issue — onset\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                "public_text": "Issue — onset\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 7. My factual basis — Record fact 7.\nCounterpoint — Prosecution R3, fact 6 (unanswered).\nConclusion — The effect of this fact on onset remains open.",
+                "sources": [
+                  {
+                    "document_id": "in-2023-45-s40",
+                    "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                    "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                    "section": "40",
+                    "act_number": 45,
+                    "code": "BNS",
+                    "year": 2023,
+                    "jurisdiction": "India",
+                    "document_type": "Statute",
+                    "edition": "As enacted, 25 December 2023",
+                    "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                    "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                    "page_start": 16,
+                    "page_end": 16,
+                    "chunk_id": "in-2023-45-s40:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              }
+            ],
+            "rounds": [
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 8,
+                    "logical_coherence": 9,
+                    "precedent_support": 7
+                  },
+                  "defence": {
+                    "legal_validity": 9,
+                    "logical_coherence": 8,
+                    "precedent_support": 8
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R1",
+                      "issue": "necessity",
+                      "rule": "Private defence permits no more harm than is necessary for protection.",
+                      "authorities": [
+                        "in-2023-45-s37:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": "If Ajay's timely intervention caused Ramesh to momentarily freeze, allowing Rohan to react further, then the case for harm limited to what was necessary for protection becomes weaker.",
+                      "hypothesis": "Ajay's timely intervention caused Ramesh to momentarily freeze, allowing Rohan to react further",
+                      "conclusion": "This consequence depends on the proposed interpretation.",
+                      "responds_to": null,
+                      "opposing_premise": null,
+                      "response": "opening"
+                    },
+                    "defence": {
+                      "turn": "Defence R1",
+                      "issue": "necessity",
+                      "rule": "Private defence permits no more harm than is necessary for protection.",
+                      "authorities": [
+                        "in-2023-45-s37:chunk:0"
+                      ],
+                      "premise": 7,
+                      "premise_status": "recorded",
+                      "application": "The unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further, which weakens the case for harm limited to what was necessary for protection.",
+                      "hypothesis": null,
+                      "conclusion": "It remains unclear whether the force used was justified given its timing and necessity.",
+                      "responds_to": "Prosecution R1",
+                      "opposing_premise": 6,
+                      "response": "challenge"
+                    }
+                  },
+                  "stage": "Controlling rule and competing positions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "none",
+                    "defence": "none"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    },
+                    "defence": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "applications": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    },
+                    "defence": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which condition is still unproved and what evidence bears on it?"
+                },
+                "observations": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening, application opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. The argument tests a conditional interpretation. The premise remains unproved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 7/10 — the argument does not show how the passage applies here.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. The stated condition needs to be distinguished from the fact assumed here. Reply to Prosecution R1 on fact 6 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the argument does not show how the passage applies here."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 9,
+                    "logical_coherence": 9,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R2",
+                      "issue": "duration",
+                      "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 8,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on duration remains open.",
+                      "responds_to": "Defence R1",
+                      "opposing_premise": 7,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R2",
+                      "issue": "onset",
+                      "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": "Ajay's timely intervention limits the application of Prosecution R2 by introducing an intervening event that weakens the case for harm limited to what was necessary for protection.",
+                      "hypothesis": null,
+                      "conclusion": "It remains unclear whether the force used by Rohan was justified given the timing and necessity, considering the unexpected interruption by Ajay.",
+                      "responds_to": "Prosecution R2",
+                      "opposing_premise": 8,
+                      "response": "challenge"
+                    }
+                  },
+                  "stage": "Factual application and exceptions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "none"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.482,
+                      "prior_round": 1
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.375,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.426,
+                      "prior_round": 1
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which consequence can the record establish and which premise remains unproved?"
+                },
+                "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R3",
+                      "issue": "duration",
+                      "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 6,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on duration remains open.",
+                      "responds_to": "Defence R2",
+                      "opposing_premise": 6,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R3",
+                      "issue": "onset",
+                      "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                      "authorities": [
+                        "in-2023-45-s40:chunk:0"
+                      ],
+                      "premise": 7,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on onset remains open.",
+                      "responds_to": "Prosecution R3",
+                      "opposing_premise": 6,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Remaining dispute and consequences",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.725,
+                      "prior_round": 2
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.719,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": null
+                },
+                "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              }
+            ],
+            "cross_speaker_reuse": [],
+            "verdict": {
+              "round_impacts": [
+                {
+                  "round_number": 1,
+                  "impact": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening, application opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. The argument tests a conditional interpretation. The premise remains unproved. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 7/10 — the argument does not show how the passage applies here.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. The stated condition needs to be distinguished from the fact assumed here. Reply to Prosecution R1 on fact 6 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 8/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the argument does not show how the passage applies here."
+                },
+                {
+                  "round_number": 2,
+                  "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+                },
+                {
+                  "round_number": 3,
+                  "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                }
+              ],
+              "decisive_round": 2,
+              "verdict": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used.",
+              "legal_reasoning": "Private defence permits no more harm than is necessary for protection. Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nPrivate defence — harm limited to what was necessary for protection is unverified. Private defence — reasonable apprehension of bodily danger at the time of force is unverified.\n\nRecord fact 6 — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Record fact 7 — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Record fact 8 — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.",
+              "strongest_prosecution": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nApplication — If Ajay's timely intervention caused Ramesh to momentarily freeze, allowing Rohan to react further, then the case for harm limited to what was necessary for protection becomes weaker.\nConclusion — This consequence depends on the proposed interpretation.",
+              "strongest_defence": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Prosecution R2, fact 8 (challenge).\nApplication — Ajay's timely intervention limits the application of Prosecution R2 by introducing an intervening event that weakens the case for harm limited to what was necessary for protection.\nConclusion — It remains unclear whether the force used by Rohan was justified given the timing and necessity, considering the unexpected interruption by Ajay.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "key_authorities": [
+                "Bharatiya Nyaya Sanhita, 2023, section 37",
+                "Bharatiya Nyaya Sanhita, 2023, section 40"
+              ],
+              "decisive_issue": "Does private defence justify the force used given its timing and necessity?",
+              "what_turned_the_case": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used. Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.",
+              "elements": [
+                {
+                  "group": "private defence",
+                  "condition": "harm limited to what was necessary for protection",
+                  "authorities": [
+                    "in-2023-45-s37:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "unverified",
+                  "fact": null,
+                  "context": [
+                    6,
+                    7,
+                    8
+                  ],
+                  "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+                },
+                {
+                  "group": "private defence",
+                  "condition": "reasonable apprehension of bodily danger at the time of force",
+                  "authorities": [
+                    "in-2023-45-s40:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "unverified",
+                  "fact": null,
+                  "context": [
+                    6,
+                    7,
+                    8
+                  ],
+                  "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+                }
+              ]
+            },
+            "status": "completed",
+            "case_id": "8738149d-7eee-48a6-b02d-9cbf2be21e5a",
+            "round_totals": [
+              {
+                "prosecution": 24,
+                "defence": 25
+              },
+              {
+                "prosecution": 20,
+                "defence": 27
+              },
+              {
+                "prosecution": 20,
+                "defence": 21
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "holdout": {
+    "manifest_sha256": "0ed6ec922a8e87ff4ce9848a29020d674ca94a6034d64cd96688be38ff47129f",
+    "cosine_threshold": 0.84,
+    "cases": {
+      "holdout": {
+        "title": "Fictional holdout dispute (2019)",
+        "facts": "The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. The police decided to take the suspect's statement as a potential clue and conducted a thorough search of the cell and surrounding areas, finding nothing of significance. It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.",
+        "legal_question": "Can the police confession or any portion be proved under the discovery exception?",
+        "jurisdiction": "India",
+        "applicable_laws": [
+          "IEA Section 25",
+          "IEA Section 26",
+          "IEA Section 27"
+        ]
+      }
+    },
+    "before": {
+      "totals": {
+        "completed": 1,
+        "rounds": 3,
+        "submissions": 6,
+        "sourced": 6,
+        "applications": 2,
+        "replies": 4,
+        "applied_replies": 1,
+        "application_pairs": 1,
+        "similar_pairs": 0,
+        "repeated_openings": 0,
+        "traced": 6,
+        "linked": 5,
+        "linked_applications": 1,
+        "repeated_premises": 0,
+        "conditional_applications": 0,
+        "conditional_replies": 0,
+        "elements": 4,
+        "verified_conditions": 4
+      },
+      "trials": {
+        "holdout": {
+          "metrics": {
+            "completed": 1,
+            "rounds": 3,
+            "submissions": 6,
+            "sourced": 6,
+            "applications": 2,
+            "replies": 4,
+            "applied_replies": 1,
+            "application_pairs": 1,
+            "similar_pairs": 0,
+            "matches": [],
+            "repeated_openings": 0,
+            "traced": 6,
+            "linked": 5,
+            "linked_applications": 1,
+            "repeated_premises": 0,
+            "conditional_applications": 0,
+            "conditional_replies": 0,
+            "elements": 4,
+            "verified_conditions": 4
+          },
+          "record": {
+            "submissions": [
+              {
+                "label": "prosecution R1",
+                "side": "prosecution",
+                "point": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nProsecution R1 relies on recorded fact 5. My factual basis — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nApplication — This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.\nConclusion — The police confession can be proved under the discovery exception.",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s25",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 25",
+                    "section": "25",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s25:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R1",
+                "side": "defence",
+                "point": "Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nDefence R1 relies on recorded fact 2. My factual basis — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look.\nCounterpoint — Prosecution R1, fact 5 (unanswered).\nConclusion — The effect of this fact on custody remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s26",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 26",
+                    "section": "26",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s26:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R2",
+                "side": "prosecution",
+                "point": "Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 5. My factual basis — Record fact 5.\nCounterpoint — Defence R1, fact 2 (unanswered).\nConclusion — The effect of this fact on discovery remains open.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R2",
+                "side": "defence",
+                "point": "Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 3. My factual basis — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nCounterpoint — Prosecution R2, fact 5 (challenge).\nApplication — The police's mental note of the suspect's admission does not directly relate to the discovered fact of the silver chain, so it cannot be proved under the discovery exception.\nConclusion — The application of the discovery exception is limited by the requirement of distinct relation to the discovered fact.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s25",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 25",
+                    "section": "25",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s25:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R3",
+                "side": "prosecution",
+                "point": "Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 5. My factual basis — Record fact 5.\nCounterpoint — Defence R2, fact 3 (unanswered).\nConclusion — The effect of this fact on custody remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s26",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 26",
+                    "section": "26",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s26:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R3",
+                "side": "defence",
+                "point": "Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 1. My factual basis — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nCounterpoint — Prosecution R3, fact 5 (unanswered).\nConclusion — The effect of this fact on discovery remains open.",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              }
+            ],
+            "rounds": [
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 8,
+                    "logical_coherence": 9,
+                    "precedent_support": 9
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R1",
+                      "issue": "police confession",
+                      "rule": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s25:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.",
+                      "conclusion": "The police confession can be proved under the discovery exception.",
+                      "responds_to": null,
+                      "opposing_premise": null,
+                      "response": "opening"
+                    },
+                    "defence": {
+                      "turn": "Defence R1",
+                      "issue": "custody",
+                      "rule": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s26:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 2,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on custody remains open.",
+                      "responds_to": "Prosecution R1",
+                      "opposing_premise": 5,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Controlling rule and competing positions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "none",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    },
+                    "defence": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "applications": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which opposing inference is unsupported by the cited passage?"
+                },
+                "observations": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 9,
+                    "logical_coherence": 9,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R2",
+                      "issue": "discovery",
+                      "rule": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on discovery remains open.",
+                      "responds_to": "Defence R1",
+                      "opposing_premise": 2,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R2",
+                      "issue": "police confession",
+                      "rule": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s25:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 3,
+                      "premise_status": "recorded",
+                      "application": "The police's mental note of the suspect's admission does not directly relate to the discovered fact of the silver chain, so it cannot be proved under the discovery exception.",
+                      "conclusion": "The application of the discovery exception is limited by the requirement of distinct relation to the discovered fact.",
+                      "responds_to": "Prosecution R2",
+                      "opposing_premise": 5,
+                      "response": "challenge"
+                    }
+                  },
+                  "stage": "Factual application and exceptions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "none"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.785,
+                      "prior_round": 1
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.735,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.488,
+                      "prior_round": 1
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which consequence can the record establish and which premise remains unproved?"
+                },
+                "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 2 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R2 assessed against the record — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. The point concerns a related issue. It leaves the effect of this fact unresolved. Reply to Prosecution R2 on fact 5 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R3",
+                      "issue": "custody",
+                      "rule": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s26:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on custody remains open.",
+                      "responds_to": "Defence R2",
+                      "opposing_premise": 3,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R3",
+                      "issue": "discovery",
+                      "rule": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 1,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "conclusion": "The effect of this fact on discovery remains open.",
+                      "responds_to": "Prosecution R3",
+                      "opposing_premise": 5,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Remaining dispute and consequences",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.692,
+                      "prior_round": 2
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.691,
+                      "prior_round": 2
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": null
+                },
+                "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R2 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 3 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R3 assessed against the record — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              }
+            ],
+            "cross_speaker_reuse": [],
+            "verdict": {
+              "round_impacts": [
+                {
+                  "round_number": 1,
+                  "impact": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+                },
+                {
+                  "round_number": 2,
+                  "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 2 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R2 assessed against the record — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. The point concerns a related issue. It leaves the effect of this fact unresolved. Reply to Prosecution R2 on fact 5 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+                },
+                {
+                  "round_number": 3,
+                  "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R2 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 3 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R3 assessed against the record — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                }
+              ],
+              "decisive_round": 1,
+              "verdict": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description, so the police confession can be proved under the discovery exception.",
+              "legal_reasoning": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nPolice confession — confession made to a police officer is supported (record fact 1). Discovery exception — information from an accused in police custody is supported (record fact 2). Discovery exception — a new discovery resulting from that information is supported (record fact 3). Discovery exception — information distinctly related to the discovered fact is supported (record fact 4).\n\nRecord fact 1 — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Record fact 2 — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Record fact 3 — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. Record fact 4 — The police decided to take the suspect's statement as a potential clue and conducted a thorough search of the cell and surrounding areas, finding nothing of significance.",
+              "strongest_prosecution": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nProsecution R1 relies on recorded fact 5. My factual basis — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nApplication — This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.\nConclusion — The police confession can be proved under the discovery exception.",
+              "strongest_defence": "Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 3. My factual basis — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nCounterpoint — Prosecution R2, fact 5 (challenge).\nApplication — The police's mental note of the suspect's admission does not directly relate to the discovered fact of the silver chain, so it cannot be proved under the discovery exception.\nConclusion — The application of the discovery exception is limited by the requirement of distinct relation to the discovered fact.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "key_authorities": [
+                "Indian Evidence Act, 1872, section 25",
+                "Indian Evidence Act, 1872, section 27",
+                "Indian Evidence Act, 1872, section 26"
+              ],
+              "decisive_issue": "Can the police confession or any portion be proved under the discovery exception?",
+              "what_turned_the_case": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description, so the police confession can be proved under the discovery exception. Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.",
+              "elements": [
+                {
+                  "group": "police confession",
+                  "condition": "confession made to a police officer",
+                  "authorities": [
+                    "in-iea-s25:chunk:0",
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 1,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "information from an accused in police custody",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 2,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "a new discovery resulting from that information",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 3,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "information distinctly related to the discovered fact",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 4,
+                  "context": [],
+                  "limitation": null
+                }
+              ]
+            },
+            "status": "completed",
+            "case_id": "2abef575-d9ca-4e83-8c9f-5c0a53f969c6",
+            "round_totals": [
+              {
+                "prosecution": 26,
+                "defence": 20
+              },
+              {
+                "prosecution": 20,
+                "defence": 27
+              },
+              {
+                "prosecution": 20,
+                "defence": 21
+              }
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "totals": {
+        "completed": 1,
+        "rounds": 3,
+        "submissions": 6,
+        "sourced": 6,
+        "applications": 2,
+        "replies": 4,
+        "applied_replies": 1,
+        "application_pairs": 1,
+        "similar_pairs": 0,
+        "repeated_openings": 0,
+        "traced": 6,
+        "linked": 5,
+        "linked_applications": 1,
+        "repeated_premises": 0,
+        "conditional_applications": 1,
+        "conditional_replies": 1,
+        "elements": 4,
+        "verified_conditions": 4
+      },
+      "trials": {
+        "holdout": {
+          "metrics": {
+            "completed": 1,
+            "rounds": 3,
+            "submissions": 6,
+            "sourced": 6,
+            "applications": 2,
+            "replies": 4,
+            "applied_replies": 1,
+            "application_pairs": 1,
+            "similar_pairs": 0,
+            "matches": [],
+            "repeated_openings": 0,
+            "traced": 6,
+            "linked": 5,
+            "linked_applications": 1,
+            "repeated_premises": 0,
+            "conditional_applications": 1,
+            "conditional_replies": 1,
+            "elements": 4,
+            "verified_conditions": 4
+          },
+          "record": {
+            "submissions": [
+              {
+                "label": "prosecution R1",
+                "side": "prosecution",
+                "point": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nProsecution R1 relies on recorded fact 5. My factual basis — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nApplication — This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.\nConclusion — The police confession can be proved under the discovery exception.",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s25",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 25",
+                    "section": "25",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s25:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R1",
+                "side": "defence",
+                "point": "Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nDefence R1 relies on recorded fact 2. My factual basis — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look.\nCounterpoint — Prosecution R1, fact 5 (unanswered).\nConclusion — The effect of this fact on custody remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s26",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 26",
+                    "section": "26",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s26:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R2",
+                "side": "prosecution",
+                "point": "Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 5. My factual basis — Record fact 5.\nCounterpoint — Defence R1, fact 2 (qualify).\nApplication — If The discovery of the silver chain is directly related to the suspect's description, as the suspect specifically mentioned the chain and volunteered to let the police take a look, then the police confession or any portion related to the discovery of the silver chain becomes stronger under the rule.\nConclusion — This consequence depends on the proposed interpretation.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R2",
+                "side": "defence",
+                "point": "Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 1. My factual basis — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nCounterpoint — Prosecution R2, fact 5 (unanswered).\nConclusion — The effect of this fact on discovery remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "prosecution R3",
+                "side": "prosecution",
+                "point": "Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 3. My factual basis — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nCounterpoint — Defence R2, fact 1 (unanswered).\nConclusion — The effect of this fact on police confession remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s25",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 25",
+                    "section": "25",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s25:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              },
+              {
+                "label": "defence R3",
+                "side": "defence",
+                "point": "Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                "public_text": "Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 5. My factual basis — Record fact 5.\nCounterpoint — Prosecution R3, fact 3 (unanswered).\nConclusion — The effect of this fact on custody remains open.",
+                "sources": [
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s26",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 26",
+                    "section": "26",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s26:chunk:0",
+                    "chunk_index": 0
+                  },
+                  {
+                    "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+                    "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+                    "jurisdiction": "India",
+                    "code": "IEA",
+                    "document_id": "in-iea-s27",
+                    "case_name": "Indian Evidence Act, 1872",
+                    "citation": "Indian Evidence Act, 1872, section 27",
+                    "section": "27",
+                    "year": 1872,
+                    "act_number": 1,
+                    "document_type": "Statute",
+                    "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+                    "page_start": 21,
+                    "page_end": 21,
+                    "chunk_id": "in-iea-s27:chunk:0",
+                    "chunk_index": 0
+                  }
+                ]
+              }
+            ],
+            "rounds": [
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 8,
+                    "logical_coherence": 9,
+                    "precedent_support": 9
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R1",
+                      "issue": "police confession",
+                      "rule": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s25:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.",
+                      "hypothesis": null,
+                      "conclusion": "The police confession can be proved under the discovery exception.",
+                      "responds_to": null,
+                      "opposing_premise": null,
+                      "response": "opening"
+                    },
+                    "defence": {
+                      "turn": "Defence R1",
+                      "issue": "custody",
+                      "rule": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s26:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 2,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on custody remains open.",
+                      "responds_to": "Prosecution R1",
+                      "opposing_premise": 5,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Controlling rule and competing positions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "none",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    },
+                    "defence": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "applications": {
+                    "prosecution": {
+                      "status": "opening",
+                      "similarity": null,
+                      "prior_round": null
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which opposing inference is unsupported by the cited passage?"
+                },
+                "observations": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 8,
+                    "logical_coherence": 9,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 7
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R2",
+                      "issue": "discovery",
+                      "rule": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": "If The discovery of the silver chain is directly related to the suspect's description, as the suspect specifically mentioned the chain and volunteered to let the police take a look, then the police confession or any portion related to the discovery of the silver chain becomes stronger under the rule.",
+                      "hypothesis": "The discovery of the silver chain is directly related to the suspect's description, as the suspect specifically mentioned the chain and volunteered to let the police take a look",
+                      "conclusion": "This consequence depends on the proposed interpretation.",
+                      "responds_to": "Defence R1",
+                      "opposing_premise": 2,
+                      "response": "qualify"
+                    },
+                    "defence": {
+                      "turn": "Defence R2",
+                      "issue": "discovery",
+                      "rule": "When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 1,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on discovery remains open.",
+                      "responds_to": "Prosecution R2",
+                      "opposing_premise": 5,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Factual application and exceptions",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "none",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.785,
+                      "prior_round": 1
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.647,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {
+                    "prosecution": {
+                      "status": "distinct",
+                      "similarity": 0.804,
+                      "prior_round": 1
+                    }
+                  },
+                  "evidence_gaps": [],
+                  "next_question": "Which consequence can the record establish and which premise remains unproved?"
+                },
+                "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. The argument tests a conditional interpretation. The premise remains unproved. Reply to Defence R1 on fact 2 — qualify. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R2 assessed against the record — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the argument does not show how the passage applies here. Address the opposing point directly."
+              },
+              {
+                "scores": {
+                  "prosecution": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 8
+                  },
+                  "defence": {
+                    "legal_validity": 7,
+                    "logical_coherence": 5,
+                    "precedent_support": 9
+                  }
+                },
+                "issues": {
+                  "submissions": {
+                    "prosecution": {
+                      "turn": "Prosecution R3",
+                      "issue": "police confession",
+                      "rule": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s25:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 3,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on police confession remains open.",
+                      "responds_to": "Defence R2",
+                      "opposing_premise": 1,
+                      "response": "unanswered"
+                    },
+                    "defence": {
+                      "turn": "Defence R3",
+                      "issue": "custody",
+                      "rule": "A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.",
+                      "authorities": [
+                        "in-iea-s26:chunk:0",
+                        "in-iea-s27:chunk:0"
+                      ],
+                      "premise": 5,
+                      "premise_status": "recorded",
+                      "application": null,
+                      "hypothesis": null,
+                      "conclusion": "The effect of this fact on custody remains open.",
+                      "responds_to": "Prosecution R3",
+                      "opposing_premise": 3,
+                      "response": "unanswered"
+                    }
+                  },
+                  "stage": "Remaining dispute and consequences",
+                  "stipulated": [],
+                  "contested": [],
+                  "gaps": {
+                    "prosecution": "response",
+                    "defence": "response"
+                  },
+                  "concessions": [],
+                  "novelty": {
+                    "prosecution": {
+                      "status": "similar",
+                      "similarity": 0.89,
+                      "prior_round": 1
+                    },
+                    "defence": {
+                      "status": "distinct",
+                      "similarity": 0.834,
+                      "prior_round": 1
+                    }
+                  },
+                  "applications": {},
+                  "evidence_gaps": [],
+                  "next_question": null
+                },
+                "observations": "Remaining dispute and consequences. Prosecution — similar relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R2 assessed against the record — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 1 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R3 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 3 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              }
+            ],
+            "cross_speaker_reuse": [],
+            "verdict": {
+              "round_impacts": [
+                {
+                  "round_number": 1,
+                  "impact": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+                },
+                {
+                  "round_number": 2,
+                  "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Issue — discovery\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R1 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. The argument tests a conditional interpretation. The premise remains unproved. Reply to Defence R1 on fact 2 — qualify. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — discovery\nPremise — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation.\nRule — When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R2 assessed against the record — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the argument does not show how the passage applies here. Address the opposing point directly."
+                },
+                {
+                  "round_number": 3,
+                  "impact": "Remaining dispute and consequences. Prosecution — similar relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — police confession\nPremise — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission.\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Defence R2 assessed against the record — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 1 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — custody\nPremise — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Answer to Prosecution R3 assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 3 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+                }
+              ],
+              "decisive_round": 1,
+              "verdict": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description, so the police confession can be proved under the discovery exception.",
+              "legal_reasoning": "A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nPolice confession — confession made to a police officer is supported (record fact 1). Discovery exception — information from an accused in police custody is supported (record fact 2). Discovery exception — a new discovery resulting from that information is supported (record fact 3). Discovery exception — information distinctly related to the discovered fact is supported (record fact 4).\n\nRecord fact 1 — The suspect, detained for questioning in a 2019 case, was brought to the police station and placed in a holding cell for 2 hours before being taken out for interrogation. Record fact 2 — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Record fact 3 — Police, already aware of the suspect's history of jewelry thefts, didn't find anything unusual in the initial search but made a mental note of the suspect's admission. Record fact 4 — The police decided to take the suspect's statement as a potential clue and conducted a thorough search of the cell and surrounding areas, finding nothing of significance.",
+              "strongest_prosecution": "Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nProsecution R1 relies on recorded fact 5. My factual basis — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes.\nApplication — This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description.\nConclusion — The police confession can be proved under the discovery exception.",
+              "strongest_defence": "Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception.\n\nDefence R1 relies on recorded fact 2. My factual basis — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look.\nCounterpoint — Prosecution R1, fact 5 (unanswered).\nConclusion — The effect of this fact on custody remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "key_authorities": [
+                "Indian Evidence Act, 1872, section 25",
+                "Indian Evidence Act, 1872, section 27",
+                "Indian Evidence Act, 1872, section 26"
+              ],
+              "decisive_issue": "Can the police confession or any portion be proved under the discovery exception?",
+              "what_turned_the_case": "This fact meets the condition that the discovery must be distinctly related to the discovered fact, as the police finding the silver chain is directly related to the suspect's description, so the police confession can be proved under the discovery exception. Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — police confession\nRule — A confession made to a police officer cannot be proved against an accused as a whole. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — It wasn't until the police checked the suspect's belongings, left outside the cell during the search, that they discovered a silver chain, matching the suspect's description, hidden amongst their clothes. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly.\n\nDefence — Issue — custody\nRule — A custodial confession is barred against its maker unless made in the immediate presence of a magistrate, subject to the limited discovery rule. When discovery from information supplied by an accused in police custody is proved, only the information distinctly related to the discovered fact may be proved under that exception. Submission assessed against the record — During the custody, the suspect mentioned a hidden item in their pocket, specifically a silver chain, and volunteered to let the police take a look. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 5 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.",
+              "elements": [
+                {
+                  "group": "police confession",
+                  "condition": "confession made to a police officer",
+                  "authorities": [
+                    "in-iea-s25:chunk:0",
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 1,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "information from an accused in police custody",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 2,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "a new discovery resulting from that information",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 3,
+                  "context": [],
+                  "limitation": null
+                },
+                {
+                  "group": "discovery exception",
+                  "condition": "information distinctly related to the discovered fact",
+                  "authorities": [
+                    "in-iea-s27:chunk:0"
+                  ],
+                  "required": true,
+                  "status": "supported",
+                  "fact": 4,
+                  "context": [],
+                  "limitation": null
+                }
+              ]
+            },
+            "status": "completed",
+            "case_id": "778f6fac-80a7-437c-bf1f-89d034c75c0e",
+            "round_totals": [
+              {
+                "prosecution": 26,
+                "defence": 20
+              },
+              {
+                "prosecution": 25,
+                "defence": 19
+              },
+              {
+                "prosecution": 20,
+                "defence": 21
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

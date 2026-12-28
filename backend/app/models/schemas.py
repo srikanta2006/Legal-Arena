@@ -1,4 +1,4 @@
-from app.models.issues import IssueRecord
+from app.models.issues import ElementFinding, IssueRecord
 from pydantic import BaseModel, Field
 from typing import List, Optional
 from datetime import datetime
@@ -85,6 +85,10 @@ class FinalVerdictOutput(BaseModel):
     key_authorities: List[str] = Field(default_factory=list, description="Exact supplied chunk IDs relied upon, or an empty list")
     decisive_issue: str = Field(..., description="The decisive issue")
     what_turned_the_case: str = Field(..., description="What turned the case summary")
+
+class ReviewedVerdict(FinalVerdictOutput):
+    elements: list[ElementFinding]
+
 
 class AnalysisDraft(BaseModel):
     legal_issues: list[str]

@@ -1,0 +1,999 @@
+{
+  "manifest_sha256": "2e83913a25e0054be4087d89c8b63c510a701675bb9b3d42f4b9af0dde099cd7",
+  "cosine_threshold": 0.84,
+  "cases": {
+    "holdout": {
+      "title": "Fictional holdout dispute (2025)",
+      "facts": "On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform. Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. Rohan, fearing for his safety, took a step back and reached into his bag for his personal alarm, a pepper spray, which he had carried with him since a previous incident. Ramesh, noticing Rohan's defensive move, took a step closer and growled menacingly. Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. The platform's announcement system, which was broadcasting a safety message, momentarily interrupted the situation, allowing the railway authorities to arrive promptly and take Ramesh into custody.",
+      "legal_question": "Does private defence justify the force used given its timing and necessity?",
+      "jurisdiction": "India",
+      "applicable_laws": [
+        "BNS Section 34",
+        "BNS Section 37",
+        "BNS Section 40"
+      ]
+    }
+  },
+  "before": {
+    "totals": {
+      "completed": 1,
+      "rounds": 3,
+      "submissions": 6,
+      "sourced": 6,
+      "applications": 3,
+      "replies": 4,
+      "applied_replies": 2,
+      "application_pairs": 3,
+      "similar_pairs": 0,
+      "repeated_openings": 0,
+      "traced": 6,
+      "linked": 5,
+      "linked_applications": 2,
+      "repeated_premises": 0,
+      "elements": 0,
+      "verified_conditions": 0
+    },
+    "trials": {
+      "holdout": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 3,
+          "replies": 4,
+          "applied_replies": 2,
+          "application_pairs": 3,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 0,
+          "traced": 6,
+          "linked": 5,
+          "linked_applications": 2,
+          "repeated_premises": 0,
+          "elements": 0,
+          "verified_conditions": 0
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.",
+              "public_text": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 4. My factual basis — Rohan, fearing for his safety, took a step back and reached into his bag for his personal alarm, a pepper spray, which he had carried with him since a previous incident.\nApplication — Rohan's reaching for his personal alarm, a pepper spray, was necessary for his protection, as he feared for his safety due to Ramesh's menacing behavior, satisfying the condition of private defence permitting no more harm than is necessary for protection.\nConclusion — Rohan's force was justified given its timing and necessity.",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s37",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                  "section": "37",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 15,
+                  "page_end": 15,
+                  "chunk_id": "in-2023-45-s37:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+              "public_text": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nDefence R1 relies on recorded fact 1. My factual basis — On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area.\nCounterpoint — Prosecution R1, fact 4 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+              "public_text": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 1. My factual basis — Record fact 1.\nCounterpoint — Defence R1, fact 1 (challenge).\nApplication — Rohan's observation of Ramesh's suspicious behavior at 8:15 AM establishes a reasonable apprehension of bodily danger, satisfying the condition of private defence permitting no more harm than is necessary for protection.\nConclusion — The force used by Rohan in deploying the pepper spray is justified given its timing and necessity.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "Issue — necessity\nPremise — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform.\nRule — Private defence permits no more harm than is necessary for protection.",
+              "public_text": "Issue — necessity\nPremise — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform.\nRule — Private defence permits no more harm than is necessary for protection.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 2. My factual basis — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform.\nCounterpoint — Prosecution R2, fact 1 (unanswered).\nConclusion — The effect of this fact on necessity remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s37",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                  "section": "37",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 15,
+                  "page_end": 15,
+                  "chunk_id": "in-2023-45-s37:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "Issue — onset\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+              "public_text": "Issue — onset\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 3. My factual basis — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nCounterpoint — Defence R2, fact 2 (unanswered).\nConclusion — The effect of this fact on onset remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+              "public_text": "Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 3. My factual basis — Record fact 3.\nCounterpoint — Prosecution R3, fact 3 (challenge).\nApplication — Ramesh's sudden stop and intense stare at Rohan's luggage satisfies the onset condition of private defence, as it triggers a reasonable apprehension of bodily danger.\nConclusion — The record establishes the onset of private defence, justifying the force used by Rohan.",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 7
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R1",
+                    "issue": "necessity",
+                    "rule": "Private defence permits no more harm than is necessary for protection.",
+                    "authorities": [
+                      "in-2023-45-s37:chunk:0"
+                    ],
+                    "premise": 4,
+                    "premise_status": "recorded",
+                    "application": "Rohan's reaching for his personal alarm, a pepper spray, was necessary for his protection, as he feared for his safety due to Ramesh's menacing behavior, satisfying the condition of private defence permitting no more harm than is necessary for protection.",
+                    "conclusion": "Rohan's force was justified given its timing and necessity.",
+                    "responds_to": null,
+                    "opposing_premise": null,
+                    "response": "opening"
+                  },
+                  "defence": {
+                    "turn": "Defence R1",
+                    "issue": "duration",
+                    "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 1,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on duration remains open.",
+                    "responds_to": "Prosecution R1",
+                    "opposing_premise": 4,
+                    "response": "unanswered"
+                  }
+                },
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "response"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "evidence_gaps": [],
+                "next_question": "Which opposing inference is unsupported by the cited passage?"
+              },
+              "observations": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Rohan, fearing for his safety, took a step back and reached into his bag for his personal alarm, a pepper spray, which he had carried with him since a previous incident. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 4 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 8,
+                  "logical_coherence": 9,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 7
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R2",
+                    "issue": "onset",
+                    "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 1,
+                    "premise_status": "recorded",
+                    "application": "Rohan's observation of Ramesh's suspicious behavior at 8:15 AM establishes a reasonable apprehension of bodily danger, satisfying the condition of private defence permitting no more harm than is necessary for protection.",
+                    "conclusion": "The force used by Rohan in deploying the pepper spray is justified given its timing and necessity.",
+                    "responds_to": "Defence R1",
+                    "opposing_premise": 1,
+                    "response": "challenge"
+                  },
+                  "defence": {
+                    "turn": "Defence R2",
+                    "issue": "necessity",
+                    "rule": "Private defence permits no more harm than is necessary for protection.",
+                    "authorities": [
+                      "in-2023-45-s37:chunk:0"
+                    ],
+                    "premise": 2,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on necessity remains open.",
+                    "responds_to": "Prosecution R2",
+                    "opposing_premise": 1,
+                    "response": "unanswered"
+                  }
+                },
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "none",
+                  "defence": "response"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.399,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.378,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.699,
+                    "prior_round": 1
+                  }
+                },
+                "evidence_gaps": [],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 1 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — addresses a related issue without settling the disputed question. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — necessity\nPremise — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 1 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the argument does not show how the passage applies here. Address the opposing point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 9,
+                  "logical_coherence": 9,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R3",
+                    "issue": "onset",
+                    "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 3,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on onset remains open.",
+                    "responds_to": "Defence R2",
+                    "opposing_premise": 2,
+                    "response": "unanswered"
+                  },
+                  "defence": {
+                    "turn": "Defence R3",
+                    "issue": "duration",
+                    "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 3,
+                    "premise_status": "recorded",
+                    "application": "Ramesh's sudden stop and intense stare at Rohan's luggage satisfies the onset condition of private defence, as it triggers a reasonable apprehension of bodily danger.",
+                    "conclusion": "The record establishes the onset of private defence, justifying the force used by Rohan.",
+                    "responds_to": "Prosecution R3",
+                    "opposing_premise": 3,
+                    "response": "challenge"
+                  }
+                },
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "response",
+                  "defence": "none"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.622,
+                    "prior_round": 2
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.626,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.692,
+                    "prior_round": 2
+                  }
+                },
+                "evidence_gaps": [],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — onset\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R2 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 2 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Prosecution R3 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. The point concerns a related issue. It leaves the effect of this fact unresolved. Reply to Prosecution R3 on fact 3 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+            }
+          ],
+          "cross_speaker_reuse": [],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Prosecution — opening, application opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Rohan, fearing for his safety, took a step back and reached into his bag for his personal alarm, a pepper spray, which he had carried with him since a previous incident. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 8/10 — needs a clearer account of how the conditions fit these facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 4 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1, application distinct. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — On January 10, 2025, at 8:15 AM, Rohan, a daily commuter, was waiting at Platform 2 of the Kalyan Junction railway station for his morning train when he noticed a suspicious individual, Ramesh, lingering around the area. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 1 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 8/10 — addresses a related issue without settling the disputed question. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts.\n\nDefence — Issue — necessity\nPremise — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — Rohan, feeling uneasy, kept a safe distance from Ramesh, who was muttering to himself and occasionally glancing around the platform. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 1 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 7/10 — the argument does not show how the passage applies here. Address the opposing point directly."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — onset\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R2 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 2 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Prosecution R3 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. The point concerns a related issue. It leaves the effect of this fact unresolved. Reply to Prosecution R3 on fact 3 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+              }
+            ],
+            "decisive_round": 3,
+            "verdict": "The force used by Rohan in deploying the pepper spray is justified given its timing and necessity.",
+            "legal_reasoning": "Private defence permits no more harm than is necessary for protection. Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+            "strongest_prosecution": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 1. My factual basis — Record fact 1.\nCounterpoint — Defence R1, fact 1 (challenge).\nApplication — Rohan's observation of Ramesh's suspicious behavior at 8:15 AM establishes a reasonable apprehension of bodily danger, satisfying the condition of private defence permitting no more harm than is necessary for protection.\nConclusion — The force used by Rohan in deploying the pepper spray is justified given its timing and necessity.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+            "strongest_defence": "Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 3. My factual basis — Record fact 3.\nCounterpoint — Prosecution R3, fact 3 (challenge).\nApplication — Ramesh's sudden stop and intense stare at Rohan's luggage satisfies the onset condition of private defence, as it triggers a reasonable apprehension of bodily danger.\nConclusion — The record establishes the onset of private defence, justifying the force used by Rohan.",
+            "key_authorities": [
+              "Bharatiya Nyaya Sanhita, 2023, section 37",
+              "Bharatiya Nyaya Sanhita, 2023, section 40"
+            ],
+            "decisive_issue": "Does private defence justify the force used given its timing and necessity?",
+            "what_turned_the_case": "The force used by Rohan in deploying the pepper spray is justified given its timing and necessity. Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 1, application distinct.\n\nProsecution — Issue — onset\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R2 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 2 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — duration\nPremise — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Prosecution R3 assessed against the record — Ramesh suddenly stopped near Rohan's luggage and began to stare intensely at him. The point concerns a related issue. It leaves the effect of this fact unresolved. Reply to Prosecution R3 on fact 3 — challenge. Response quality — full. The answer links a case fact to the cited point and addresses the challenge. Validity 9/10 — applies the controlling conditions to the assumed facts. Coherence 9/10 — links the submission directly to the issue in dispute. Precedent 9/10 — the cited passage addresses the disputed point directly."
+          },
+          "status": "completed",
+          "case_id": "73f12eff-1c3a-4733-8803-c4596b64fe10",
+          "round_totals": [
+            {
+              "prosecution": 25,
+              "defence": 19
+            },
+            {
+              "prosecution": 25,
+              "defence": 19
+            },
+            {
+              "prosecution": 20,
+              "defence": 27
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "totals": {
+      "completed": 1,
+      "rounds": 3,
+      "submissions": 6,
+      "sourced": 6,
+      "applications": 0,
+      "replies": 4,
+      "applied_replies": 0,
+      "application_pairs": 0,
+      "similar_pairs": 0,
+      "repeated_openings": 0,
+      "traced": 6,
+      "linked": 5,
+      "linked_applications": 0,
+      "repeated_premises": 0,
+      "elements": 2,
+      "verified_conditions": 0
+    },
+    "trials": {
+      "holdout": {
+        "metrics": {
+          "completed": 1,
+          "rounds": 3,
+          "submissions": 6,
+          "sourced": 6,
+          "applications": 0,
+          "replies": 4,
+          "applied_replies": 0,
+          "application_pairs": 0,
+          "similar_pairs": 0,
+          "matches": [],
+          "repeated_openings": 0,
+          "traced": 6,
+          "linked": 5,
+          "linked_applications": 0,
+          "repeated_premises": 0,
+          "elements": 2,
+          "verified_conditions": 0
+        },
+        "record": {
+          "submissions": [
+            {
+              "label": "prosecution R1",
+              "side": "prosecution",
+              "point": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.",
+              "public_text": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nConclusion — The effect of this fact on necessity remains open.",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s37",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                  "section": "37",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 15,
+                  "page_end": 15,
+                  "chunk_id": "in-2023-45-s37:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R1",
+              "side": "defence",
+              "point": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+              "public_text": "Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nDefence R1 relies on recorded fact 7. My factual basis — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nCounterpoint — Prosecution R1, fact 6 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Defence R1 — threshold\nProsecution, which fact establishes the required condition?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R2",
+              "side": "prosecution",
+              "point": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+              "public_text": "Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Defence R1 — which fact establishes the required condition?\nProsecution R2 relies on recorded fact 8. My factual basis — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.\nCounterpoint — Defence R1, fact 7 (unanswered).\nConclusion — The effect of this fact on onset remains open.\n\nChallenge Prosecution R2 — scope\nDefence, what limits the application of that point here?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R2",
+              "side": "defence",
+              "point": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.",
+              "public_text": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 7. My factual basis — Record fact 7.\nCounterpoint — Prosecution R2, fact 8 (unanswered).\nConclusion — The effect of this fact on necessity remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s37",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 37",
+                  "section": "37",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 15,
+                  "page_end": 15,
+                  "chunk_id": "in-2023-45-s37:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "prosecution R3",
+              "side": "prosecution",
+              "point": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+              "public_text": "Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues.\n\nAnswer to Defence R2 — which part of the record could change your conclusion?\nProsecution R3 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Defence R2, fact 7 (unanswered).\nConclusion — The effect of this fact on duration remains open.\n\nChallenge Prosecution R3 — conflict\nDefence, what remains disputed after my response?",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            },
+            {
+              "label": "defence R3",
+              "side": "defence",
+              "point": "Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+              "public_text": "Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nAnswer to Prosecution R3 — what remains disputed after my response?\nDefence R3 relies on recorded fact 6. My factual basis — Record fact 6.\nCounterpoint — Prosecution R3, fact 6 (unanswered).\nConclusion — The effect of this fact on onset remains open.",
+              "sources": [
+                {
+                  "document_id": "in-2023-45-s40",
+                  "case_name": "Bharatiya Nyaya Sanhita, 2023",
+                  "citation": "Bharatiya Nyaya Sanhita, 2023, section 40",
+                  "section": "40",
+                  "act_number": 45,
+                  "code": "BNS",
+                  "year": 2023,
+                  "jurisdiction": "India",
+                  "document_type": "Statute",
+                  "edition": "As enacted, 25 December 2023",
+                  "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+                  "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+                  "page_start": 16,
+                  "page_end": 16,
+                  "chunk_id": "in-2023-45-s40:chunk:0",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          ],
+          "rounds": [
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R1",
+                    "issue": "necessity",
+                    "rule": "Private defence permits no more harm than is necessary for protection.",
+                    "authorities": [
+                      "in-2023-45-s37:chunk:0"
+                    ],
+                    "premise": 6,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on necessity remains open.",
+                    "responds_to": null,
+                    "opposing_premise": null,
+                    "response": "opening"
+                  },
+                  "defence": {
+                    "turn": "Defence R1",
+                    "issue": "duration",
+                    "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 7,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on duration remains open.",
+                    "responds_to": "Prosecution R1",
+                    "opposing_premise": 6,
+                    "response": "unanswered"
+                  }
+                },
+                "stage": "Controlling rule and competing positions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "application",
+                  "defence": "response"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  },
+                  "defence": {
+                    "status": "opening",
+                    "similarity": null,
+                    "prior_round": null
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [],
+                "next_question": "Which opposing inference is unsupported by the cited passage?"
+              },
+              "observations": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Explain how the facts meet the test.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R2",
+                    "issue": "onset",
+                    "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 8,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on onset remains open.",
+                    "responds_to": "Defence R1",
+                    "opposing_premise": 7,
+                    "response": "unanswered"
+                  },
+                  "defence": {
+                    "turn": "Defence R2",
+                    "issue": "necessity",
+                    "rule": "Private defence permits no more harm than is necessary for protection.",
+                    "authorities": [
+                      "in-2023-45-s37:chunk:0"
+                    ],
+                    "premise": 7,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on necessity remains open.",
+                    "responds_to": "Prosecution R2",
+                    "opposing_premise": 8,
+                    "response": "unanswered"
+                  }
+                },
+                "stage": "Factual application and exceptions",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "response",
+                  "defence": "response"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.399,
+                    "prior_round": 1
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.39,
+                    "prior_round": 1
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [],
+                "next_question": "Which consequence can the record establish and which premise remains unproved?"
+              },
+              "observations": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+            },
+            {
+              "scores": {
+                "prosecution": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 8
+                },
+                "defence": {
+                  "legal_validity": 7,
+                  "logical_coherence": 5,
+                  "precedent_support": 9
+                }
+              },
+              "issues": {
+                "submissions": {
+                  "prosecution": {
+                    "turn": "Prosecution R3",
+                    "issue": "duration",
+                    "rule": "Defence of the body lasts only while a reasonable apprehension of bodily danger continues.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 6,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on duration remains open.",
+                    "responds_to": "Defence R2",
+                    "opposing_premise": 7,
+                    "response": "unanswered"
+                  },
+                  "defence": {
+                    "turn": "Defence R3",
+                    "issue": "onset",
+                    "rule": "Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.",
+                    "authorities": [
+                      "in-2023-45-s40:chunk:0"
+                    ],
+                    "premise": 6,
+                    "premise_status": "recorded",
+                    "application": null,
+                    "conclusion": "The effect of this fact on onset remains open.",
+                    "responds_to": "Prosecution R3",
+                    "opposing_premise": 6,
+                    "response": "unanswered"
+                  }
+                },
+                "stage": "Remaining dispute and consequences",
+                "stipulated": [],
+                "contested": [],
+                "gaps": {
+                  "prosecution": "response",
+                  "defence": "response"
+                },
+                "concessions": [],
+                "novelty": {
+                  "prosecution": {
+                    "status": "distinct",
+                    "similarity": 0.431,
+                    "prior_round": 2
+                  },
+                  "defence": {
+                    "status": "distinct",
+                    "similarity": 0.6,
+                    "prior_round": 2
+                  }
+                },
+                "applications": {},
+                "evidence_gaps": [],
+                "next_question": null
+              },
+              "observations": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+            }
+          ],
+          "cross_speaker_reuse": [],
+          "verdict": {
+            "round_impacts": [
+              {
+                "round_number": 1,
+                "impact": "Controlling rule and competing positions. Prosecution — opening. Defence — opening.\n\nProsecution — Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection. Submission assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Explain how the facts meet the test.\n\nDefence — Issue — duration\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Submission assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R1 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              },
+              {
+                "round_number": 2,
+                "impact": "Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              },
+              {
+                "round_number": 3,
+                "impact": "Remaining dispute and consequences. Prosecution — distinct relative to round 2. Defence — distinct relative to round 2.\n\nProsecution — Issue — duration\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Answer to Defence R2 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R2 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — onset\nPremise — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Prosecution R3 assessed against the record — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R3 on fact 6 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly."
+              }
+            ],
+            "decisive_round": 2,
+            "verdict": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used.",
+            "legal_reasoning": "Private defence permits no more harm than is necessary for protection. Defence of the body lasts only while a reasonable apprehension of bodily danger continues. Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed.\n\nPrivate defence — harm limited to what was necessary for protection is unverified. Private defence — reasonable apprehension of bodily danger at the time of force is unverified.\n\nRecord fact 6 — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two. Record fact 7 — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Record fact 8 — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground.",
+            "strongest_prosecution": "Issue — necessity\nRule — Private defence permits no more harm than is necessary for protection.\n\nProsecution R1 relies on recorded fact 6. My factual basis — Just as Ramesh was about to lunge at Rohan, a passing train conductor, Ajay, intervened, shouting loudly and physically positioning himself between the two.\nConclusion — The effect of this fact on necessity remains open.",
+            "strongest_defence": "Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection.\n\nAnswer to Prosecution R2 — what limits the application of that point here?\nDefence R2 relies on recorded fact 7. My factual basis — Record fact 7.\nCounterpoint — Prosecution R2, fact 8 (unanswered).\nConclusion — The effect of this fact on necessity remains open.\n\nChallenge Defence R2 — evidence\nProsecution, which part of the record could change your conclusion?",
+            "key_authorities": [
+              "Bharatiya Nyaya Sanhita, 2023, section 37",
+              "Bharatiya Nyaya Sanhita, 2023, section 40"
+            ],
+            "decisive_issue": "Does private defence justify the force used given its timing and necessity?",
+            "what_turned_the_case": "The record does not verify every condition for private defence. The outstanding issues concern harm limited to what was necessary for protection and reasonable apprehension of bodily danger at the time of force. The record describes an interruption. Earlier danger alone does not establish the position when force was used. Factual application and exceptions. Prosecution — distinct relative to round 1. Defence — distinct relative to round 1.\n\nProsecution — Issue — onset\nRule — Reasonable apprehension arising from an attempt or threat can trigger bodily defence before the offence is committed. Answer to Defence R1 assessed against the record — Rohan quickly deployed the pepper spray, incapacitating Ramesh, who fell to the ground. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Defence R1 on fact 7 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 8/10 — the submission could tie the cited passage more closely to the disputed facts. Address the opposing point directly.\n\nDefence — Issue — necessity\nPremise — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further.\nRule — Private defence permits no more harm than is necessary for protection. Answer to Prosecution R2 assessed against the record — This unexpected interruption caused Ramesh to momentarily freeze, giving Rohan time to react further. Counsel has yet to explain how this fact leads to the proposed outcome. Reply to Prosecution R2 on fact 8 — unanswered. Response quality — partial. The connection between the cited point and the answer needs further support. Validity 7/10 — needs a clearer account of how the conditions fit these facts. Coherence 5/10 — identifies the issue but leaves a step in the argument implicit. Precedent 9/10 — the cited passage addresses the disputed point directly. Address the opposing point directly.",
+            "elements": [
+              {
+                "group": "private defence",
+                "condition": "harm limited to what was necessary for protection",
+                "authorities": [
+                  "in-2023-45-s37:chunk:0"
+                ],
+                "required": true,
+                "status": "unverified",
+                "fact": null,
+                "context": [
+                  6,
+                  7,
+                  8
+                ],
+                "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+              },
+              {
+                "group": "private defence",
+                "condition": "reasonable apprehension of bodily danger at the time of force",
+                "authorities": [
+                  "in-2023-45-s40:chunk:0"
+                ],
+                "required": true,
+                "status": "unverified",
+                "fact": null,
+                "context": [
+                  6,
+                  7,
+                  8
+                ],
+                "limitation": "The record describes an interruption. Earlier danger alone does not establish the position when force was used."
+              }
+            ]
+          },
+          "status": "completed",
+          "case_id": "dfc90178-a103-4eb6-8d4e-fb300b6ed7ac",
+          "round_totals": [
+            {
+              "prosecution": 20,
+              "defence": 21
+            },
+            {
+              "prosecution": 20,
+              "defence": 21
+            },
+            {
+              "prosecution": 20,
+              "defence": 21
+            }
+          ]
+        }
+      }
+    }
+  }
+}

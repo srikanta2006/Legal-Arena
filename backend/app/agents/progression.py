@@ -105,7 +105,8 @@ def progress(state, facts, gaps):
             question = "Which opposing inference is unsupported by the cited passage?"
         else:
             question = "Which condition is still unproved and what evidence bears on it?"
-    return IssueRecord(stage=stage(n, limit), stipulated=fixed, contested=contested,
+    submissions = {side: state[side + "_irac"] for side in SIDES if state.get(side + "_irac")}
+    return IssueRecord(submissions=submissions, stage=stage(n, limit), stipulated=fixed, contested=contested,
                        gaps=gaps, concessions=concessions, novelty=novelty, evidence_gaps=missing_evidence(facts),
                        applications=applications, next_question=question)
 
