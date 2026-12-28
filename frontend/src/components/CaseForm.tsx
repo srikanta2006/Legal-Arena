@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { Case, CaseCreate } from "@/types";
 import { api, sample } from "./trial";
 
-export default function CaseForm({onSubmit, onSample}: {onSubmit:(c:Case)=>void; onSample?:()=>void}) {
+import type { Ticket } from "./moot";
+export default function CaseForm({onSubmit, onSample,onMoot}: {onSubmit:(c:Case)=>void; onSample?:()=>void;onMoot:(t:Ticket)=>void}) {
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [filled,setFilled] = useState(false);
@@ -20,12 +21,21 @@ export default function CaseForm({onSubmit, onSample}: {onSubmit:(c:Case)=>void;
     try {
       const response = await fetch(api+"/api/cases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
       if (!response.ok) throw new Error();
-      onSubmit(await response.json());
+      const registered=await response.json();
+      if(!field("side"))return onSubmit(registered);
+      const started=await fetch(api+"/api/moot",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({case_id:registered.case_id,side:field("side")})});
+      if(!started.ok){setError("Could not prepare the moot. Check the backend and legal index.");return;}
+      onMoot(await started.json());
     } catch { setError("Could not register this case. Check the backend connection and try again."); }
     finally { setBusy(false); }
   }
   return <form onSubmit={submit} className="registration">
     <p>Educational simulation only. Use fictional or anonymized facts. A live trial sends submissions to your configured model provider and may use API credits.</p>
+    <label>Trial mode<select name="side" disabled={busy}>
+      <option value="">AI simulation</option><option value="prosecution">Moot Court · Play prosecution</option>
+      <option value="defence">Moot Court · Play defence</option></select></label>
+    <p>Moot turns are saved on the server. Refresh this tab to resume. Starting another trial replaces your session link.</p>
     <fieldset disabled={busy} key={String(filled)}>
       <label>Case title<input name="title" required defaultValue={values?.title} placeholder="State v. …"/></label>
       <label>Statement of facts<textarea name="facts" required rows={4} defaultValue={values?.facts}/></label>

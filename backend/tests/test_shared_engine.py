@@ -49,7 +49,8 @@ def test_unsupported_topics_and_missing_authorities(corpus):
                                           "applicable_laws": ["Patents Act"]}, theft)
 
 
-def test_same_rules_over_two_transports(monkeypatch, corpus):
+@pytest.fixture
+def scripted_court(monkeypatch, corpus):
     state = dict(case_facts="A report disclosed a cognizable offence.", legal_question="When must police register an FIR?",
                  applicable_laws=["CrPC Section 154"], round_number=1, max_rounds=3)
     docs = [d for d in corpus if d.metadata["code"] == "LALITA"]
@@ -58,7 +59,7 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
     marks = dict(legal_validity=8, logical_coherence=9, precedent_support=8)
     reason = dict(quality="partial", fact=1, application="supports", validity="condition_met",
                   coherence="direct", precedent="direct_support")
-    traces, results = [], []
+    traces = []
     def wire(self, schema, **kwargs):
         traces[-1].append((schema.__name__, kwargs["method"]))
         answer = {
@@ -79,6 +80,12 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
     monkeypatch.setattr(llm.settings, "LLM_BASE_URL", None)
     monkeypatch.setattr(llm.settings, "GROQ_API_KEY", "offline-fake-value")
     monkeypatch.setattr(llm.settings, "GROQ_MODEL", "llama-3.3-70b-versatile")
+    return state, docs, traces
+
+
+def test_same_rules_over_two_transports(monkeypatch, scripted_court):
+    state, _, traces = scripted_court
+    results = []
     for provider, model_name in (("groq", "llama-3.3-70b-versatile"), ("ollama", None),
                                  ("groq", "openai/gpt-oss-120b")):
         monkeypatch.setattr(llm.settings, "GROQ_MODEL", model_name)
@@ -110,6 +117,60 @@ def test_same_rules_over_two_transports(monkeypatch, corpus):
         assert row.evaluation.scores.defence.logical_coherence <= 5
     assert second.issue_record.submissions["prosecution"].responds_to == "Defence R1"
     assert len(results[0]["final_verdict_details"].round_impacts) == 3
+
+@pytest.mark.parametrize("side", ["prosecution", "defence"])
+def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    from app.graph import moot
+    from app.services import case_service, moot_store
+
+    state, docs, traces = scripted_court
+    traces.append([])
+    monkeypatch.setattr(llm.settings, "LLM_PROVIDER", "ollama")
+    monkeypatch.setattr(llm.settings, "MOOT_DB", str(tmp_path / "court.sqlite3"))
+    monkeypatch.setattr(moot, "retrieve", lambda *a, **kw: docs)
+    client = TestClient(app)
+    case = client.post("/api/cases", json=dict(title="Test", jurisdiction="India",
+        facts=state["case_facts"], legal_question=state["legal_question"],
+        applicable_laws=state["applicable_laws"])).json()
+    url = "/api/moot"
+    ticket = client.post(url, json=dict(case_id=case["case_id"], side=side)).json()
+    case_service._cases_db.pop(case["case_id"])
+    token = ticket["token"]
+    headers = {"X-Moot-Session": token}
+    assert client.get(url, headers={"X-Moot-Session": "other"}).status_code == 404
+    def move(revision, **fields):
+        return client.post(url+"/advance", json=dict(revision=revision, **fields), headers=headers)
+    with moot_store.checkpoint(token, 0):
+        assert move(0).status_code == 409
+        # Rollback is tested separately below. This no-op checkpoint consumes revision 0.
+    session = client.get(url, headers=headers).json()
+    draft = dict(premise=1, authority=1, application="The report disclosed a cognizable offence so registration follows.",
+                 conclusion="Registration is required.")
+    with monkeypatch.context() as patch:
+        def fail(*args):
+            raise llm.ProviderUnavailable("secret provider trace")
+        patch.setattr(moot, "advance", fail)
+        failed = move(1)
+        assert failed.status_code == 503 and "secret" not in failed.text
+    for revision in range(1, 11):
+        human = session["next_turn"] == side
+        assert move(revision, argument=None if human else draft).status_code == 422
+        if human:
+            for invalid in [dict(authority=999), dict(premise=999), dict(sources=[]),
+                            dict(application="The report relies on Section 999 IPC.")]:
+                assert move(revision, argument=draft | invalid).status_code == 422
+        result = move(revision, argument=draft if human else None)
+        assert result.status_code == 200, result.text
+        assert move(revision).status_code == 409
+        session = client.get(url, headers=headers).json()
+        assert result.json() == session and session["revision"] == revision+1
+        assert "_memory" not in result.text and "retrieval_query" not in result.text
+    assert session["next_turn"] == "complete"
+    assert len(session["history"]) == len(session["verdict"]["round_impacts"]) == 3
+    assert move(11).status_code == 422
+
 
 def test_switch_from_local_model_to_groq(monkeypatch):
     monkeypatch.setattr(llm.settings, "LLM_PROVIDER", "groq")

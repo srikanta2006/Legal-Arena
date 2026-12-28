@@ -1,0 +1,50 @@
+import {useState} from "react";
+import type {Moot,Session} from "./moot";
+
+export function Report({session:s}:{session:Session}){
+  const marks=s.history.map(r=>r.evaluation.scores[s.side]);
+  return <section className="performance">
+    <h3>Your {s.side} score · {marks.reduce((sum,m)=>sum+m.legal_validity+m.logical_coherence+m.precedent_support,0)} / 90</h3>
+    {marks.map((m,i)=><details key={i}><summary>Round {i+1} · Validity {m.legal_validity} · Coherence {m.logical_coherence} · Precedent {m.precedent_support}</summary>
+      <p>{s.history[i].evaluation.observations}</p></details>)}
+    <p>Strongest point · {s.side==="prosecution"?s.verdict?.strongest_prosecution:s.verdict?.strongest_defence}</p>
+  </section>;
+}
+
+export default function MootEditor({moot,close}:{moot:Moot;close:()=>void}){
+  const s=moot.ticket!.session;
+  const [search,setSearch]=useState("");
+  const [choice,choose]=useState("");
+  const rule=s.authorities[Number(choice)-1];
+  const previous=s.history.at(-1);
+  const opponent=s.side==="defence"?s.current[0]?.argument:previous?.defence_argument;
+  async function send(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const fields=Object.fromEntries(new FormData(e.currentTarget));
+    if(await moot.submit({...fields,premise:Number(fields.premise),authority:Number(choice)||null}))close();
+  }
+  return <form className="registration moot" onSubmit={send}>
+    <h3>Round {s.history.length+1} · You represent the {s.side}</h3>
+    <p>{s.case.legal_question}</p>
+    {opponent&&<details open><summary>Opposing argument</summary><p>{opponent}</p></details>}
+    {previous&&<details><summary>Judge’s feedback</summary><p>{[previous.evaluation.observations,...previous.evaluation.questions,...previous.evaluation.clarifications].join("\n")}</p></details>}
+    <fieldset disabled={moot.busy}>
+      <label>Fact from the record<select required name="premise" defaultValue=""><option value="" disabled>Select a fact</option>
+        {s.facts.map((f,i)=><option value={i+1} key={i}>{i+1}. {f}</option>)}</select></label>
+      {s.authorities.length?<label>Find a retrieved rule<input type="search" placeholder="Search issue, citation or passage" value={search} onChange={e=>setSearch(e.target.value)}/></label>:<p>No verified rule matched this case. Only factual submissions are available.</p>}
+      <label>Authority<select value={choice} onChange={e=>choose(e.target.value)}>
+        <option value="">Facts only · no legal assertion</option>
+        {s.authorities.map((a,i)=>(String(i+1)===choice||[a.issue,a.rule,...a.sources.flatMap(x=>[x.citation,x.case_name,x.relevant_text])].join(" ").toLowerCase().includes(search.trim().toLowerCase()))&&
+          <option value={i+1} key={i}>{a.issue} · {a.sources[0].citation}</option>)}</select></label>
+      {rule&&<><p>{rule.rule}</p>{rule.sources.map((x,i)=><details key={i}><summary>{x.case_name} · {x.citation}</summary><p>{x.relevant_text}</p></details>)}</>}
+      {opponent&&<label>Response<select name="response"><option value="challenge">Challenge</option><option value="qualify">Qualify</option><option value="concede">Concede</option></select></label>}
+      <p>Use one sentence per field, up to 54 words combined. Citations are attached automatically.</p>
+      <label>Application<textarea name="application" required minLength={6} maxLength={600} rows={3} placeholder="Apply your rule to the selected fact and answer any opposing challenge."/></label>
+      <label>Conclusion<input name="conclusion" required minLength={3} maxLength={300}/></label>
+      {opponent&&!(s.side==="defence"&&s.history.length===2)&&<label>Challenge for opposing counsel<select name="challenge">
+        {["threshold","scope","evidence","conflict","consequence"].map(x=><option key={x}>{x}</option>)}</select></label>}
+      <footer><button className="primary">{moot.busy?"Checking evidence…":"Submit to court"}</button></footer>
+    </fieldset>
+    {moot.error&&<p role="alert">{moot.error}</p>}
+  </form>;
+}

@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     EMBEDDING_PROVIDER: str = "chroma_default"
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     CHROMADB_DIR: str = "./data/chromadb"
+    MOOT_DB: str = "./data/moot.sqlite3"
     
     CHUNK_SIZE: int = 1000
     CHUNK_OVERLAP: int = 200

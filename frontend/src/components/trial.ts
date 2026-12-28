@@ -3,8 +3,8 @@ import type { CaseCreate, StreamEvent, Scores, Authority, Verdict } from "@/type
 export const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 export const sample: CaseCreate = {
   title: "State v. Mehra", facts: "The State alleges that Mehra took a watch without consent. The defence says it was on loan.",
-  legal_question: "Did the owner give permission before the watch was taken?",
-  jurisdiction: "India", applicable_laws: ["IPC §378"]
+  legal_question: "Does taking the watch amount to theft if the owner's consent is disputed?",
+  jurisdiction: "India", applicable_laws: ["IPC Section 378"]
 };
 export type Role = "Prosecution" | "Defence" | "Judge";
 export type Turn = { role: Role; round: number; text: string; sources?: Authority[]; scores?: Scores; questions?: string[] };

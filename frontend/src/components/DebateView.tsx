@@ -3,11 +3,13 @@ import type { Case, StreamEvent } from "@/types";
 import { api, initial, receive, sample, exampleTurns, exampleVerdict, type Role, type Turn } from "./trial";
 import MessageBubble, { Judgment } from "./MessageBubble";
 import CaseForm from "./CaseForm";
+import {transcript,type Moot} from "./moot";
+import MootEditor,{Report} from "./MootEditor";
 import Icon from "./Icon";
 
 const roles:Role[]=["Prosecution","Judge","Defence"];
 const criteria = [["legal_validity","Validity"],["logical_coherence","Coherence"],["precedent_support","Precedent"]] as const;
-type Panel="Case file"|"Judicial scores"|"Transcript"|"New case"|"Judicial intervention"|"Final verdict"|"Submission";
+type Panel="Case file"|"Judicial scores"|"Transcript"|"New case"|"Judicial intervention"|"Final verdict"|"Submission"|"Your argument";
 
 function Scores({review}:{review?:Turn}) {
   return <>
@@ -33,9 +35,11 @@ function Modal({title,close,children}:{title:string;close:()=>void;children:Reac
   </dialog>;
 }
 
-export default function DebateView({trial,changeCase}:{trial:Case|null;changeCase:(trial:Case|null)=>void}) {
+export default function DebateView({trial,changeCase,moot}:{trial:Case|null;changeCase:(trial:Case|null)=>void;moot:Moot}) {
   const info=trial??sample;
-  const [live,setLive]=useState(initial);
+  const [streamed,setLive]=useState(initial);
+  const session=moot.ticket?.session;
+  const live=session?transcript(session):streamed;
   const [step,setStep]=useState(4);
   const [playing,setPlaying]=useState(false);
   const [left,setLeft]=useState(true);
@@ -56,7 +60,7 @@ export default function DebateView({trial,changeCase}:{trial:Case|null;changeCas
   const overlay=modal??(!error && verdict&&!seen?"Final verdict":!error && intervention?"Judicial intervention":null);
 
   useEffect(()=>{
-    if(!trial)return;
+    if(!trial||session)return;
     let stream:EventSource|undefined;
     // Delay connection until mount is committed, including in React Strict Mode.
     const timer=setTimeout(()=>{
@@ -72,7 +76,7 @@ export default function DebateView({trial,changeCase}:{trial:Case|null;changeCas
       stream.onerror=()=>dispatch({event:"error",message:"Connection lost. The trial was interrupted."});
     },0);
     return ()=>{clearTimeout(timer);stream?.close();};
-  },[trial]);
+  },[trial,session]);
 
   useEffect(()=>{
     if(!playing||overlay||trial||verdict)return;
@@ -109,7 +113,7 @@ export default function DebateView({trial,changeCase}:{trial:Case|null;changeCas
       <div className="brand"><Icon name="scales"/>LegalArena</div>
       <h1 title={info.title}>{info.title}</h1>
       <div className="controls">
-        <span className="mode">{trial?"Educational simulation":"Sample trial"}</span>
+        <span className="mode">{session?"You · "+session.side:trial?"Educational simulation":"Sample trial"}</span>
         <span className="round">{verdict?"Verdict":"Round "+round+" of 3"}</span>
         <button className="desktop" aria-label={immersive?"Show analytical mode":"Enter immersive mode"} title={immersive?"Analytical mode":"Immersive mode"} onClick={()=>{setLeft(immersive);setRight(immersive);}}><Icon name={immersive?"shrink":"expand"}/></button>
       </div>
@@ -133,12 +137,14 @@ export default function DebateView({trial,changeCase}:{trial:Case|null;changeCas
             </button>;
           })}
         </div>
-        {error&&<div role="alert">{error}</div>}
+        {(error||(!moot.human&&moot.error))&&<div role="alert">{error||moot.error}</div>}
         <div className="actions">
-          <button onClick={()=>setModal("New case")}><Icon name="plus"/>New case</button>
+          <button disabled={moot.busy} onClick={()=>setModal("New case")}><Icon name="plus"/>New case</button>
           <button onClick={()=>setModal("Transcript")}><Icon name="transcript"/>Transcript</button>
           {!trial&&!verdict&&<button onClick={()=>setPlaying(!playing)}><Icon name={playing?"pause":"play"}/>{playing?"Pause":"Play demo"}</button>}
-          {trial&&!error&&!verdict&&<small role="status">{pending}…</small>}
+          {session&&moot.human?<button className="primary" onClick={()=>setModal("Your argument")}>Argue · {session.side}</button>:
+            moot.error?<button disabled={moot.busy} onClick={()=>void moot.submit()}>Retry</button>:
+            trial&&!error&&!verdict&&<small role="status">{pending}…</small>}
           {verdict&&<button className="primary" onClick={()=>setModal("Final verdict")}>View verdict</button>}
         </div>
       </div>
@@ -164,11 +170,12 @@ export default function DebateView({trial,changeCase}:{trial:Case|null;changeCas
     {overlay&&<Modal key={overlay} title={overlay==="Judicial scores"?scoreTitle:overlay} close={close}>
       {overlay==="Case file"&&caseContent}
       {overlay==="Judicial scores"&&scoresContent}
-      {overlay==="New case"&&<CaseForm onSubmit={changeCase} onSample={trial?()=>changeCase(null):undefined}/>}
+      {overlay==="New case"&&<CaseForm onSubmit={changeCase} onMoot={moot.open} onSample={trial?()=>changeCase(null):undefined}/>}
+      {overlay==="Your argument"&&session&&<MootEditor moot={moot} close={close}/>}
       {overlay==="Submission"&&chosen&&<MessageBubble turn={chosen}/>}
       {overlay==="Judicial intervention"&&review&&<div className="intervention"><Icon name="scales"/><MessageBubble turn={review}/><button className="primary" onClick={close}>Return to court</button></div>}
       {overlay==="Transcript"&&<>{!turns.length&&<p>Awaiting the first verified submission.</p>}{turns.map((t,i)=><MessageBubble key={i} turn={t}/>)}{verdict&&<Judgment verdict={verdict}/>}</>}
-      {overlay==="Final verdict"&&verdict&&<Judgment verdict={verdict}/>}
+      {overlay==="Final verdict"&&verdict&&<>{session&&<Report session={session}/>}<Judgment verdict={verdict}/></>}
     </Modal>}
   </main>;
 }

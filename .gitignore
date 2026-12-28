@@ -49,6 +49,7 @@ node_modules/
 # Database / Vector store
 data/chromadb/
 *.sqlite3
+*.sqlite3-*
 
 # Logs
 logs/

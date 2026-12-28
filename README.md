@@ -13,6 +13,18 @@ Set `LLM_PROVIDER` in `backend/.env` to `ollama` or `groq`. Use `OLLAMA_MODEL=ll
 
 From `backend`, refresh the index with `python -m app.rag.seed` using the same embedding configuration as the server. Run `python -m pytest -q tests`. To repeat the [eight-case evaluation](docs/SHARED_COURTROOM_BENCHMARK.md), start `python -m uvicorn app.main:app --host 127.0.0.1 --port 8011` and run `python benchmark_scenarios.py --output .pytest_cache/trials` in a second backend terminal. Choose a fresh output directory per run. This creates eight case records in the configured database.
 
+## Moot Court
+
+Choose **New case → Trial mode → Moot Court** and play prosecution or defence for three rounds. AI simulation remains the default. With the backend running and the legal index populated, try **Use sample facts**. Select **Argue** on your turn, pick a record fact and inspect the retrieved passages before applying a rule. Use one sentence each for the application and conclusion. The server attaches citations. Without a matching rule, restrict the submission to facts.
+
+The same judge evaluates both parties for validity, coherence and precedent support. Each round is worth 30 points. The final report shows your scores and strongest point. Educational use only. Model review may reject a sound argument, miss an error or produce an incomplete reply. Use fictional or anonymized facts.
+
+Each accepted turn is saved to SQLite at `MOOT_DB`. Refresh the same tab to resume. Unsaved drafts are lost on refresh. Starting another trial or closing the tab can lose access to the previous session. The database retains the record and public submissions until manually cleared. Protect the file and use a persistent volume on a single backend host. This mode uses a bearer token in tab storage and has no account recovery or automatic retention policy.
+
+Register through `POST /api/cases`, then send `case_id` and `side` to `POST /api/moot`. Pass the returned token in `X-Moot-Session` for `GET /api/moot` and `POST /api/moot/advance`. Send the latest revision on every move and include an argument only on the human turn. A 409 means the turn is leased or stale. Reload the last checkpoint before retrying. A crashed worker's lease expires after ten minutes.
+
+The reasoning baseline is tagged `reasoning-pre-moot-v1`. Moot Court reuses its advocate and judge nodes. The human editor supplies structured public arguments and never receives private strategy or retrieval queries.
+
 ## 🚀 Progress Tracking
 
 - [x] **Phase 1 — PROJECT INITIALIZATION**
@@ -48,8 +60,8 @@ From `backend`, refresh the index with `python -m app.rag.seed` using the same e
   - Next.js scaffolding, Case input form, and Chat interface for Debate Log
 - [x] **Phase 16 — LIVE DEBATE EXPERIENCE**
   - Stream completed turns after [citation verification](docs/rag_design.md#citation-verification). Raw model tokens stay private.
-- [ ] **Phase 17 — MOOT COURT MODE**
-  - Implement a mode where the human replaces one adversarial agent
+- [x] **Phase 17 — MOOT COURT MODE**
+  - Play either side against AI with resumable turns, evidence checks and judicial scoring
 - [ ] **Phase 18 — EVALUATION SYSTEM**
   - Implement evaluation system for agent performance
 - [ ] **Phase 19 — TESTING**
