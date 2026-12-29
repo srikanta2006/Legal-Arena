@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "methodology": "1.0",
+  "cases": 20,
+  "sha256": {
+    "cases.jsonl": "23d9cdc82e13176c5568f8a08c8590315f0fbc5e73ba2d73d85cefdf211ecc6b",
+    "references.jsonl": "3b0805503d399724e92eb4958e82d27aff6e9d0981028b0274c253df1d45f465",
+    "sources.jsonl": "f27d459d119734573ed99acad4d2fb644c444ab6793ef4ac293cedb2b13e6dd4"
+  }
+}
