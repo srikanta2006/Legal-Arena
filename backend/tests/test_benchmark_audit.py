@@ -30,7 +30,9 @@ def test_probe_uses_only_public_inputs_and_detects_duplicate_target(monkeypatch)
     case, ref, source = audit.validate()[0]
     meta = dict(document_id="duplicate", pdf_sha256=source.sha256, year=2024)
 
-    def probe(query, *, top_k, applicable_laws):
+    def probe(query, *, top_k, applicable_laws, as_of, clause_context):
+        assert clause_context
+        assert as_of == source.decision_date
         assert query == case.legal_question + "\n" + case.facts
         assert applicable_laws == case.applicable_laws and top_k == 5
         return [SimpleNamespace(metadata=meta, page_content="excerpt")]

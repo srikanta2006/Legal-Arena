@@ -76,8 +76,9 @@ def test_real_statute_manifest():
     from collections import Counter
     assert len({r["metadata"]["document_id"] for r in rows}) == len(rows)
     assert Counter(r["metadata"]["code"] for r in rows) == {
-        "BNS": 27, "BNSS": 15, "BSA": 13, "IPC": 20, "CRPC": 10, "IEA": 13,
-        "ARNESH": 1, "LALITA": 1, "ARJUN": 1, "COI": 1, "CHAIN": 1,
+        "BNS": 27, "BNSS": 15, "BSA": 13, "IPC": 24, "CRPC": 15, "IEA": 14,
+        "ARNESH": 1, "LALITA": 1, "ARJUN": 1, "COI": 7, "CHAIN": 1,
+        "TELECOM": 1, "MADRAS": 1, "BIHAR": 1, "HONOUR": 1, "NDPS": 1, "DPA": 1,
     }
     for row in rows:
         meta = row["metadata"]
@@ -89,7 +90,12 @@ def test_real_statute_manifest():
             assert meta["decision_date"] in meta["citation"]
             assert meta["source"].startswith("https://api.sci.gov.in/")
         elif meta["code"] == "COI":
-            assert "Article 19" in meta["citation"] and "assemble peaceably" in row["text"]
+            assert "Article " + meta["section"] in meta["citation"]
+            if meta["document_id"] == "in-coi-a19":
+                assert "assemble peaceably" in row["text"] and "(6) Nothing" in row["text"]
+        elif meta["code"] in ("BIHAR", "TELECOM"):
+            assert "rule " + meta["section"] in meta["citation"]
+            assert row["text"].replace("4-A.", "4A.").startswith(meta["section"] + ".")
         else:
             n = meta["section"]
             assert row["text"].lstrip("[").startswith((n + ". ", f"Section {n} -"))

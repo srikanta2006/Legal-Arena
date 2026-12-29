@@ -1,0 +1,848 @@
+{
+  "authorities": 125,
+  "cases": [
+    {
+      "available_ids": [
+        "in-crpc-s154"
+      ],
+      "case_id": "LA-001",
+      "chunk_ids": [
+        "in-crpc-s154:chunk:1",
+        "sc-lalita:chunk:0",
+        "in-crpc-s170:chunk:0",
+        "in-crpc-s156:chunk:0",
+        "in-crpc-s167:chunk:5"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 154": "in-crpc-s154"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "development",
+      "statute_quote_hits": [],
+      "target_hits": [
+        "sc-lalita"
+      ],
+      "target_ids": [
+        "sc-lalita"
+      ],
+      "top5": [
+        "in-crpc-s154",
+        "sc-lalita",
+        "in-crpc-s170",
+        "in-crpc-s156",
+        "in-crpc-s167"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-crpc-s167",
+        "in-crpc-s41",
+        "in-crpc-s41A",
+        "in-dpa-s4",
+        "in-ipc-s498A"
+      ],
+      "case_id": "LA-002",
+      "chunk_ids": [
+        "in-crpc-s41:chunk:0",
+        "in-dpa-s4:chunk:0",
+        "in-ipc-s498A:chunk:0",
+        "in-crpc-s167:chunk:2",
+        "in-crpc-s41A:chunk:1"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 167": "in-crpc-s167",
+        "CrPC 41(1)(b)": "in-crpc-s41",
+        "CrPC 41A": "in-crpc-s41A",
+        "Dowry Prohibition Act 4": "in-dpa-s4",
+        "IPC 498A": "in-ipc-s498A"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "development",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [
+        "sc-arnesh"
+      ],
+      "top5": [
+        "in-crpc-s41",
+        "in-dpa-s4",
+        "in-ipc-s498A",
+        "in-crpc-s167",
+        "in-crpc-s41A"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-iea-s65A",
+        "in-iea-s65B"
+      ],
+      "case_id": "LA-003",
+      "chunk_ids": [
+        "in-iea-s65B:chunk:3",
+        "in-iea-s65A:chunk:0",
+        "in-iea-s63:chunk:1",
+        "sc-arjun:chunk:1",
+        "in-iea-s62:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "Indian Evidence Act 65A": "in-iea-s65A",
+        "Indian Evidence Act 65B(4)": "in-iea-s65B"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "development",
+      "statute_quote_hits": [],
+      "target_hits": [
+        "sc-arjun"
+      ],
+      "target_ids": [
+        "sc-arjun"
+      ],
+      "top5": [
+        "in-iea-s65B",
+        "in-iea-s65A",
+        "in-iea-s63",
+        "sc-arjun",
+        "in-iea-s62"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-iea-s101",
+        "in-iea-s3",
+        "in-ipc-s302",
+        "in-ipc-s354"
+      ],
+      "case_id": "LA-004",
+      "chunk_ids": [
+        "in-ipc-s354:chunk:0",
+        "in-iea-s3:chunk:0",
+        "in-ipc-s302:chunk:0",
+        "in-iea-s101:chunk:0",
+        "sc-chain:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "IPC 302": "in-ipc-s302",
+        "IPC 354": "in-ipc-s354",
+        "Indian Evidence Act 101": "in-iea-s101",
+        "Indian Evidence Act 3": "in-iea-s3"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "development",
+      "statute_quote_hits": [],
+      "target_hits": [
+        "sc-chain"
+      ],
+      "target_ids": [
+        "sc-chain"
+      ],
+      "top5": [
+        "in-ipc-s354",
+        "in-iea-s3",
+        "in-ipc-s302",
+        "in-iea-s101",
+        "sc-chain"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-crpc-s437",
+        "in-crpc-s438"
+      ],
+      "case_id": "LA-005",
+      "chunk_ids": [
+        "in-crpc-s437:chunk:2",
+        "in-crpc-s438:chunk:1",
+        "in-crpc-s167:chunk:2",
+        "in-crpc-s41:chunk:2",
+        "in-crpc-s439:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 437(3)": "in-crpc-s437",
+        "CrPC 438": "in-crpc-s438"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "development",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-crpc-s437",
+        "in-crpc-s438",
+        "in-crpc-s167",
+        "in-crpc-s41",
+        "in-crpc-s439"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a226",
+        "in-crpc-s154",
+        "in-crpc-s156"
+      ],
+      "case_id": "LA-006",
+      "chunk_ids": [
+        "in-crpc-s156:chunk:0",
+        "in-crpc-s154:chunk:0",
+        "in-coi-a226:chunk:0",
+        "in-crpc-s170:chunk:0",
+        "in-crpc-s167:chunk:5"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a226"
+      ],
+      "mapped": {
+        "Constitution Article 226": "in-coi-a226",
+        "CrPC 154(3)": "in-crpc-s154",
+        "CrPC 156(3)": "in-crpc-s156"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-crpc-s156",
+        "in-crpc-s154",
+        "in-coi-a226",
+        "in-crpc-s170",
+        "in-crpc-s167"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-crpc-s170",
+        "in-crpc-s41",
+        "in-crpc-s41A"
+      ],
+      "case_id": "LA-007",
+      "chunk_ids": [
+        "in-crpc-s170:chunk:1",
+        "in-crpc-s41A:chunk:1",
+        "in-crpc-s41:chunk:0",
+        "in-crpc-s437:chunk:1",
+        "in-crpc-s439:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 170": "in-crpc-s170",
+        "CrPC 41": "in-crpc-s41",
+        "CrPC 41A": "in-crpc-s41A"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-crpc-s170",
+        "in-crpc-s41A",
+        "in-crpc-s41",
+        "in-crpc-s437",
+        "in-crpc-s439"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-ipc-s23",
+        "in-ipc-s24",
+        "in-ipc-s378",
+        "in-ipc-s379"
+      ],
+      "case_id": "LA-008",
+      "chunk_ids": [
+        "in-ipc-s379:chunk:0",
+        "in-ipc-s378:chunk:0",
+        "in-ipc-s23:chunk:0",
+        "in-ipc-s24:chunk:0",
+        "in-ipc-s390:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "IPC 23": "in-ipc-s23",
+        "IPC 24": "in-ipc-s24",
+        "IPC 378": "in-ipc-s378",
+        "IPC 379": "in-ipc-s379"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-ipc-s379",
+        "in-ipc-s378",
+        "in-ipc-s23",
+        "in-ipc-s24",
+        "in-ipc-s390"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-ipc-s23",
+        "in-ipc-s24",
+        "in-ipc-s378",
+        "in-ipc-s379"
+      ],
+      "case_id": "LA-009",
+      "chunk_ids": [
+        "in-ipc-s378:chunk:0",
+        "in-ipc-s379:chunk:0",
+        "in-ipc-s23:chunk:0",
+        "in-ipc-s24:chunk:0",
+        "in-ipc-s390:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "IPC 23": "in-ipc-s23",
+        "IPC 24": "in-ipc-s24",
+        "IPC 378": "in-ipc-s378",
+        "IPC 379": "in-ipc-s379"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-ipc-s378",
+        "in-ipc-s379",
+        "in-ipc-s23",
+        "in-ipc-s24",
+        "in-ipc-s390"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-crpc-s482",
+        "in-ipc-s415",
+        "in-ipc-s420"
+      ],
+      "case_id": "LA-010",
+      "chunk_ids": [
+        "in-ipc-s415:chunk:0",
+        "in-ipc-s420:chunk:0",
+        "in-crpc-s482:chunk:0",
+        "in-ipc-s499:chunk:3",
+        "in-ipc-s403:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 482": "in-crpc-s482",
+        "IPC 415": "in-ipc-s415",
+        "IPC 420": "in-ipc-s420"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-ipc-s415",
+        "in-ipc-s420",
+        "in-crpc-s482",
+        "in-ipc-s499",
+        "in-ipc-s403"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-ipc-s300",
+        "in-ipc-s302"
+      ],
+      "case_id": "LA-011",
+      "chunk_ids": [
+        "in-ipc-s300:chunk:1",
+        "in-ipc-s302:chunk:0",
+        "in-ipc-s299:chunk:0",
+        "in-ipc-s304:chunk:0",
+        "in-ipc-s378:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "IPC 300 Thirdly": "in-ipc-s300",
+        "IPC 302": "in-ipc-s302"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-ipc-s300",
+        "in-ipc-s302",
+        "in-ipc-s299",
+        "in-ipc-s304",
+        "in-ipc-s378"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-iea-s101",
+        "in-iea-s106"
+      ],
+      "case_id": "LA-012",
+      "chunk_ids": [
+        "in-iea-s106:chunk:0",
+        "in-iea-s101:chunk:0",
+        "in-iea-s102:chunk:0",
+        "in-iea-s27:chunk:0",
+        "in-iea-s45:chunk:1"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "Indian Evidence Act 101": "in-iea-s101",
+        "Indian Evidence Act 106": "in-iea-s106"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-iea-s106",
+        "in-iea-s101",
+        "in-iea-s102",
+        "in-iea-s27",
+        "in-iea-s45"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-iea-s25",
+        "in-iea-s27",
+        "in-ipc-s302"
+      ],
+      "case_id": "LA-013",
+      "chunk_ids": [
+        "in-iea-s27:chunk:0",
+        "in-iea-s25:chunk:0",
+        "in-ipc-s302:chunk:0",
+        "in-iea-s24:chunk:0",
+        "in-iea-s26:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "IPC 302": "in-ipc-s302",
+        "Indian Evidence Act 25": "in-iea-s25",
+        "Indian Evidence Act 27": "in-iea-s27"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-iea-s27",
+        "in-iea-s25",
+        "in-ipc-s302",
+        "in-iea-s24",
+        "in-iea-s26"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a19-original",
+        "in-madras-s9(1-A)"
+      ],
+      "case_id": "LA-014",
+      "chunk_ids": [
+        "in-coi-a19-original:chunk:0",
+        "in-madras-s9(1-A):chunk:0",
+        "in-coi-a21:chunk:0",
+        "in-coi-a25:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a21",
+        "in-coi-a25"
+      ],
+      "mapped": {
+        "Constitution Article 19(1)(a)": "in-coi-a19-original",
+        "Constitution Article 19(2) (original)": "in-coi-a19-original",
+        "Madras Maintenance of Public Order Act 1949 9(1-A)": "in-madras-s9(1-A)"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [
+        "in-madras-s9(1-A)"
+      ],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-coi-a19-original",
+        "in-madras-s9(1-A)",
+        "in-coi-a21",
+        "in-coi-a25"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a19",
+        "in-telecom-r2"
+      ],
+      "case_id": "LA-015",
+      "chunk_ids": [
+        "in-coi-a19:chunk:0",
+        "in-telecom-r2:chunk:1",
+        "in-coi-a25:chunk:0",
+        "sc-arnesh:chunk:2",
+        "in-coi-a226:chunk:0",
+        "in-coi-a19:chunk:2"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a19",
+        "in-coi-a25",
+        "in-coi-a226"
+      ],
+      "mapped": {
+        "Constitution Article 19(1)(a)": "in-coi-a19",
+        "Constitution Article 19(1)(g)": "in-coi-a19",
+        "Constitution Article 19(2)": "in-coi-a19",
+        "Constitution Article 19(6)": "in-coi-a19",
+        "Temporary Suspension of Telecom Services Rules 2017": "in-telecom-r2"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [
+        "Constitution Article 19(6)"
+      ],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-coi-a19",
+        "in-telecom-r2",
+        "in-coi-a25",
+        "sc-arnesh",
+        "in-coi-a226"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a19"
+      ],
+      "case_id": "LA-016",
+      "chunk_ids": [
+        "in-coi-a19:chunk:0",
+        "sc-lalita:chunk:2",
+        "in-coi-a226:chunk:0",
+        "sc-arnesh:chunk:2",
+        "in-coi-a25:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a19",
+        "in-coi-a226",
+        "in-coi-a25"
+      ],
+      "mapped": {
+        "Constitution Article 19(1)(a)": "in-coi-a19",
+        "Constitution Article 19(1)(b)": "in-coi-a19",
+        "Constitution Article 19(2)": "in-coi-a19",
+        "Constitution Article 19(3)": "in-coi-a19"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-coi-a19",
+        "sc-lalita",
+        "in-coi-a226",
+        "sc-arnesh",
+        "in-coi-a25"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a19-1963",
+        "in-coi-a25",
+        "in-honour-s3"
+      ],
+      "case_id": "LA-017",
+      "chunk_ids": [
+        "in-coi-a19-1963:chunk:0",
+        "in-honour-s3:chunk:0",
+        "in-coi-a25:chunk:0",
+        "in-coi-a226:chunk:2",
+        "in-coi-a21:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a19-1963",
+        "in-coi-a25",
+        "in-coi-a226",
+        "in-coi-a21"
+      ],
+      "mapped": {
+        "Constitution Article 19(1)(a)": "in-coi-a19-1963",
+        "Constitution Article 25(1)": "in-coi-a25",
+        "Prevention of Insults to National Honour Act 3": "in-honour-s3"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-coi-a19-1963",
+        "in-honour-s3",
+        "in-coi-a25",
+        "in-coi-a226",
+        "in-coi-a21"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-bihar-r4A",
+        "in-coi-a19-1951"
+      ],
+      "case_id": "LA-018",
+      "chunk_ids": [
+        "in-coi-a19-1951:chunk:0",
+        "in-bihar-r4A:chunk:0",
+        "in-coi-a25:chunk:0",
+        "in-coi-a21:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a19-1951",
+        "in-coi-a25",
+        "in-coi-a21"
+      ],
+      "mapped": {
+        "Bihar Government Servants Conduct Rules 4A": "in-bihar-r4A",
+        "Constitution Article 19(1)(a)": "in-coi-a19-1951",
+        "Constitution Article 19(1)(b)": "in-coi-a19-1951",
+        "Constitution Article 19(2)": "in-coi-a19-1951",
+        "Constitution Article 19(3)": "in-coi-a19-1951"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [
+        "in-bihar-r4A"
+      ],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-coi-a19-1951",
+        "in-bihar-r4A",
+        "in-coi-a25",
+        "in-coi-a21"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-crpc-s167",
+        "in-ndps-s36A"
+      ],
+      "case_id": "LA-019",
+      "chunk_ids": [
+        "in-ndps-s36A:chunk:0",
+        "in-crpc-s167:chunk:0",
+        "in-crpc-s437:chunk:5",
+        "in-crpc-s438:chunk:1",
+        "in-crpc-s439:chunk:0"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [],
+      "mapped": {
+        "CrPC 167(2)": "in-crpc-s167",
+        "NDPS Act 36A(4)": "in-ndps-s36A"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-ndps-s36A",
+        "in-crpc-s167",
+        "in-crpc-s437",
+        "in-crpc-s438",
+        "in-crpc-s439"
+      ],
+      "unrecognised_laws": []
+    },
+    {
+      "available_ids": [
+        "in-coi-a21",
+        "in-crpc-s439"
+      ],
+      "case_id": "LA-020",
+      "chunk_ids": [
+        "in-crpc-s439:chunk:0",
+        "in-coi-a21:chunk:0",
+        "in-crpc-s437:chunk:4",
+        "in-crpc-s438:chunk:1",
+        "in-crpc-s167:chunk:6"
+      ],
+      "gaps": {},
+      "historical_status": "unverified",
+      "later_year_hits": [
+        "in-coi-a21"
+      ],
+      "mapped": {
+        "Constitution Article 21": "in-coi-a21",
+        "CrPC 439": "in-crpc-s439"
+      },
+      "missed_ids": [],
+      "missing_after_context": [],
+      "missing_markers_in_top_chunks": [],
+      "outside_date_bounds": [],
+      "split": "holdout",
+      "statute_quote_hits": [],
+      "target_hits": [],
+      "target_ids": [],
+      "top5": [
+        "in-crpc-s439",
+        "in-coi-a21",
+        "in-crpc-s437",
+        "in-crpc-s438",
+        "in-crpc-s167"
+      ],
+      "unrecognised_laws": []
+    }
+  ],
+  "chunks": 288,
+  "embeddings": "chroma_default",
+  "index_sha256": "a983b3664b874b4fda7f9f1773e700612ab736070ced42c821039d8b1feb430a",
+  "manifest_sha256": "380aff54da0f3dd01c6df2952cee4d8bc0331b05875af533effb9d5c95db5468",
+  "status_counts": {},
+  "summary": {
+    "development": {
+      "available_case_authorities": 14,
+      "cases": 5,
+      "complete_text_scope": 5,
+      "label_gaps": 0,
+      "later_year_cases": 0,
+      "mapped_labels": 14,
+      "retrieved_case_authorities": 14,
+      "target_hits": 3
+    },
+    "holdout": {
+      "available_case_authorities": 38,
+      "cases": 15,
+      "complete_text_scope": 15,
+      "label_gaps": 0,
+      "later_year_cases": 7,
+      "mapped_labels": 48,
+      "retrieved_case_authorities": 38,
+      "target_hits": 0
+    }
+  },
+  "version": "1.0.0"
+}

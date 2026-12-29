@@ -4,6 +4,7 @@ import re
 from collections import Counter, defaultdict
 
 from langchain_core.documents import Document
+from app.rag.legislation import authority_key, clause_score
 
 STOP = set("a an and are as at be by can do does for from how i in is it of on or the to under what when which who with".split())
 
@@ -35,7 +36,7 @@ def lexical(query, rows):
     return documents, ranked
 
 
-def fuse(dense, sparse, documents, pins):
+def fuse(dense, sparse, documents, pins, requests=None):
     scores = defaultdict(float)
     chunks = {}
     for ranking, weight in ((dense, 2), (sparse, 1)):
@@ -46,7 +47,8 @@ def fuse(dense, sparse, documents, pins):
     ranked = [chunks[key] for key in sorted(scores, key=scores.__getitem__, reverse=True)]
     # Include exact citations even when neither search returned their chunks.
     if pins:
-        def pinned(doc):
-            return (doc.metadata.get("code"), doc.metadata.get("section")) in pins
-        return [d for d in ranked if pinned(d)] + [d for d in documents if pinned(d)] + ranked
+        pinned = [d for d in ranked + documents if authority_key(d.metadata) in pins]
+        if requests:
+            pinned.sort(key=lambda doc: clause_score(doc, requests), reverse=True)
+        return pinned + ranked
     return ranked

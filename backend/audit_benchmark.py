@@ -11,15 +11,29 @@ from app.rag.ingest import split_documents
 from app.rag.legislation import references
 from app.rag.retriever import retrieve
 from app.rag.seed import load_sections
+from app.rag.temporal import eligible
 from app.rag.vectorstore import get_vectorstore
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/benchmarks/v1"
-REPORT = ROOT / "docs/benchmark-audit-v1.json"
+REPORT = ROOT / "docs/benchmark-audit-v1-remediated.json"
+SPECIAL = {
+    "Dowry Prohibition Act 4": "in-dpa-s4",
+    "Temporary Suspension of Telecom Services Rules 2017": "in-telecom-r2",
+    "Prevention of Insults to National Honour Act 3": "in-honour-s3",
+    "NDPS Act 36A(4)": "in-ndps-s36A",
+    "Bihar Government Servants Conduct Rules 4A": "in-bihar-r4A",
+    "Madras Maintenance of Public Order Act 1949 9(1-A)": "in-madras-s9(1-A)",
+}
 PREFIX = {"IPC": "ipc-s", "CrPC": "crpc-s", "Indian Evidence Act": "iea-s",
           "Constitution Article": "coi-a"}
 # Scope markers in the frozen extracts. These are not semantic entailment tests.
 MARKERS = {
+    "CrPC 437(3)": "(3)",
+    "CrPC 156(3)": "(3)",
+    "Constitution Article 25(1)": "(1)",
+    "Constitution Article 19(2) (original)": "undermines the security",
+    "NDPS Act 36A(4)": "one hundred and eighty days",
     "CrPC 41": "arrest is necessary",
     "CrPC 41(1)(b)": "arrest is necessary",
     "CrPC 154(3)": "(3)",
@@ -80,15 +94,26 @@ def check_index(seed, index):
 
 
 def provision(label, corpus):
+    if label in SPECIAL:
+        key = SPECIAL[label]
+        if key not in corpus:
+            return key, "absent"
+        if MARKERS.get(label, "") not in corpus[key]["text"].lower():
+            return key, "missing wording"
+        return key, "present"
     match = re.fullmatch(r"(IPC|CrPC|Indian Evidence Act|Constitution Article) (\d+[A-Z]?)(.*)", label)
     if not match:
         return None, "absent"
     name, number, suffix = match.groups()
     key = "in-" + PREFIX[name] + number
+    if key == "in-coi-a19":
+        versions = [k for k in corpus if k.startswith(key + "-")]
+        if key not in corpus and len(versions) == 1:
+            key = versions[0]
+    if suffix.endswith("(original)") and not key.endswith("-original"):
+        return key, "wrong edition"
     if key not in corpus:
         return key, "absent"
-    if suffix.endswith("(original)"):
-        return key, "wrong edition"
     if suffix and label not in MARKERS:
         raise ValueError(f"Unreviewed clause {label}")
     if MARKERS.get(label, "") not in corpus[key]["text"].lower():
@@ -110,22 +135,36 @@ def target_ids(source, corpus):
 def audit_case(case, ref, source, corpus):
     trial = case.to_case()
     docs = retrieve(trial.legal_question + "\n" + trial.facts, top_k=5,
-                    applicable_laws=trial.applicable_laws)
-    hits = [doc.metadata["document_id"] for doc in docs]
-    targets = target_ids(source, corpus)
+                    applicable_laws=trial.applicable_laws, as_of=source.decision_date,
+                    clause_context=True)
+    hits = list(dict.fromkeys(doc.metadata["document_id"] for doc in docs))
+    overlaps = target_ids(source, corpus)
+    quotes = [k for k in overlaps if corpus[k]["metadata"].get("quotation_only")]
+    targets = sorted(set(overlaps) - set(quotes))
+    available = {k: row for k, row in corpus.items()
+                 if eligible(row["metadata"], source.decision_date)}
     mapped, gaps = {}, {}
     for label in ref.relevant_authorities:
-        key, status = provision(label, corpus)
+        key, status = provision(label, available)
         if status == "present":
             mapped[label] = key
         else:
             gaps[label] = status
     expected = sorted(set(mapped.values()))
-    returned = {doc.metadata["document_id"]: doc.page_content.lower() for doc in docs}
+    returned = {}
+    for doc in docs:
+        returned.setdefault(doc.metadata["document_id"], doc.page_content.lower())
     missing_markers = [label for label, key in mapped.items() if key in returned
                        and MARKERS.get(label, "") not in returned[key]]
     later = [key for key in hits if corpus[key]["metadata"]["year"] > source.decision_date.year]
     return dict(case_id=case.case_id, split=ref.split, mapped=mapped, gaps=gaps,
+                missing_after_context=[label for label in missing_markers
+                                       if not any(d.metadata["document_id"] == mapped[label]
+                                                  and MARKERS[label] in d.page_content.lower()
+                                                  for d in docs)],
+                chunk_ids=[doc.metadata.get("chunk_id") for doc in docs],
+                statute_quote_hits=sorted(set(hits) & set(quotes)),
+                outside_date_bounds=sorted(set(hits) - set(available)),
                 missing_markers_in_top_chunks=missing_markers,
                 available_ids=expected, top5=hits, missed_ids=sorted(set(expected) - set(hits)),
                 target_ids=targets, target_hits=sorted(set(hits) & set(targets)),

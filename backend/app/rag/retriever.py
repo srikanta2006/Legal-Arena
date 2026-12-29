@@ -1,16 +1,20 @@
+from datetime import date
 from typing import Any
 
 from langchain_core.documents import Document
 
 from app.rag.hybrid import fuse, lexical
-from app.rag.legislation import scope
+from app.rag.legislation import authority_key, clause_requests, clause_score, scope
+from app.rag.temporal import dated_filter
 from app.config import settings
 from app.rag.vectorstore import get_vectorstore
 
 
 def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
              *, applicable_laws: list[str] | None = None, hybrid: bool = True,
-             judgment_context: bool = False, full_context: bool = False) -> list[Document]:
+             judgment_context: bool = False, full_context: bool = False,
+             as_of: date | None = None, strict_dates: bool = False,
+             clause_context: bool = False) -> list[Document]:
     """Keep the best matching chunk per authority in similarity order."""
     if top_k == -1:
         top_k = settings.RETRIEVER_TOP_K
@@ -19,15 +23,24 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
 
     store = get_vectorstore()
     where, pins = scope(query, applicable_laws or [], filters) if hybrid else (filters, set())
+    if strict_dates and not as_of:
+        raise ValueError("Strict retrieval requires a decision date")
+    if as_of:
+        where = dated_filter(store, where, as_of, strict_dates)
+        if not where:
+            return []
     limit = top_k * 4
     candidates = store.similarity_search(query=query, k=limit, filter=where)
     if hybrid:
         rows = store.get(where=where, include=["documents", "metadatas"])
         documents, sparse = lexical(query, rows)
-        candidates = fuse(candidates, sparse[:limit], documents, pins)
+        requests = clause_requests([*(applicable_laws or []), query])
+        candidates = fuse(candidates, sparse[:limit], documents, pins, requests)
     seen = set()
     results = []
     for doc in candidates:
+        if not as_of and doc.metadata.get("code") == "COI" and doc.metadata.get("available_until"):
+            continue
         key = doc.metadata.get("document_id") or doc.page_content
         if key in seen:
             continue
@@ -35,6 +48,19 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
         results.append(doc)
         if len(results) == top_k:
             break
+    if hybrid and clause_context and not full_context:
+        # Preserve the ranking and each original chunk ID. Multiple subdivisions
+        # of one authority can be too far apart to fit a single passage.
+        for primary in list(results):
+            pair = authority_key(primary.metadata)
+            siblings = [d for d in documents if d.metadata.get("document_id")
+                        == primary.metadata.get("document_id")]
+            for path in requests.get(pair, []):
+                def score(doc):
+                    return clause_score(doc, {pair: [path]})
+                best = max(siblings, key=score, default=primary)
+                if score(best) > score(primary) and best not in results:
+                    results.append(best)
     if hybrid and judgment_context:
         # Count authorities against top_k, then recover neighbouring directions
         # from the same filtered index. Keep each chunk independently citable.

@@ -37,7 +37,7 @@ From backend run `python -m pytest -q tests/test_benchmark_v1.py`. The manifest 
 | Citation correctness | Audit every public claim and citation pair against the submitting agent's retrieved passages for identity, applicable version and substantive support. Divide fully supported pairs by all pairs. Report fabricated, unretrieved and misapplied citations separately, plus uncited legal claims. Zero citations gives undefined precision. |
 | Judge consistency | Count cases with three decisive identical proposition answers over all assigned cases. Separately report unstable answers, missing repeats and side swap changes. Agreement can coexist with error. |
 
-The [Phase 18.3 audit](benchmark-audit-v1.md) records initial corpus mapping, coverage gaps and exposure checks. The runner, automated scoring and provider comparisons are subsequent phases. No score in this protocol is a measured model result.
+The [Phase 18.3 audit](benchmark-audit-v1.md) records initial coverage. The [Phase 18.3.1 comparison](benchmark-audit-v1-remediated.md) details the revised index, date limitations and two source overlaps for isolated statutory quotations. The runner, automated scoring and provider comparisons are subsequent phases. No score in this protocol is a measured model result.
 
 ## Judgment index for evaluators
 
