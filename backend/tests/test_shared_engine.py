@@ -83,6 +83,39 @@ def scripted_court(monkeypatch, corpus):
     return state, docs, traces
 
 
+def test_evaluation_registration_to_public_verdict(monkeypatch, scripted_court):
+    from datetime import date
+    from app.models.schemas import CaseCreate
+    from app.rag import retriever
+    from app.services.evaluation_trial import TrialRequest, TrialResult, conduct
+
+    state, docs, traces = scripted_court
+    case = CaseCreate(title="Legal question", jurisdiction="India", facts=state["case_facts"],
+                      legal_question=state["legal_question"], applicable_laws=state["applicable_laws"])
+    calls = []
+
+    def search(query, **kwargs):
+        calls.append(kwargs["as_of"])
+        return docs
+
+    monkeypatch.setattr(retriever, "retrieve", search)
+    results = []
+    day = date(2014, 3, 2)
+    for provider, side in (("groq", "prosecution"), ("ollama", "defence")):
+        traces.append([])
+        monkeypatch.setattr(llm.settings, "LLM_PROVIDER", provider)
+        req = TrialRequest(case=case, as_of=day, provider=provider, model="fixture",
+                           affirmative=side, index_sha256="fixture")
+        raw = conduct(req).model_dump_json()
+        assert all(x not in raw for x in ("retrieval_query", "strategy_memory", "arguments for:"))
+        result = TrialResult.model_validate_json(raw)
+        assert result.status == "completed" and len(result.rounds) == 3
+        assert result.rounds[0].prosecution.cited_chunks
+        results.append(result)
+    assert results[0].registration != results[1].registration
+    assert calls == [day] * 12
+
+
 def test_same_rules_over_two_transports(monkeypatch, scripted_court):
     state, _, traces = scripted_court
     results = []

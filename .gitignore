@@ -55,3 +55,4 @@ data/chromadb/
 logs/
 *.log
 backend/data/chromadb/
+backend/data/evaluations/

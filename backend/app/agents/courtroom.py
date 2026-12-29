@@ -191,6 +191,9 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
     role = ("Show what the record affirmatively establishes and concede missing conditions."
             if data["side"] == "prosecution" else
             "Test the opponent's inference against an exception, alternative explanation or missing condition.")
+    if "assigned_answer" in data:
+        role = ("Argue for the answer " + data["assigned_answer"] +
+                " to the exact question. Concede any unsupported premise or contrary controlling rule.")
     instruction = (
         "Select issue and fact by number. " + role +
         " Write one sentence of 15 to 35 words. Name the concrete event and explain why it "
@@ -286,7 +289,7 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
     return chosen, candidates[relevant_fact(candidates, chosen.rule, prior_facts)], None
 
 
-def public_turn(model, state, side, retrieve):
+def public_turn(model, state, side, retrieve, *, assigned_answer=None):
     other = "defence" if side == "prosecution" else "prosecution"
     n, limit = state.get("round_number", 1), state.get("max_rounds", 3)
     target = state.get(other + "_argument") or ""
@@ -334,6 +337,8 @@ def public_turn(model, state, side, retrieve):
             "agenda": state.get("agenda"), "prior_points": previous,
             "earlier_applications": earlier,
             "rules": {i: r.rule for i, r in enumerate(pool, 1)}}
+    if assigned_answer is not None:
+        data["assigned_answer"] = assigned_answer
     prior_facts = list(state.get("cited_facts", []))
     if any(group == "private defence" for group, _ in checklist(rules, question)):
         context = event_context(facts)

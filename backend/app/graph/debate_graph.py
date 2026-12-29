@@ -10,12 +10,12 @@ from app.agents.judge import judge_node, final_verdict_node
 def increment_round(state: DebateState):
     return {"round_number": state.get("round_number", 1) + 1}
 
-def _new_run():
+def _new_run(*, prosecution_agent=None, defence_agent=None):
     workflow = StateGraph(DebateState, input_schema=DebateInput)
     
     # Add nodes
-    workflow.add_node("prosecution", advocate("prosecution", prosecution_node))
-    workflow.add_node("defence", advocate("defence", defence_node))
+    workflow.add_node("prosecution", advocate("prosecution", prosecution_agent or prosecution_node))
+    workflow.add_node("defence", advocate("defence", defence_agent or defence_node))
     workflow.add_node("judge", judicial(judge_node))
     workflow.add_node("final_verdict", judicial(final_verdict_node, final=True))
     workflow.add_node("increment_round", increment_round)
