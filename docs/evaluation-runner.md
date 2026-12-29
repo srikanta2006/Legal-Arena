@@ -39,4 +39,4 @@ Each run writes under the ignored `backend/data/evaluations/<run>/` directory.
 
 ## Interpretation
 
-Use the [evaluation protocol](evaluation.md) and [coverage limitations](benchmark-audit-v1-remediated.md). This is the open-book experiment. Decision dates filter retrieval with available metadata and provisional enactment dates. It cannot certify historical editions or exclude all target exposure. The runner verifies the index against the audited digest before each trial. The closed-target experiment, provider-wide runs and independent accuracy, quality and consistency scoring are separate work.
+Use the [evaluation protocol](evaluation.md) and [coverage limitations](benchmark-audit-v1-remediated.md). This is the open-book experiment. Decision dates filter retrieval with available metadata and provisional enactment dates. It cannot certify historical editions or exclude all target exposure. The runner verifies the index against the audited digest before each trial. Use the [offline scorer](evaluation-metrics.md) to evaluate the stored trials.
