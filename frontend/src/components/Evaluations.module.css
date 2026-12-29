@@ -1,0 +1,48 @@
+.board{font-size:.96em;font-variant-numeric:tabular-nums}
+.board h1{margin-bottom:.08em}
+.board h2{font-size:1.95em}
+.board h3{margin:0 0 .8em;letter-spacing:-.02em;font-size:1.32em}
+.actions{flex-wrap:wrap}
+.actions select{width:auto}
+.controls,.overview,.grid{display:grid;gap:1em}
+.controls{grid-template-columns:1fr 2fr 1.5fr;margin:1.6em 0;font-size:.9em}
+.controls label{font-weight:600}
+.controls select{font-weight:400}
+.overview{grid-template-columns:1.45fr 1.25fr 1.2fr 1fr;align-items:center;border:1px solid #dac9a9;border-top:3px solid var(--gold);padding:1.5em;background:linear-gradient(103deg,#faf3e2,#fff);border-radius:12px;margin-bottom:1em}
+.overview h2{margin:.2em 0;font-size:1.55em}
+.overview strong{font-size:1.6em}
+.overview small{margin-top:.38em}
+.review{border-left:1px solid #d7c19e;padding-left:1em;text-transform:capitalize;color:var(--gold);font-weight:600}
+.review small{text-transform:none;font-weight:400}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:.6em 0 1.6em}
+.grid article{padding:1.25em}
+.measure{margin-bottom:1em}
+.measure small{text-transform:capitalize}
+.measure b{font:600 1.55em var(--serif)}
+.track{background:#eeeee9;height:7px;margin-top:.5em;border-radius:8px;overflow:hidden}
+.track span{display:block;height:100%;border-radius:8px}
+.teal{background:var(--teal)}
+.gold{background:#b38944}
+.tablePanel{margin-bottom:1.2em}
+.tablePanel h2{margin:0}
+.scroll{overflow-x:auto;margin:1.35em 0}
+.scroll table{width:100%;white-space:nowrap;text-align:left;border-collapse:collapse;font-size:.89em}
+.scroll td,.scroll th{padding:.88em .72em;border-bottom:1px solid var(--line)}
+.scroll thead{background:var(--cream);color:#725324;font-size:.92em}
+.scroll tbody tr:hover{background:#ecf6f5}
+.secondary{background:#fffbf3}
+.warning{color:var(--red);border-left:3px solid var(--red);padding-left:1em}
+@media(max-width:1100px){
+  .overview,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .overview,.controls{grid-template-columns:1fr}
+  .overview{padding:1.2em}
+  .grid{gap:.6em}
+  .grid article{padding:.85em}
+  .grid h3{font-size:1.12em}
+  .measure b{font-size:1.28em}
+  .measure>div:first-child{flex-wrap:wrap;gap:.3em}
+  .controls select{max-width:100%}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}

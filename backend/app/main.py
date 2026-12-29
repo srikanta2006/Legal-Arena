@@ -4,6 +4,7 @@ from app.config import settings
 from app.api.routes import router as api_router
 from app.api.streaming import router as streaming_router
 from app.api.moot import router as moot_router
+from app.api.evaluations import router as evaluation_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -23,6 +24,7 @@ app.add_middleware(
 app.include_router(api_router)
 app.include_router(streaming_router)
 app.include_router(moot_router)
+app.include_router(evaluation_router)
 
 @app.get("/health", tags=["Health"])
 async def root_health():

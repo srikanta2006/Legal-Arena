@@ -32,6 +32,8 @@ main{min-height:calc(100svh - 9em)}
 nav{gap:3vw;align-self:stretch;font:600 1.13em var(--serif)}
 nav button,nav a{display:flex;align-items:center;position:relative}
 nav [aria-current]:after{position:absolute;content:"";bottom:0;width:100%;height:3px;background:#a98139}
+@media(max-width:960px){nav.workspaceNav{gap:1.4vw;font-size:.96em}}
+@media(max-width:480px){nav.workspaceNav{display:grid;grid-template-columns:repeat(2,1fr);gap:0 1em}nav.workspaceNav button{justify-content:center}}
 .help,.avatar{border-radius:50%;width:2em;height:2em;padding:0;display:grid;place-items:center}
 .avatar{background:#f3e9d8;font:bold 1em var(--serif)}
 .legal{display:flex;gap:1em;align-items:center;justify-content:center;font:italic 1em var(--serif);color:#5f6166;padding:1.35em 0}

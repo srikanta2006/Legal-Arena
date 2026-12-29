@@ -78,8 +78,10 @@ def passages(slots):
 
 
 class Reviews:
-    def __init__(self, forms):
+    def __init__(self, forms, adjudication=None):
         self.forms = forms
+        self.adjudication = adjudication or {}
+        self.resolved = []
         self.packets = {}
         self.disagreements = []
         self.used = set()
@@ -97,6 +99,12 @@ class Reviews:
             return None
         self.used.add(key)
         if any(item != replies[0] for item in replies):
+            if key in self.adjudication:
+                resolution = SCHEMAS[kind].model_validate(self.adjudication[key])
+                if kind != "answer":
+                    validate_grades(packet, resolution)
+                self.resolved.append(key)
+                return resolution
             self.disagreements.append(key)
             return None
         return replies[0]
@@ -185,18 +193,21 @@ def evaluate_case(bundle, key, reviews):
                 consistent=consistent, flip=flip)
 
 
-def score(folder, forms=()):
+def score(folder, forms=(), adjudication=None):
     bundle = read_inputs(folder)
     plan, _, _, _, selected, _, jobs, digests = bundle
-    reviews = Reviews(forms)
+    reviews = Reviews(forms, adjudication)
     rows = [evaluate_case(bundle, key, reviews) for key in selected]
     if any(set(form) - reviews.packets.keys() for form in forms):
         raise ValueError("Unknown or stale review")
+    if set(reviews.adjudication) != set(reviews.resolved):
+        raise ValueError("Adjudication may only resolve contested packets")
     report = dict(version="1.0", provider=plan["provider"], model=plan["model"], split=plan["split"],
                   plan_hash=sha(folder / "plan.json"), checkpoints=digests,
                   dispositions=dict(Counter(t.status if t else "missing" for t in jobs.values())),
                   errors={k: v.error for k, v in jobs.items() if v and v.error},
                   review_packets=len(reviews.packets), reviewed=len(reviews.used),
+                  adjudicated=reviews.resolved,
                   disagreements=reviews.disagreements,
                   metrics=aggregate(rows, plan["repeats"], plan["swap"]), cases=rows)
     return report, dict(sorted(reviews.packets.items()))
@@ -333,10 +344,38 @@ def validate_grades(packet, response):
         raise ValueError("Invalid uncited claim")
 
 
+def publish(folder, forms=(), reviewer=None, adjudication=None):
+    forms = list(forms)
+    report, packets = score(folder, forms)
+    save(folder / "review-packets.json", packets)
+    save(folder / "review-guide.json", {
+        k: dict(instructions=v + (PAIR_RULES if k != "answer" else ""),
+                schema=SCHEMAS[k].model_json_schema()) for k, v in INSTRUCTIONS.items()})
+    if reviewer:
+        suffix = sha256((reviewer + sha(Path(__file__))).encode()).hexdigest()[:12]
+        path = folder / f"local-grades-{suffix}.json"
+        forms.append(local_reviews(packets, path, reviewer))
+    if reviewer or adjudication:
+        report, _ = score(folder, forms, adjudication)
+    report["local_reviewer"] = reviewer
+    report["review_mode"] = ("provisional_local" if reviewer else
+                             "supplied" if forms else "mechanical_only")
+    report["scorer_sha256"] = sha256((sha(Path(__file__)) +
+                                      sha(Path(__file__).with_name("evaluation_metrics.py"))).encode()).hexdigest()
+    report["review_hashes"] = [sha256(json.dumps(f, sort_keys=True).encode()).hexdigest() for f in forms]
+    if adjudication:
+        report["adjudication_sha256"] = sha256(json.dumps(adjudication, sort_keys=True).encode()).hexdigest()
+    save(folder / "disputes.json", {k: dict(packet=packets[k], grades=[f[k] for f in forms if k in f])
+                                   for k in report["disagreements"]})
+    save(folder / "metrics.json", report)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True)
     parser.add_argument("--review", action="append", type=Path, default=[])
+    parser.add_argument("--adjudication", type=Path)
     parser.add_argument("--ollama-review", metavar="MODEL", help="Optional provisional local grading")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run):
@@ -344,24 +383,8 @@ def main():
     folder = RUNS / args.run
     if not folder.is_dir() or folder.is_symlink():
         parser.error("Missing or invalid run directory")
-    forms = [json.loads(p.read_bytes()) for p in args.review]
-    report, packets = score(folder, forms)
-    save(folder / "review-packets.json", packets)
-    save(folder / "review-guide.json", {
-        k: dict(instructions=v + (PAIR_RULES if k != "answer" else ""),
-                schema=SCHEMAS[k].model_json_schema()) for k, v in INSTRUCTIONS.items()})
-    if args.ollama_review:
-        suffix = sha256((args.ollama_review + sha(Path(__file__))).encode()).hexdigest()[:12]
-        path = folder / f"local-grades-{suffix}.json"
-        forms.append(local_reviews(packets, path, args.ollama_review))
-        report, _ = score(folder, forms)
-    report["local_reviewer"] = args.ollama_review
-    report["review_mode"] = ("provisional_local" if args.ollama_review else
-                             "supplied" if forms else "mechanical_only")
-    report["scorer_sha256"] = sha256((sha(Path(__file__)) +
-                                      sha(Path(__file__).with_name("evaluation_metrics.py"))).encode()).hexdigest()
-    report["review_hashes"] = [sha256(json.dumps(f, sort_keys=True).encode()).hexdigest() for f in forms]
-    save(folder / "metrics.json", report)
+    report = publish(folder, [json.loads(p.read_bytes()) for p in args.review], args.ollama_review,
+                     json.loads(args.adjudication.read_bytes()) if args.adjudication else None)
     print(json.dumps(report["metrics"], indent=2))
     print("Review packets", report["reviewed"], "/", report["review_packets"])
     if args.ollama_review:

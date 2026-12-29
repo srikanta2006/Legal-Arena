@@ -4,12 +4,13 @@ import {api,exampleTurns,exampleVerdict,initial,receive,sample,type Trial} from 
 import {resume,transcript,useMoot,type Ticket} from "@/components/moot";
 import {Header,Landing,Workspace,type Entry,type Screen} from "@/components/Workspace";
 import DebateView from "@/components/DebateView";
+import Evaluations from "@/components/Evaluations";
 import CaseForm from "@/components/CaseForm";
 import type {Case,StreamEvent} from "@/types";
 import sampleAuthority from "@/components/sampleAuthority.json";
 
 const key="legalArena.library.v1";
-const screens:Screen[]=["home","workspace","library","register","simulate","moot","court","editor","map","evidence","transcript","verdict","about"];
+const screens:Screen[]=["home","workspace","library","register","simulate","moot","court","editor","map","evidence","transcript","verdict","about","evaluations"];
 function current(){
   return screens.find(x=>"#"+x===location.hash)??"home";
 }
@@ -117,7 +118,7 @@ export default function Home(){
     <main className="wrap">
       {error&&<p role="alert">{error} <button onClick={()=>fail("")}>Dismiss</button></p>}
       {moot.error&&!s&&<p role="alert">{moot.error} <button onClick={()=>moot.open()}>Disconnect</button></p>}
-      {page==="home"?<Landing go={go}/>:page==="workspace"||page==="library"?<Workspace library={page==="library"} go={go} entries={entries} open={open} remove={remove}/>:
+      {page==="home"?<Landing go={go}/>:page==="evaluations"?<Evaluations/>:page==="workspace"||page==="library"?<Workspace library={page==="library"} go={go} entries={entries} open={open} remove={remove}/>:
       page==="about"?<section className="inner prose"><h1>About LegalArena</h1><p>Practise Indian legal advocacy in three rounds. Watch AI advocates debate or take a side in Moot Court. The judge scores legal validity, logical coherence and precedent support out of ten each.</p>
         <p>Only use fictional or anonymized records. Your configured provider receives case data. This tab keeps trial history and session links. Moot Court checkpoints remain on the server. Model responses can contain errors. This is an educational simulation, not legal advice.</p><button className="primary" onClick={()=>go("workspace")}>Open workspace →</button></section>:
       ["register","simulate","moot"].includes(page)?locked?<div className="inner"><p>Wait for this trial step to finish.</p><button onClick={()=>go("court")}>Return to court</button></div>:<CaseForm key={page} go={go} initial={page} onStart={start}/>:

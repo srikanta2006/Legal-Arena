@@ -4,17 +4,17 @@ import type {Trial} from "./trial";
 import Icon from "./Icon";
 
 export type Entry={info:Case; saved:number; mode:string; round:number; status:"In progress"|"Complete"|"Interrupted"; token?:string; snapshot?:Trial};
-export type Screen="home"|"workspace"|"library"|"register"|"simulate"|"moot"|"court"|"editor"|"map"|"evidence"|"transcript"|"verdict"|"about";
+export type Screen="home"|"workspace"|"library"|"register"|"simulate"|"moot"|"court"|"editor"|"map"|"evidence"|"transcript"|"verdict"|"about"|"evaluations";
 export type Go=(screen:Screen)=>void;
 
 export function Header({page,go}:{page:Screen;go:Go}){
-  const area=page==="library"?"library":["workspace","register","simulate","moot"].includes(page)?"workspace":"court";
+  const area=page==="evaluations"?"evaluations":page==="library"?"library":["workspace","register","simulate","moot"].includes(page)?"workspace":"court";
   return <header className="top"><div className="wrap">
     <button className="logo bare" onClick={()=>go("home")}><Icon name="scales"/>LegalArena</button>
     {page==="home"?<>
       <nav><a href="#how">How it works</a><button onClick={()=>go("moot")}>Moot Court</button><button onClick={()=>go("about")}>About</button></nav>
       <button className="primary" onClick={()=>go("workspace")}>Open workspace ↗</button></>:<>
-      <nav>{(["workspace","court","library"] as const).map((x,i)=><button aria-current={x===area?"page":undefined} key={x} onClick={()=>go(x)}>{["Workspace","Courtroom","Case library"][i]}</button>)}</nav>
+      <nav className="workspaceNav">{(["workspace","court","library","evaluations"] as const).map((x,i)=><button aria-current={x===area?"page":undefined} key={x} onClick={()=>go(x)}>{["Workspace","Courtroom","Case library","Evaluation"][i]}</button>)}</nav>
       <div className="tools"><button className="help" aria-label="Help and privacy" onClick={()=>go("about")}>?</button><span className="avatar" title="Local workspace">LA</span></div>
     </>}
   </div></header>;
