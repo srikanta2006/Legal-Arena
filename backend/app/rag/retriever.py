@@ -1,4 +1,5 @@
 from datetime import date
+from app import observability as obs
 from typing import Any
 
 from langchain_core.documents import Document
@@ -26,6 +27,17 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
              judgment_context: bool = False, full_context: bool = False,
              as_of: date | None = None, strict_dates: bool = False,
              clause_context: bool = False) -> list[Document]:
+    with obs.span("retrieval", temporal=as_of is not None,
+                  legislation=bool(applicable_laws)) as counts:
+        docs = _retrieve(query, filters, top_k, applicable_laws, hybrid, judgment_context,
+                         full_context, as_of, strict_dates, clause_context, counts)
+        counts.update(retrieval_count=len({d.metadata.get("document_id", d.page_content) for d in docs}),
+                      chunks=len(docs))
+        return docs
+
+
+def _retrieve(query, filters, top_k, applicable_laws, hybrid, judgment_context, full_context,
+              as_of, strict_dates, clause_context, counts):
     """Keep the best matching chunk per authority in similarity order."""
     if top_k == -1:
         top_k = settings.RETRIEVER_TOP_K
@@ -42,9 +54,11 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
             return []
     limit = top_k * 4
     candidates = _read(store.similarity_search, query=query, k=limit, filter=where)
+    counts["dense"] = len(candidates)
     if hybrid:
         rows = _read(store.get, where=where, include=["documents", "metadatas"])
         documents, sparse = lexical(query, rows)
+        counts["sparse"] = len(sparse[:limit])
         requests = clause_requests([*(applicable_laws or []), query])
         candidates = fuse(candidates, sparse[:limit], documents, pins, requests)
     seen = set()

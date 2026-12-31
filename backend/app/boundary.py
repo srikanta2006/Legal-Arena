@@ -5,6 +5,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from fastapi.responses import JSONResponse
 from app.config import settings
+from app import observability as obs
 
 log = logging.getLogger("legalarena")
 log.setLevel(logging.INFO)
@@ -25,7 +26,7 @@ class Failure(HTTPException):
 def failure(request, status, message, code=None, headers=None):
     code = code or CODES.get(status, "REQUEST_FAILED")
     rid = request.state.request_id
-    log.info("request_failed request=%s status=%d code=%s", rid, status, code)
+    request.state.error_code = code
     return JSONResponse({"detail": message, "error": {
         "code": code, "message": message, "request_id": rid,
         "retryable": status in (429, 503, 504) and code != "PROVIDER_QUOTA_EXHAUSTED",
@@ -44,6 +45,20 @@ async def rejected(request, exc):
 
 async def boundary(request, call_next):
     request.state.request_id = uuid4().hex
+    with obs.span("request", request_id=request.state.request_id) as fields:
+        response = await dispatch(request, call_next)
+        status = response.status_code
+        fields["http_status"] = status
+        if status >= 400:
+            code = {401:"denied",403:"denied",404:"denied",409:"conflict",429:"limited",
+                    503:"unavailable",504:"timeout"}.get(status, "invalid" if status < 500 else "internal")
+            if getattr(request.state, "error_code", None) == "PROVIDER_QUOTA_EXHAUSTED":
+                code = "quota"
+            fields.update(status="failed", error_code=code)
+        return response
+
+
+async def dispatch(request, call_next):
     try:
         length = request.headers.get("content-length", "0")
         if not length.isdecimal() or len(length) > 12:

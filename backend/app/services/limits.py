@@ -49,3 +49,8 @@ def slot(identity):
     finally:
         with _lock:
             _active.discard(identity)
+
+
+def active_count():
+    with _lock:
+        return len(_active)

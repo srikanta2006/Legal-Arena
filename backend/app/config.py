@@ -41,6 +41,14 @@ class Settings(BaseSettings):
     HOST: str = "0.0.0.0"
     PORT: int = 8000
     LOG_LEVEL: str = "info"
+    OBSERVABILITY_ENABLED: bool = True
+    OBSERVABILITY_DB: str = "./data/observability.sqlite3"
+    OBSERVABILITY_RETENTION_DAYS: PositiveInt = 30
+    OBSERVABILITY_QUEUE_SIZE: PositiveInt = 2000
+    OBSERVABILITY_FLUSH_SECONDS: int = Field(2, ge=1, le=30)
+    OBSERVABILITY_DASHBOARD_ENABLED: bool = False
+    OBSERVABILITY_OPERATOR_TOKEN: Optional[str] = Field(None, repr=False, exclude=True)
+    TOKEN_USAGE_TRACKING: bool = True
     
     LLM_PROVIDER: Literal["openai", "ollama", "groq"] = "openai"
     LLM_MODEL: str = "gpt-4o"
@@ -79,6 +87,8 @@ class Settings(BaseSettings):
                     or origin != f"{parsed.scheme}://{parsed.netloc}"
                     or (production and parsed.scheme != "https")):
                 raise ValueError("Set explicit frontend origins, HTTPS in production")
+        if self.OBSERVABILITY_DASHBOARD_ENABLED and len(self.OBSERVABILITY_OPERATOR_TOKEN or "") < 32:
+            raise ValueError("Set an operator token of at least 32 characters")
         provider_url(self.LLM_PROVIDER, self.LLM_BASE_URL)
         if production:
             if not self.RATE_LIMIT_ENABLED:

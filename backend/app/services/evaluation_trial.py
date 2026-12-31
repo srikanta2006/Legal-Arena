@@ -167,6 +167,11 @@ if __name__ == "__main__":
     import contextlib
     import sys
 
-    with contextlib.redirect_stdout(sys.stderr):
+    import os
+    import json
+    from app import observability as obs
+    from app.observability.storage import writer
+    context = json.loads(os.environ.get("COURT_TRACE", "{}"))
+    with contextlib.redirect_stdout(sys.stderr), writer(), obs.scope(**context):
         result = run_worker(TrialRequest.model_validate_json(sys.stdin.buffer.read()))
     sys.stdout.buffer.write(result.model_dump_json().encode())

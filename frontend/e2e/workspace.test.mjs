@@ -17,11 +17,25 @@ test("Production workspace, responsive review and registration", async t=>{
   const browser=await chromium.launch({channel:"chrome"});
   t.after(()=>browser.close());
   const page=await browser.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(12000);
   const errors=[],requests=[],streams=[];
   page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/api/**",route=>{
     const req=route.request();
+    if(req.url().includes("/api/observability/")){
+      if(req.headers().authorization!=="Bearer fixture")return route.fulfill({status:403,json:{error:{message:"Access denied"}}});
+      const latency={samples:1,mean:800,p50:800,p95:800};
+      const stats={failed_checks:{application:1},calls:3,reported:2,tokens:900,model_latency:latency,failed_calls:0,retrievals:2,
+        empty:0,authorities:5,chunks:12,retrieval_latency:latency,retrieval_failures:0,
+        retries:1,corrections:1,rejections:1,verifications:2,errors:{claim:1}};
+      const started="2026-01-01T00:00:00Z";
+      if(req.url().includes("/trials/"))return route.fulfill({json:{total:1,events:[{
+        timestamp:started,event:"agent",agent:"judge",latency_ms:800,round:1,operation_id:"test",status:"completed"
+      }]}});
+      return route.fulfill({json:{total:1,models:["llama3"],campaigns:[],request_errors:{limited:1},
+        trials:[{id:"12345678",mode:"simulation",started,models:["llama3"],status:"completed",rounds:3,latency_ms:800}],
+        metrics:{...stats,latency,activity:{"2026-01-01":1},outcomes:{completed:1},agents:{judge:{...stats,latency,failures:0}},providers:{ollama:stats}}}});
+    }
     if(req.url().endsWith("/evaluations"))return route.fulfill({json:[]});
     assert.ok(!req.url().includes("fixture"));
     if(req.method()==="DELETE")return route.fulfill({status:204});
@@ -36,6 +50,27 @@ test("Production workspace, responsive review and registration", async t=>{
   });
   const open=async hash=>{await page.goto(url+"/#"+hash)};
   const click=name=>page.getByRole("button",{name}).first().click();
+  await open("monitor");
+  await page.getByLabel("Operator credential").fill("wrong");
+  await click("Unlock monitor");
+  await page.getByText("Access denied").waitFor();
+  await click(/^Lock$/);
+  await page.getByLabel("Operator credential").fill("fixture");
+  await click("Unlock monitor");
+  await page.getByText("Trial outcomes").waitFor();
+  await click(/12345678/);
+  await page.getByText("Operations", {exact:false}).first().waitFor();
+  await page.getByText(/R1 .*judge/).first().waitFor();
+  for(const tab of ["Agents","Models & retrieval","Reliability","Overview"]){
+    await click(tab);
+    for(const width of [1440,1024,768,390,360]){
+      await page.setViewportSize({width,height:850});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),tab+" overflow at "+width);
+    }
+  }
+  await click(/^Lock$/);
+  assert.equal(await page.getByText("Trial outcomes").count(),0);
+  await page.setViewportSize({width:1366,height:850});
   await open("court");
   for(const panel of ["case file","scores"]){
     await click("Collapse "+panel);

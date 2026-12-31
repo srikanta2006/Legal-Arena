@@ -1,6 +1,7 @@
 """Public conditions derived from the source-bound summaries in rag.principles."""
 from collections import Counter
 import re
+from app import observability as obs
 from typing import Literal
 
 from langchain_core.exceptions import OutputParserException
@@ -74,6 +75,7 @@ class PremiseCheck(BaseModel):
     excerpt: str
 
 
+@obs.check("premise")
 def verify_premise(ask, model, condition, status, fact):
     """Check a proposed link without the surrounding story or the advocate's conclusion."""
     if status == "supported":

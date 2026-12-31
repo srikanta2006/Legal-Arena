@@ -20,6 +20,7 @@ from app.rag.principles import bind, expanded_laws, topics
 from app.rag.hybrid import tokens
 from app.rag.legislation import references
 from app.services.llm import invoke_with_backoff
+from app import observability as obs
 
 
 class Plea(BaseModel):
@@ -66,6 +67,7 @@ def fact_index(number, facts):
     return number - 1 if 1 <= number <= len(facts) else None
 
 
+@obs.check("application")
 def audit(model, text, facts, question, rules):
     """No model-created law, mixed citations or invented facts in an application."""
     if re.search(r"\b(?:selected rule|recorded fact that|effect of this fact on)\b", text, re.I):
@@ -210,6 +212,8 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
         context = data.get("event_context") or range(1, len(facts) + 1)
         return [facts[i-1] for i in context if (rule.issue, i) not in used] or [facts[i-1] for i in context]
     for attempt in range(2):
+        if attempt:
+            obs.emit("correction", attempt=attempt+1)
         try:
             if data.get("irac"):
                 instruction += (" Use IRAC. In application explain how the selected fact meets or fails "
@@ -241,6 +245,7 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
         feedback = "Use valid numbered choices and include concrete words from the selected fact."
         if i is not None and j is not None and fact in available(chosen) and set(tokens(text)) & set(tokens(fact)):
             if duplicate_application(text, data["earlier_applications"], retry=bool(attempt)) or repeated(text, data["prior_points"]):
+                obs.emit("rejection", status="failed", error_code="repetition")
                 feedback = "That inference was already covered. Explain a distinct consequence or limitation."
             else:
                 issue = {"question": data["question"], "selected_fact": fact,
@@ -268,6 +273,7 @@ def draft_application(model, data, facts, pool, pending, prior_facts):
                         claim = text.rstrip(".") + ", therefore " + conclusion
                 if claim and audit(model, claim, facts, issue, [chosen.rule]):
                     return chosen, fact, plea
+                obs.emit("rejection", status="failed", error_code="claim")
                 feedback = "Narrow the inference. Explain what this fact proves or leaves unproved under this rule."
         if not attempt:
             candidates = available(chosen)

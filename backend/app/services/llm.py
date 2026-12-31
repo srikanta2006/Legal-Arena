@@ -5,6 +5,7 @@ from contextvars import ContextVar
 from random import uniform
 from openai import APIConnectionError
 from app.config import settings, provider_url
+from app import observability as obs
 
 deadline = ContextVar("trial_deadline", default=None)
 
@@ -33,7 +34,8 @@ def invoke_with_backoff(chain, payload):
     for attempt in range(settings.PROVIDER_RETRIES + 1):
         remaining()
         try:
-            return chain.invoke(payload)
+            with obs.scope(attempt=attempt+1):
+                return chain.invoke(payload)
         except RateLimitError as exc:
             delay = exc.response.headers.get("retry-after")
             try:
@@ -52,11 +54,35 @@ def invoke_with_backoff(chain, payload):
             wait = 2 ** attempt + uniform(0, 0.5)
         if deadline.get() is not None and time.monotonic() + wait >= deadline.get():
             raise TimeoutError()
-        time.sleep(wait)
+        with obs.span("retry", attempt=attempt+2):
+            time.sleep(wait)
+
+
+def capture_usage(result, fields):
+    # Never export message objects or retain callback inputs.
+    try:
+        usage = (result.llm_output or {}).get("token_usage") or {}
+        if not usage and result.generations:
+            usage = result.generations[0].message.usage_metadata or {}
+        for key, alias in [("input_tokens","prompt_tokens"), ("output_tokens","completion_tokens"),
+                           ("total_tokens","total_tokens")]:
+            value = usage.get(key, usage.get(alias))
+            if type(value) is int and value >= 0:
+                fields[key] = value
+    except Exception:
+        return
 
 
 class CourtroomChat(ChatOpenAI):
-    """Common structured contract. Only wire encoding differs by endpoint."""
+    """Collect numeric usage once per transport call, before structured parsing."""
+
+    def _generate(self, *args, **kwargs):
+        with obs.span("model", provider=settings.LLM_PROVIDER, model=self.model_name) as fields:
+            response = super()._generate(*args, **kwargs)
+            if settings.TOKEN_USAGE_TRACKING:
+                capture_usage(response, fields)
+            return response
+
     def with_structured_output(self, schema, **kwargs):
         return super().with_structured_output(schema, method="function_calling", **kwargs)
 

@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Request, Response
 from app.config import settings
+from app import observability as obs
 from app.services import limits, moot_store
 from app.boundary import Failure
 from app.models.schemas import Case, CaseCreate
@@ -18,6 +19,7 @@ async def create_case(case_data: CaseCreate, request: Request, response: Respons
     record, token = case_service.register(case_data)
     response.headers["X-Case-Token"] = token
     response.headers["X-Case-Expires"] = record.expires.isoformat()
+    obs.emit("case_registered", case_id=obs.identity(record.case.case_id))
     return record.case
 
 
@@ -42,5 +44,11 @@ def delete_case(case_id: str, request: Request):
     with case_service.lock:
         if owned(request, case_id).status == "running":
             raise Failure(409, "TRIAL_IN_PROGRESS", "Wait for the active trial to finish.")
+        from app.observability.storage import forget
+        try:
+            forget(obs.identity(case_id))
+        except Exception:
+            raise Failure(503, "DELETE_UNAVAILABLE", "Could not clear operational records. Retry later.") from None
         moot_store.delete_case(case_id)
+        obs.emit("case_deleted")
         del case_service._cases_db[case_id]

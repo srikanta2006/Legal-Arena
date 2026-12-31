@@ -1,5 +1,8 @@
 """Run from backend. See docs/evaluation-runner.md for the resumable CLI."""
 import argparse
+from app import observability as obs
+from app.observability.storage import writer
+from uuid import uuid4
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
@@ -35,7 +38,11 @@ def execute(request, timeout):
             [sys.executable, "-m", "app.services.evaluation_trial"],
             input=request.model_dump_json().encode(), stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, cwd=HERE, timeout=timeout, check=True,
-            env={**os.environ, "PYTHONUTF8": "1", "LANGCHAIN_TRACING_V2": "false",
+            env={**os.environ, "PYTHONUTF8": "1",
+                 "OBSERVABILITY_DB": str(Path(settings.OBSERVABILITY_DB).resolve()),
+                 "OBSERVABILITY_ENABLED": str(settings.OBSERVABILITY_ENABLED),
+                 "COURT_TRACE": json.dumps({k:v for k,v in obs.current.get().items()
+                                             if k in {"mode","campaign_id","debate_id","case_id","provider"}}), "LANGCHAIN_TRACING_V2": "false",
                  "LANGSMITH_TRACING": "false", "ANONYMIZED_TELEMETRY": "False"},
         )
         return TrialResult.model_validate_json(process.stdout)
@@ -105,6 +112,12 @@ def report(folder, plan, completed):
 
 
 def run(folder, plan, jobs, resume=False):
+    with writer(), obs.span("benchmark_finished", mode="evaluation"):
+        obs.emit("benchmark_started", status="started")
+        return _run(folder, plan, jobs, resume)
+
+
+def _run(folder, plan, jobs, resume):
     path = folder / "plan.json"
     if resume:
         if not path.exists() or json.loads(path.read_bytes()) != plan:
@@ -128,7 +141,17 @@ def run(folder, plan, jobs, resume=False):
     for job in pending:
         print(f"Running {job} ({len(done)+1}/{len(jobs)})", flush=True)
         start = time.monotonic()
-        result = execute(jobs[job], plan["timeout_seconds"])
+        request = jobs[job]
+        with obs.scope(mode="evaluation", campaign_id=key[:32], debate_id=uuid4().hex,
+                                 case_id=obs.identity(key + job), provider=request.provider):
+            measured = obs.perf_counter()
+            obs.emit("trial_started", status="started")
+            result = execute(request, plan["timeout_seconds"])
+            status = "timed_out" if result.status == "timeout" else result.status
+            reason = {"deadline":"timeout", "quota":"quota", "provider":"provider",
+                      "index_mismatch":"index", "verification":"verification"}.get(result.error)
+            obs.emit("trial_finished", status=status, latency_ms=obs.elapsed(measured),
+                     error_code=(reason or "internal") if result.error else None)
         entry = Checkpoint(job=job, plan_hash=key, elapsed_seconds=round(time.monotonic()-start, 2),
                            finished_at=datetime.now(timezone.utc), result=result)
         save(folder / (job + ".json"), entry.model_dump(mode="json"))

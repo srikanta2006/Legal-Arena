@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
+from app.api.observability import router as monitor_router
 from app.api.routes import router as api_router
 from app.api.streaming import router as streaming_router
 from app.api.moot import router as moot_router
@@ -14,6 +15,7 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 from app.services import case_service, moot_store
 from app.boundary import log
+from app.observability.storage import writer
 
 
 async def cleanup():
@@ -30,7 +32,8 @@ async def cleanup():
 async def lifespan(app):
     task = asyncio.create_task(cleanup())
     try:
-        yield
+        with writer():
+            yield
     finally:
         task.cancel()
         with suppress(asyncio.CancelledError):
@@ -53,11 +56,12 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins,
     allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Content-Type", "X-Case-Token", "X-Moot-Session"],
+    allow_headers=["Authorization", "X-Case-ID", "Content-Type", "X-Case-Token", "X-Moot-Session"],
     expose_headers=["X-Case-Token", "X-Case-Expires", "X-Request-ID", "Retry-After", "X-Trial-ID"],
 )
 
 app.include_router(api_router)
+app.include_router(monitor_router)
 app.include_router(streaming_router)
 app.include_router(moot_router)
 app.include_router(evaluation_router)

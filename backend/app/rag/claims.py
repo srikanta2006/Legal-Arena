@@ -1,6 +1,7 @@
 """Review public statements against verified chunks before publishing a turn."""
 import json
 import logging
+from app import observability as obs
 import re
 from typing import Literal
 
@@ -183,6 +184,7 @@ _RULE_LANGUAGE = re.compile(
 )
 
 
+@obs.measure("verification", purpose="verification", check="claim")
 def verify_claims(texts: list[str], sources: list[Source], *, require_all=True, case_record=None):
     """Only public text and already validated sources enter this request."""
     statements = [part.strip() for text in texts

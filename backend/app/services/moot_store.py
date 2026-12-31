@@ -24,6 +24,10 @@ def database():
             db.execute("ALTER TABLE moot ADD COLUMN touched REAL")
             for (old,) in db.execute("SELECT token FROM moot").fetchall():
                 db.execute("UPDATE moot SET token=?, touched=? WHERE token=?", (digest(old), time.time(), old))
+        if db.execute("PRAGMA user_version").fetchone()[0] < 1:
+            db.execute("""UPDATE moot SET body=json_set(body,'$.debate_id',lower(hex(randomblob(16))))
+                          WHERE json_extract(body,'$.debate_id') IS NULL""")
+            db.execute("PRAGMA user_version=1")
         db.execute("DELETE FROM moot WHERE touched<=? AND expires<=?",
                    (time.time() - settings.MOOT_SESSION_TTL_HOURS * 3600, time.time()))
         yield db
@@ -46,7 +50,15 @@ def delete_case(case_id):
 
 def delete(token):
     with database() as db:
-        db.execute("DELETE FROM moot WHERE token=?", (digest(token),))
+        row = db.execute("SELECT json_extract(body,'$.debate_id') FROM moot WHERE token=?",
+                         (digest(token),)).fetchone()
+        if row:
+            from app.observability.storage import forget
+            try:
+                forget(row[0])
+            except Exception:
+                raise HTTPException(503, "Could not clear operational records. Retry later.") from None
+            db.execute("DELETE FROM moot WHERE token=?", (digest(token),))
 
 
 def save_new(session):

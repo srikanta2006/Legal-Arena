@@ -194,6 +194,8 @@ def advance(session: Session, draft: Argument | Brief | None):
     if draft:
         def run(data):
             return human_turn(session, draft, data)
+        from app import observability as obs
+        run = obs.turn(session.side, run)
     elif turn == "judge":
         run = judicial(judge_node)
     elif turn == "verdict":

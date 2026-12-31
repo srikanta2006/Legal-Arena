@@ -1,5 +1,6 @@
 """Private turns run without inherited graph callbacks or runtime access."""
 from contextvars import Context
+from app import observability as obs
 import logging
 from copy import deepcopy
 from typing import Literal
@@ -92,9 +93,13 @@ def protect_argument(argument, *memories, query=None):
 
 
 def isolated_call(agent, data):
-    # Carry only the execution deadline across the private context boundary.
+    # Copy only operational identifiers and the deadline, never inherited callbacks.
+
     context = Context()
     context.run(deadline.set, deadline.get())
+    allowed = {"request_id","case_id","debate_id","mode","agent","round","level","campaign_id",
+               "operation_id","parent_operation_id","provider","purpose"}
+    context.run(obs.current.set, {k:v for k,v in obs.current.get().items() if k in allowed})
     return context.run(private_call, agent, data)
 
 
@@ -102,10 +107,13 @@ def private_call(agent, data):
     with tracing_context(enabled=False):
         guidance = ""
         for attempt in range(3):
+            if attempt:
+                obs.emit("correction", attempt=attempt+1)
             token = revision.set(guidance)
             try:
                 return agent(deepcopy(data))
             except CitationError as exc:
+                obs.emit("rejection", status="failed", error_code=obs.error(exc), attempt=attempt+1)
                 # Regenerate only this uncommitted turn. Never feed rejected text
                 # or review details into another prompt or into public events.
                 logging.getLogger(__name__).warning(
@@ -134,6 +142,7 @@ def private_call(agent, data):
                     )
                     data = {**data, "facts_only": True}
             except (ValidationError, OutputParserException):
+                obs.emit("rejection", status="failed", error_code="invalid", attempt=attempt+1)
                 # Retry malformed structured replies privately, without echoing raw provider data.
                 logging.getLogger(__name__).warning("Invalid structured reply, attempt %d", attempt + 1)
                 continue
@@ -212,7 +221,7 @@ def advocate(side: Literal["prosecution", "defence"], agent):
             out[side + "_irac"] = item
         return out
 
-    return run
+    return obs.turn(side, run)
 
 
 def judicial(agent, *, final=False):
@@ -225,4 +234,4 @@ def judicial(agent, *, final=False):
         result = isolated_call(agent, project(schema, state))
         return {key: result[key] for key in fields if key in result}
 
-    return run
+    return obs.turn("judge", run, final)

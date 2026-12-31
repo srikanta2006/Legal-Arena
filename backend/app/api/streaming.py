@@ -1,7 +1,8 @@
 import asyncio
 from time import monotonic
 from uuid import uuid4
-from app.boundary import Failure, log
+from app.boundary import Failure
+from app import observability as obs
 from app.services import case_service
 from app.services.llm import deadline
 import json
@@ -119,6 +120,10 @@ class TrialStream(StreamingResponse):
         async for frame in debate_event_generator(self.record.case.case_id, self.rounds):
             event = json.loads(frame[6:])
             if event["event"] == "error":
+                self.failure = {"TRIAL_TIMEOUT":"timeout", "RETRIEVAL_UNAVAILABLE":"index",
+                                "PROVIDER_QUOTA_EXHAUSTED":"quota", "PROVIDER_UNAVAILABLE":"provider",
+                                "UNSUPPORTED_CLAIM":"claim", "CITATION_REJECTED":"citation",
+                                "REVIEW_UNAVAILABLE":"verification"}.get(event.get("code"), "internal")
                 self.result = "timed_out" if event.get("code") == "TRIAL_TIMEOUT" else "failed"
                 event["request_id"] = self.request_id
                 event["retryable"] = event.get("code") in {"PROVIDER_UNAVAILABLE", "TRIAL_TIMEOUT", "REVIEW_UNAVAILABLE", "RETRIEVAL_UNAVAILABLE"}
@@ -143,15 +148,19 @@ class TrialStream(StreamingResponse):
                 self.headers["X-Trial-ID"] = record.trial_id
             self.result = "cancelled"
             token = deadline.set(monotonic() + settings.TRIAL_TIMEOUT_SECONDS)
-            log.info("trial_started request=%s trial=%s", self.request_id, record.trial_id)
-            try:
-                await super().__call__(scope, receive, send)
-            finally:
-                deadline.reset(token)
-                with case_service.lock:
-                    record.status = self.result
-                    log.info("trial_finished request=%s trial=%s status=%s",
-                             self.request_id, record.trial_id, record.status)
+            self.failure = None
+            with obs.scope(debate_id=record.trial_id, case_id=obs.identity(record.case.case_id),
+                           mode="simulation", provider=settings.LLM_PROVIDER):
+                obs.emit("trial_started", status="started")
+                start = obs.perf_counter()
+                try:
+                    await super().__call__(scope, receive, send)
+                finally:
+                    deadline.reset(token)
+                    with case_service.lock:
+                        record.status = self.result
+                    obs.emit("trial_finished", status=self.result, latency_ms=obs.elapsed(start),
+                             error_code=self.failure)
 
 
 @router.get("/api/debate/stream/{case_id}", tags=["Debate"])

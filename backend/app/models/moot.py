@@ -1,5 +1,6 @@
 """The resumable courtroom contains only the case and verified public artifacts."""
 from typing import Literal
+from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, computed_field
 
 from app.models.issues import Submission
@@ -59,6 +60,7 @@ class Speech(BaseModel):
 
 
 class Session(BaseModel):
+    debate_id: str = Field(default_factory=lambda: uuid4().hex, pattern=r"^[0-9a-f]{32}$")
     level: Level = "assisted"
     usage: dict[str, int] = Field(default_factory=dict)
     case: Case

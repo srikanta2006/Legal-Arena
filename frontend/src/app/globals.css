@@ -249,3 +249,8 @@ mark{background:#ffe59a}
   .graph{padding:.5em}.balance{display:none}.reader p{font-size:1.17em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(min-width: 801px) and (max-width:1150px){
+  .top .workspaceNav{font-size:.88em;gap:1.3vw;flex-wrap:wrap}
+}
+@media(max-width:800px){.top .workspaceNav{flex-wrap:wrap;row-gap:0}}

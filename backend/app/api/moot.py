@@ -16,6 +16,8 @@ from app.services import moot_store
 from app.services.llm import ProviderLimitError, deadline
 from app.boundary import Failure
 from time import monotonic
+from uuid import uuid4
+from app import observability as obs
 
 router = APIRouter(prefix="/api/moot", tags=["Moot Court"])
 
@@ -46,51 +48,73 @@ def public_errors():
         deadline.reset(token)
 
 
+def context(session):
+    return obs.scope(mode="moot", debate_id=session.debate_id, level=session.level,
+                     case_id=obs.identity(session.case.case_id), provider=settings.LLM_PROVIDER,
+                     round=min(3, len(session.history)+1))
+
+
 @router.post("")
 def start(request: Start, http: Request):
     case = owned(http, request.case_id).case
     identity = limits.client(http)
     limits.limit(identity, "start", settings.TRIALS_PER_TEN_MINUTES, 600)
-    with limits.slot(identity), public_errors():
+    debate_id = uuid4().hex
+    with limits.slot(identity), public_errors(), obs.scope(
+            mode="moot", debate_id=debate_id, case_id=obs.identity(case.case_id),
+            provider=settings.LLM_PROVIDER, level=request.level):
         session = moot.start(case, request.side, request.level)
+        session.debate_id = debate_id
         from app.services import case_service
         with case_service.lock:
             case_service.authorize(case.case_id, http.headers.get("x-case-token", ""))
-            return dict(token=moot_store.save_new(session), session=session)
+            token = moot_store.save_new(session)
+            obs.emit("trial_started", status="started")
+            return dict(token=token, session=session)
 
 
 @router.get("")
 def resume(http: Request, x_moot_session: str = Header(max_length=128)) -> Session:
     limits.limit(limits.client(http), "read", settings.READ_PER_MINUTE)
-    return moot_store.read(x_moot_session)
+    session = moot_store.read(x_moot_session)
+    with context(session):
+        obs.emit("resume")
+    return session
 
 
 @router.post("/advance")
 def advance(move: Move, http: Request, x_moot_session: str = Header(max_length=128)) -> Session:
-    moot_store.read(x_moot_session)
-    with limits.slot(limits.client(http)), public_errors():
+    previous = moot_store.read(x_moot_session)
+    with limits.slot(limits.client(http)), public_errors(), context(previous):
         with moot_store.checkpoint(x_moot_session, move.revision) as session:
             limits.limit(x_moot_session, "advance", settings.MOVES_PER_MINUTE)
-            moot.advance(session, move.argument)
+            if move.argument:
+                with obs.span("submission", agent=session.side):
+                    moot.advance(session, move.argument)
+            else:
+                moot.advance(session, move.argument)
+        if session.verdict:
+            obs.emit("trial_finished")
         return session
 
 
 @router.post("/library")
 def library(query: str = Body(embed=True, min_length=2, max_length=150),
             x_moot_session: str = Header(max_length=128)):
-    moot_store.read(x_moot_session)
+    session = moot_store.read(x_moot_session)
     limits.limit(x_moot_session, "search", settings.SEARCH_PER_MINUTE)
-    with public_errors():
+    with public_errors(), context(session):
         return moot_help.search(query)
 
 
 @router.post("/help")
 def assistance(request: Help, http: Request, x_moot_session: str = Header(max_length=128)):
-    moot_store.read(x_moot_session)
-    with limits.slot(limits.client(http)), public_errors():
+    previous = moot_store.read(x_moot_session)
+    with limits.slot(limits.client(http)), public_errors(), context(previous):
         with moot_store.checkpoint(x_moot_session, request.revision) as session:
             limits.limit(x_moot_session, "help", settings.HELP_PER_MINUTE)
-            result = moot_help.assist(session, request)
+            with obs.span("assistance", agent="coach", purpose="assistance"):
+                result = moot_help.assist(session, request)
         return dict(session=session, **result)
 
 
