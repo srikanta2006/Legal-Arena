@@ -34,7 +34,7 @@ class Brief(BaseModel, extra="forbid", str_strip_whitespace=True):
 
 
 class Help(BaseModel, extra="forbid", str_strip_whitespace=True):
-    revision: int = Field(ge=0)
+    revision: int = Field(ge=0, strict=True)
     action: Literal["research", "hint", "review"]
     question: str = Field(default="", max_length=300)
     draft: Argument | None = None

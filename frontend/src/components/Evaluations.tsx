@@ -25,7 +25,7 @@ type Row = {
 type Run = {
   name:string; provider:string; model:string; split:string; cohort:string;
   recorded:number; assigned:number; failed:number; abstained:number; seconds:number;
-  review:string; reviewed:number; packets:number; disputes:number; resolved:number;
+  review:string; reviewed:number; packets:number; disputes:number; resolved:number; calibration_recorded:boolean;
   pairs:number; triples:number; values:Record<Metric,Value>; cases:Row[];
 };
 

@@ -1,5 +1,6 @@
 """Exercise the public stream with a historical judgment and deterministic model replies."""
 import json
+import os
 from unittest.mock import MagicMock
 
 from fastapi.testclient import TestClient
@@ -11,13 +12,20 @@ from app.models.schemas import AgentOutput, FinalVerdictOutput, JudgeOutput, Sou
 from app.rag import claims
 from app.rag.citations import label
 from app.rag.retriever import retrieve
+from app.rag.ingest import split_documents
+from app.rag.seed import load_sections
 
 
 def test_lalita_courtroom_replay(monkeypatch):
     facts = "A parent reported an alleged kidnapping. Police initially took no action."
     question = "If information discloses a cognizable offence, may police test its truth before registering an FIR?"
     laws = ["CrPC Section 154"]
-    docs = retrieve(question, applicable_laws=laws, top_k=3, judgment_context=True)
+    if os.environ.get("LEGALARENA_LIVE_INDEX") == "1":
+        docs = retrieve(question, applicable_laws=laws, top_k=3, judgment_context=True)
+    else:
+        docs = [d for d in split_documents(load_sections()) if d.metadata["code"] == "LALITA"]
+        for module in (prosecution, defence):
+            monkeypatch.setattr(module, "retrieve", lambda *args, **kwargs: docs)
     passage = next(d for d in docs if d.metadata["code"] == "LALITA"
                    and "no preliminary inquiry" in d.page_content)
     key = passage.metadata["chunk_id"]

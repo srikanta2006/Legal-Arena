@@ -2,7 +2,7 @@
 import pytest
 from langchain_core.runnables import RunnableLambda
 
-from app.agents import courtroom, judge, prosecution, defence
+from app.agents import courtroom, judge, prosecution, defence, conditional
 from app.agents.progression import application
 from app.graph.debate_graph import create_debate_graph
 from app.rag.citations import evidence
@@ -63,6 +63,7 @@ def scripted_court(monkeypatch, corpus):
     def wire(self, schema, **kwargs):
         traces[-1].append((schema.__name__, kwargs["method"]))
         answer = {
+            conditional.Reading: dict(fact=1, interpretation="No inference"),
             judge.elements.Selections: dict(findings=[dict(element=1, fact=1, status="supported")]),
             judge.elements.PremiseCheck: dict(relation="direct", excerpt="disclosed a cognizable offence"),
             courtroom.Plea: dict(issue=1, fact=1, position="supports", conclusion="Registration is required.", response="challenge",
@@ -152,7 +153,8 @@ def test_same_rules_over_two_transports(monkeypatch, scripted_court):
     assert len(results[0]["final_verdict_details"].round_impacts) == 3
 
 @pytest.mark.parametrize("side", ["prosecution", "defence"])
-def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side):
+@pytest.mark.parametrize("level", ["guided", "assisted", "expert"])
+def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side, level, simulated_review):
     from fastapi.testclient import TestClient
     from app.main import app
     from app.graph import moot
@@ -168,7 +170,8 @@ def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side):
         facts=state["case_facts"], legal_question=state["legal_question"],
         applicable_laws=state["applicable_laws"])).json()
     url = "/api/moot"
-    ticket = client.post(url, json=dict(case_id=case["case_id"], side=side)).json()
+    ticket = client.post(url, json=dict(case_id=case["case_id"], side=side, level=level)).json()
+    assert ticket["session"]["level"] == level
     case_service._cases_db.pop(case["case_id"])
     token = ticket["token"]
     headers = {"X-Moot-Session": token}
@@ -181,6 +184,9 @@ def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side):
     session = client.get(url, headers=headers).json()
     draft = dict(premise=1, authority=1, application="The report disclosed a cognizable offence so registration follows.",
                  conclusion="Registration is required.")
+    if level == "expert":
+        draft = dict(submission=draft["application"] + " " + draft["conclusion"],
+                     premises=[1], citations=[docs[0].metadata["chunk_id"]])
     with monkeypatch.context() as patch:
         def fail(*args):
             raise llm.ProviderUnavailable("secret provider trace")
@@ -195,7 +201,7 @@ def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side):
                             dict(application="The report relies on Section 999 IPC.")]:
                 assert move(revision, argument=draft | invalid).status_code == 422
         result = move(revision, argument=draft if human else None)
-        assert result.status_code == 200, result.text
+        assert result.status_code == 200, (revision, result.text, traces[-1][-5:])
         assert move(revision).status_code == 409
         session = client.get(url, headers=headers).json()
         assert result.json() == session and session["revision"] == revision+1

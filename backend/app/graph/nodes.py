@@ -8,7 +8,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from langchain_core.exceptions import OutputParserException
 
-from app.rag.citations import CitationError, revision
+from app.rag.citations import CitationError, judicial_evidence, revision
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
 from app.models.issues import Submission
 from app.models.schemas import PublicRound, Source, StrategyMemory
@@ -181,12 +181,17 @@ def advocate(side: Literal["prosecution", "defence"], agent):
         next_memory = result.get(memory_key, StrategyMemory())
         if type(next_memory) is not StrategyMemory:
             raise PrivacyError("Invalid private turn")
+        sources = result.get(side + "_sources", [])
+        if type(sources) is not list or any(type(source) is not Source for source in sources):
+            raise PrivacyError("Invalid public sources")
+        # Check the complete metadata before any public graph event can be emitted.
+        trusted = judicial_evidence({side + "_sources": sources})
         protect_argument(result[side + "_argument"], memory, next_memory)
         memory = next_memory.model_copy(deep=True)
         if result.get("remember_public_argument"):
             memory.previous_arguments.append(result[side + "_argument"].split("\n\n", 1)[0])
         out = {side + "_argument": result[side + "_argument"],
-               side + "_sources": result.get(side + "_sources", [])}
+               side + "_sources": [trusted[s.metadata["chunk_id"]] for s in sources]}
         item = result.get(side + "_irac")
         if item is not None:
             if type(item) is not Submission or item.authorities != tuple(

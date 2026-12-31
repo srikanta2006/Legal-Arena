@@ -1,17 +1,19 @@
 from app.models.issues import ElementFinding, IssueRecord
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from typing import Annotated, List, Optional
 from datetime import datetime
 
 class HealthResponse(BaseModel):
     status: str = "ok"
 
 class CaseCreate(BaseModel):
-    title: str = Field(..., description="Title of the case")
-    facts: str = Field(..., description="Facts of the case")
-    legal_question: str = Field(..., description="The main legal question to resolve")
-    jurisdiction: str = Field(..., description="Jurisdiction of the case (e.g. India)")
-    applicable_laws: List[str] = Field(..., description="List of applicable laws or acts")
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    title: str = Field(min_length=1, max_length=300, description="Title of the case")
+    facts: str = Field(min_length=1, max_length=50000, description="Facts of the case")
+    legal_question: str = Field(min_length=1, max_length=2000, description="The main legal question to resolve")
+    jurisdiction: str = Field(min_length=1, max_length=150, description="Jurisdiction of the case (e.g. India)")
+    applicable_laws: List[Annotated[str, StringConstraints(min_length=1, max_length=300)]] = Field(
+        max_length=50, description="Applicable laws or acts, empty if unknown")
 
 class Case(CaseCreate):
     case_id: str
@@ -24,12 +26,12 @@ class Source(BaseModel):
     relevant_text: str
     metadata: dict[str, str | int] = Field(default_factory=dict)
 
-class AgentScores(BaseModel):
+class AgentScores(BaseModel, extra="forbid", strict=True):
     legal_validity: int = Field(..., ge=0, le=10)
     logical_coherence: int = Field(..., ge=0, le=10)
     precedent_support: int = Field(..., ge=0, le=10)
 
-class JudgeScores(BaseModel):
+class JudgeScores(BaseModel, extra="forbid"):
     prosecution: AgentScores
     defence: AgentScores
 
@@ -49,14 +51,16 @@ class StrategyMemory(BaseModel):
     unresolved_issues: List[str] = Field(default_factory=list, description="Issues that still need to be addressed")
     successful_arguments: List[str] = Field(default_factory=list, description="Arguments that were successful")
 
-class AgentOutput(BaseModel):
-    argument: str = Field(..., description="The constructed legal argument for this round")
+class AgentOutput(BaseModel, extra="forbid"):
+    argument: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] = Field(
+        description="The constructed legal argument for this round")
     sources: List[str] = Field(description="Exact retrieved chunk IDs relied on, or an empty list")
     memory: StrategyMemory = Field(..., description="Strategy memory to retain for the next round")
 
-class JudgeOutput(BaseModel):
+class JudgeOutput(BaseModel, extra="forbid"):
     scores: JudgeScores = Field(..., description="Scores assigned to prosecution and defence")
-    observations: str = Field(..., description="Observations explaining the scoring")
+    observations: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] = Field(
+        description="Observations explaining the scoring")
     questions: List[str] = Field(default_factory=list, description="Questions for the agents to address in the next round")
     clarifications: List[str] = Field(default_factory=list, description="Clarifications requested by the judge")
 

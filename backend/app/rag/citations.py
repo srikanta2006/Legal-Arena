@@ -79,9 +79,12 @@ def judicial_evidence(state):
         for src in state.get(side + "_sources", []):
             key = src.metadata.get("chunk_id")
             doc = _catalog().get(key)
-            if not doc or evidence([doc])[key] != src:
+            if not doc:
                 raise CitationError()
-            allowed[key] = src
+            trusted = evidence([doc])[key]
+            if trusted != src:
+                raise CitationError()
+            allowed[key] = trusted
     return allowed
 
 

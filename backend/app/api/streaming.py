@@ -1,5 +1,6 @@
 import json
-from fastapi import APIRouter
+from typing import Annotated
+from fastapi import APIRouter, Query
 from fastapi.encoders import jsonable_encoder
 from app.rag.citations import CitationError
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
@@ -70,5 +71,5 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
         yield f"data: {json.dumps({'event': 'error', 'message': message})}\n\n"
 
 @router.get("/api/debate/stream/{case_id}", tags=["Debate"])
-async def stream_debate(case_id: str, max_rounds: int = 3):
+async def stream_debate(case_id: str, max_rounds: Annotated[int, Query(ge=1, le=6)] = 3):
     return StreamingResponse(debate_event_generator(case_id, max_rounds), media_type="text/event-stream")
