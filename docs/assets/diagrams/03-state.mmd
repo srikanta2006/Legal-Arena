@@ -1,0 +1,9 @@
+flowchart LR
+  Start([Start]) --> P[Prosecution]
+  P --> D[Defence]
+  D --> J[Judge]
+  J --> Q{Rounds left?}
+  Q -->|Yes| N[Increment round]
+  N --> P
+  Q -->|No| V[Final verdict]
+  V --> Done([End])

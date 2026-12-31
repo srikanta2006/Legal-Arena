@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant B as Browser
+  participant A as API
+  participant G as Trial graph
+  participant J as Judge
+  B->>A: Register case
+  A-->>B: Case plus separate credential
+  B->>A: Authenticated stream request
+  A->>G: Admit a fresh execution
+  A-->>B: Case started
+  loop Each round
+    G->>G: Prosecution then defence, verify each
+    G-->>A: Committed submissions
+    A-->>B: Publish each completed turn
+    G->>J: Public submissions, sources and history
+    J-->>G: Assessment and questions
+    G-->>A: Committed round
+    A-->>B: Evaluation, next round if needed
+  end
+  G->>J: Review all completed rounds
+  J-->>G: Decision and decisive issue
+  G-->>A: Final validated record
+  A-->>B: Verdict then completion

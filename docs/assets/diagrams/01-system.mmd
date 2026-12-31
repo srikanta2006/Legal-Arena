@@ -1,0 +1,17 @@
+flowchart TB
+  Browser["Next.js · React workspace"] -->|"HTTP + authenticated SSE"| API["FastAPI · validation and admission"]
+  API --> Sim["AI simulation"]
+  API --> Moot["Moot Court"]
+  Sim --> Graph["LangGraph · isolated turns"]
+  Moot --> Graph
+  Moot --- DB[("SQLite checkpoints")]
+  Graph --> RAG["Legal retrieval and verification"]
+  Graph --> LLM["Configured chat provider"]
+  RAG --> V[("ChromaDB")]
+  RAG --> LLM
+  CLI["Evaluation CLI"] --> Graph
+  CLI --> Reports["Sealed results"]
+  API --> Reports
+  Graph -.-> Events["Operational events"]
+  Events --> O[("Telemetry SQLite")]
+  API --> O

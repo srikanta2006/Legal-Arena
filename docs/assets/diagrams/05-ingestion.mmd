@@ -1,0 +1,10 @@
+flowchart LR
+  PDF[Source PDFs] --> H{Digest and provenance valid?}
+  M[Four curated manifests] --> H
+  H -->|No| Stop[Reject import]
+  H -->|Yes| ID[Resolve authority IDs]
+  ID --> Split[Split passages]
+  Split --> Meta[Attach metadata and chunk IDs]
+  Meta --> Emb[Embed]
+  Emb --> Index[(Fresh Chroma collection)]
+  Index --> Audit[Audit index]

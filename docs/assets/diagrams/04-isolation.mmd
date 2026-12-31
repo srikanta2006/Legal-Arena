@@ -1,0 +1,13 @@
+flowchart TB
+  Facts[Public case and court questions] --> P[Prosecution adapter]
+  Facts --> D[Defence adapter]
+  PM[Private prosecution memory] <--> P
+  DM[Private defence memory] <--> D
+  P --> PC[Verify and project]
+  D --> DC[Verify and project]
+  PC --> Pub[Published submissions and evidence]
+  DC --> Pub
+  Pub --> J[Judge and public history]
+  J --> Browser[Transcript and findings]
+  Pub -.->|Allowed opposing points| P
+  Pub -.->|Allowed opposing points| D

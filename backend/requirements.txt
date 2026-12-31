@@ -12,3 +12,5 @@ chromadb>=0.4.24
 langchain-chroma>=0.1.0
 tiktoken>=0.6.0
 langchain-text-splitters>=0.2.0
+# Chroma MiniLM calls Tokenizer.enable_truncation, absent in tokenizers 1.0.1.
+tokenizers==0.23.2

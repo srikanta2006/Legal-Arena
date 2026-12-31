@@ -1,5 +1,9 @@
 # LegalArena evaluation protocol 1.0
 
+> Reading guide. The original protocol and historical case index follow. For execution use the [runner](evaluation-runner.md), [scoring definitions](evaluation-metrics.md) and [campaign procedure](evaluation-campaign.md). See [research history](research.md) for completed evidence and limits.
+
+![Evaluation workflow](assets/diagrams/09-evaluation.svg)
+
 ## Scope and freeze
 
 The [v1.0.0 benchmark](../data/benchmarks/v1/manifest.json) measures agreement with a specific Supreme Court holding on a documented record. It is an educational historical benchmark. It cannot establish current law, predict litigation or certify professional competence.

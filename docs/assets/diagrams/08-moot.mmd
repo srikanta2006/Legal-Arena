@@ -1,0 +1,17 @@
+flowchart TB
+  Role[Select prosecution or defence] --> L{Fixed level}
+  L -->|Guided| G[Hints, research and draft review]
+  L -->|Assisted| A[Rule research]
+  L -->|Expert| E[Manual library lookup]
+  G --> Draft[Application and conclusion]
+  A --> Draft
+  E --> Brief[Independent brief]
+  Draft --> C[Check revision and validate human move]
+  Brief --> C
+  C --> Save[Commit accepted turn]
+  Save --> Auto[Advance one opposing or judicial step]
+  Auto --> Save2[Commit next checkpoint]
+  Save2 --> T{Next turn}
+  T -->|Human| L
+  T -->|Automated| Auto
+  T -->|Complete| Review[Advocacy review]

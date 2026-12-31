@@ -1,0 +1,13 @@
+flowchart TB
+  Inputs[Neutral public inputs] --> Plan[Freeze split, model and assignments]
+  Plan --> Worker[Fresh worker per trial]
+  Index[Audited legal index] --> Worker
+  Worker --> Seal[Sealed checkpoint including failures]
+  Seal --> Score[Mechanical checks]
+  Seal --> Review[Independent review packets]
+  Cal[Reviewer calibration] --> Review
+  Ref[Offline reference register] --> Score
+  Review --> Resolve[Resolve disagreements]
+  Resolve --> Score
+  Score --> Metrics[Seven metrics and coverage diagnostics]
+  Metrics --> Report[Evaluation dashboard]

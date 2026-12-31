@@ -1,0 +1,12 @@
+flowchart LR
+  API[HTTP requests] --> Event[Allowlisted operations]
+  Graph[Agent and retrieval steps] --> Event
+  Model[Usage counts] --> Event
+  Worker[Evaluation workers] --> Event
+  Event --> Validate[Typed event schema]
+  Validate --> Log[JSON log]
+  Validate --> Queue[Bounded writer]
+  Queue --> DB[(Telemetry SQLite)]
+  DB --> Auth[Authorized reads]
+  Auth --> Case[Case timeline]
+  Auth --> Operator[Operator overview]

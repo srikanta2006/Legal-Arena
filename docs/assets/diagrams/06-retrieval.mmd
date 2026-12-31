@@ -1,0 +1,12 @@
+flowchart TB
+  Q[Question and supplied laws] --> Scope[Legislation scope and applicable date filters]
+  Scope --> Dense[Chroma similarity]
+  Scope --> Sparse[BM25 lexical search]
+  Dense --> Fuse[Weighted rank fusion]
+  Sparse --> Fuse
+  Fuse --> Pins[Explicit authorities and clause preference]
+  Pins --> Rank[Distinct authorities and optional context expansion]
+  Rank --> Draft[Candidate submission]
+  Draft --> Check{Source identity and support pass?}
+  Check -->|Yes| Publish[Publish verified fields]
+  Check -->|No| Retry[Bounded correction or withheld turn]
