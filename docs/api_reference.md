@@ -9,6 +9,8 @@ Default origin `http://127.0.0.1:8000`. Use JSON request bodies and `Content-Typ
 | Method and path | Authorization and input | Successful result |
 | --- | --- | --- |
 | GET `/health` | None | `{"status":"ok"}` |
+| GET `/health/live` | None | `{"status":"ok"}` |
+| GET `/health/ready` | None | `{"status":"ready"}` or HTTP 503 when storage or the index is unavailable. No provider call. |
 | POST `/api/cases` | CaseCreate body | Case plus headers `X-Case-Token` and `X-Case-Expires` |
 | GET `/api/cases/{case_id}` | `X-Case-Token` | Case body without a second credential |
 | GET `/api/cases/{case_id}/status` | Same | `{"status":"registered","trial_id":null}` before the first simulation |

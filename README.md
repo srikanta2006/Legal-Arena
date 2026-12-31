@@ -1,5 +1,7 @@
 # LegalArena
 
+[Explore the sample courtroom](https://legal-arena-edu.vercel.app) · [Deployment and recovery](docs/deployment.md)
+
 **Practise Indian legal argumentation in a three-round simulated courtroom.** Watch two AI advocates test competing interpretations, or argue either side yourself. Inspect the evidence, round scores and the judge’s explanation of what turned the case.
 
 [Run locally](docs/installation.md) · [User guide](docs/user_guide.md) · [System design](docs/architecture.md) · [Research](docs/research.md) · [Reviewer walkthrough](docs/demonstration.md) · [All docs](docs/README.md)

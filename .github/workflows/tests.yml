@@ -15,10 +15,14 @@ jobs:
           docker run -d --name arena -p 127.0.0.1:8000:8000 \
             -e ALLOWED_ORIGINS=https://review.example -e LLM_PROVIDER=ollama legal-arena:check
           trap 'docker logs arena; docker stop arena' EXIT
-          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
+          wait_for_api() {
+            curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8000/health/ready
+          }
+          wait_for_api
+          docker stats --no-stream arena
           docker exec -i arena python - http://127.0.0.1:8000 < backend/deployment_smoke.py
           docker restart arena
-          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
+          wait_for_api
   backend:
     runs-on: ubuntu-latest
     timeout-minutes: 20

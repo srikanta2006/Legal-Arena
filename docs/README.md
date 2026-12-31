@@ -1,5 +1,7 @@
 # LegalArena documentation
 
+[Public sample](https://legal-arena-edu.vercel.app) · [Deployment and recovery](deployment.md)
+
 [Project home](../README.md) · [Roadmap](../MASTER_PLAN.md) · [Scope and limits](limitations.md)
 
 | Reader | Suggested route |

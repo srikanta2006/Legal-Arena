@@ -65,7 +65,7 @@ Leave `LLM_BASE_URL` unset for defaults. Do not reuse an Ollama URL with a cloud
 
 ## 3. Build and verify a fresh collection
 
-Run from `backend`. SQLite checkpoints and telemetry initialize automatically. Chroma requires a separate seed step using the repository's PDFs and manifests.
+Run from `backend`. SQLite checkpoints and telemetry initialize automatically. Chroma requires a separate seed step using the repository's PDFs and manifests. For production use [the verified image or manifest builder](deployment.md) instead of the development seed command below.
 
 ```sh
 python -m app.rag.seed
