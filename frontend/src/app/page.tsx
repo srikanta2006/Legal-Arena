@@ -12,6 +12,7 @@ import type {Case} from "@/types";
 import sampleAuthority from "@/components/sampleAuthority.json";
 
 const key="legalArena.library.v1";
+const preview=process.env.NEXT_PUBLIC_DEMO_ONLY==="true";
 const screens:Screen[]=["home","workspace","library","register","simulate","moot","court","editor","map","evidence","transcript","verdict","about","evaluations","monitor"];
 function current(){
   return screens.find(x=>"#"+x===location.hash)??"home";
@@ -128,7 +129,11 @@ export default function Home(){
         }
       }}>Restart simulation</button>}
       {moot.error&&!s&&<p role="alert">{moot.error} <button onClick={()=>moot.open()}>Disconnect</button></p>}
-      {page==="home"?<Landing go={go}/>:page==="monitor"?<Monitor entries={entries}/>:page==="evaluations"?<Evaluations/>:page==="workspace"||page==="library"?<Workspace library={page==="library"} go={go} entries={entries} open={open} remove={remove}/>:
+      {preview&&["simulate","moot","register","monitor","evaluations","editor"].includes(page)?
+        <section className="inner prose"><h1>Explore the sample courtroom</h1>
+          <p>This public preview uses a recorded example. Live simulations, Moot Court and server dashboards require a connected backend. No case submission is needed.</p>
+          <button className="primary" onClick={()=>go("court")}>Review the sample trial →</button></section>:
+      page==="home"?<Landing go={go}/>:page==="monitor"?<Monitor entries={entries}/>:page==="evaluations"?<Evaluations/>:page==="workspace"||page==="library"?<Workspace library={page==="library"} go={go} entries={entries} open={open} remove={remove}/>:
       page==="about"?<section className="inner prose"><h1>About LegalArena</h1><p>Practise Indian legal advocacy in three rounds. Watch AI advocates debate or take a side in Moot Court. The judge scores legal validity, logical coherence and precedent support out of ten each.</p>
         <p>Only use fictional or anonymized records. Your configured provider receives case data. This tab keeps trial history and session links. Moot Court checkpoints remain on the server. Model responses can contain errors. This is an educational simulation, not legal advice.</p><button className="primary" onClick={()=>go("workspace")}>Open workspace →</button></section>:
       ["register","simulate","moot"].includes(page)?locked?<div className="inner"><p>Wait for this trial step to finish.</p><button onClick={()=>go("court")}>Return to court</button></div>:<CaseForm key={page} go={go} initial={page} onStart={start}/>:

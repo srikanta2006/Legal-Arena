@@ -3,6 +3,22 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the public corpus and no secrets
+        run: docker build -t legal-arena:check .
+      - name: Verify production startup and ownership without model calls
+        run: |
+          docker run -d --name arena -p 127.0.0.1:8000:8000 \
+            -e ALLOWED_ORIGINS=https://review.example -e LLM_PROVIDER=ollama legal-arena:check
+          trap 'docker logs arena; docker stop arena' EXIT
+          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
+          docker exec -i arena python - http://127.0.0.1:8000 < backend/deployment_smoke.py
+          docker restart arena
+          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://127.0.0.1:8000/health/ready
   backend:
     runs-on: ubuntu-latest
     timeout-minutes: 20

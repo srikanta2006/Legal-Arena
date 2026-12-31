@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: legal-arena-api
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /health/ready
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: DAILY_MODEL_CALLS
+        value: "60"
+      - key: MODEL_INTERVAL_SECONDS
+        value: "18"

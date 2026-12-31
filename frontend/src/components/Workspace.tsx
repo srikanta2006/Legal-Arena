@@ -23,11 +23,14 @@ export function Header({page,go}:{page:Screen;go:Go}){
 export function Landing({go}:{go:Go}){
   return <div className="landing"><section className="hero">
     <div className="courtArt" aria-hidden="true"/>
-    <div className="intro"><div className="eyebrow line">Indian law · Interactive learning</div>
+      <div className="intro"><div className="eyebrow line">{process.env.NEXT_PUBLIC_DEMO_ONLY==="true"?"Indian law · Sample preview":"Indian law · Interactive learning"}</div>
       <h1>Experience law<br/>in <em>argument.</em></h1>
       <p>Watch two AI advocates debate a case, or take the floor yourself.</p>
-      <div className="tools"><button className="primary" onClick={()=>go("simulate")}>Simulate a trial →</button>
-      <button onClick={()=>go("moot")}>Enter Moot Court</button></div>
+      {process.env.NEXT_PUBLIC_DEMO_ONLY==="true"?
+        <div className="tools"><button className="primary" onClick={()=>go("court")}>Explore sample trial →</button>
+        <button onClick={()=>go("verdict")}>Read sample verdict</button></div>:
+        <div className="tools"><button className="primary" onClick={()=>go("simulate")}>Simulate a trial →</button>
+        <button onClick={()=>go("moot")}>Enter Moot Court</button></div>}
     </div>
   </section>
   <section id="how">{(["note","scales","book"] as const).map((icon,i)=>

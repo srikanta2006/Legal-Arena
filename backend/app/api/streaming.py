@@ -106,6 +106,26 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
             message = "Turn withheld because the evidence review could not be completed."
         yield f"data: {json.dumps({'event': 'error', 'message': message, 'code': code})}\n\n"
 
+async def heartbeats(frames, interval=15):
+    """SSE comments keep idle connections active without exposing graph events."""
+    from contextlib import aclosing, suppress
+    async with aclosing(frames):
+        while True:
+            pending = asyncio.create_task(anext(frames))
+            try:
+                while not (await asyncio.wait({pending}, timeout=interval))[0]:
+                    yield ": keep-alive\n\n"
+                frame = pending.result()
+            except StopAsyncIteration:
+                return
+            finally:
+                if not pending.done():
+                    pending.cancel()
+                with suppress(asyncio.CancelledError, StopAsyncIteration):
+                    await pending
+            yield frame
+
+
 class TrialStream(StreamingResponse):
     """Hold the reservation through response delivery, including cancellation."""
     def __init__(self, record, identity, rounds, rerun, request_id):
@@ -114,7 +134,8 @@ class TrialStream(StreamingResponse):
         self.rounds = rounds
         self.rerun = rerun
         self.request_id = request_id
-        super().__init__(self.events(), media_type="text/event-stream")
+        super().__init__(heartbeats(self.events()), media_type="text/event-stream",
+                         headers={"Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no"})
 
     async def events(self):
         async for frame in debate_event_generator(self.record.case.case_id, self.rounds):

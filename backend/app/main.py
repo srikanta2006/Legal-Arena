@@ -30,11 +30,17 @@ async def cleanup():
 
 @asynccontextmanager
 async def lifespan(app):
+    if settings.ENVIRONMENT == "production":
+        from app.deploy import check_storage, verify_index
+        await asyncio.to_thread(check_storage)
+        await asyncio.to_thread(verify_index)
+        app.state.index_verified = True
     task = asyncio.create_task(cleanup())
     try:
         with writer():
             yield
     finally:
+        app.state.index_verified = False
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
@@ -65,6 +71,27 @@ app.include_router(monitor_router)
 app.include_router(streaming_router)
 app.include_router(moot_router)
 app.include_router(evaluation_router)
+
+
+@app.get("/health/live")
+def live():
+    return {"status": "ok"}
+
+
+@app.get("/health/ready")
+def ready():
+    from fastapi.responses import JSONResponse
+    from app.deploy import check_storage
+    from app.rag.vectorstore import get_vectorstore
+    try:
+        if settings.ENVIRONMENT == "production" and not getattr(app.state, "index_verified", False):
+            raise RuntimeError()
+        check_storage()
+        if not get_vectorstore().get(limit=1)["ids"]:
+            raise RuntimeError()
+    except Exception:
+        return JSONResponse({"status": "unavailable"}, status_code=503)
+    return {"status": "ready"}
 
 @app.get("/health", tags=["Health"])
 async def root_health():

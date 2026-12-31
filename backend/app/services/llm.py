@@ -1,6 +1,10 @@
 from langchain_openai import ChatOpenAI
 from openai import APIError, RateLimitError
 import time
+import sqlite3
+from threading import Lock
+from contextlib import closing
+from datetime import datetime, timezone
 from contextvars import ContextVar
 from random import uniform
 from openai import APIConnectionError
@@ -73,10 +77,47 @@ def capture_usage(result, fields):
         return
 
 
+_pace_lock = Lock()
+_next_call = 0.0
+
+
+def pace_calls():
+    """Smooth bursts on a single-instance free provider deployment."""
+    global _next_call
+    if not settings.MODEL_INTERVAL_SECONDS:
+        return
+    with _pace_lock:
+        delay = max(0, _next_call - time.monotonic())
+        if deadline.get() is not None and time.monotonic() + delay >= deadline.get():
+            raise TimeoutError()
+        if delay:
+            time.sleep(delay)
+        _next_call = time.monotonic() + settings.MODEL_INTERVAL_SECONDS
+
+
+def reserve_call():
+    """Count attempts, including failed requests, across workers sharing the file."""
+    if not settings.DAILY_MODEL_CALLS:
+        return
+    day = datetime.now(timezone.utc).date().isoformat()
+    try:
+        with closing(sqlite3.connect(settings.MOOT_DB, timeout=2)) as db, db:
+            db.execute("CREATE TABLE IF NOT EXISTS daily_calls(day TEXT PRIMARY KEY, calls INTEGER)")
+            updated = db.execute(
+                "INSERT INTO daily_calls VALUES (?,1) ON CONFLICT(day) DO UPDATE "
+                "SET calls=calls+1 WHERE calls < ?", (day, settings.DAILY_MODEL_CALLS))
+            if not updated.rowcount:
+                raise ProviderLimitError()
+    except sqlite3.Error:
+        raise ProviderUnavailable() from None
+
+
 class CourtroomChat(ChatOpenAI):
     """Collect numeric usage once per transport call, before structured parsing."""
 
     def _generate(self, *args, **kwargs):
+        pace_calls()
+        reserve_call()
         with obs.span("model", provider=settings.LLM_PROVIDER, model=self.model_name) as fields:
             response = super()._generate(*args, **kwargs)
             if settings.TOKEN_USAGE_TRACKING:

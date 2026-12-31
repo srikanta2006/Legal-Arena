@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     MAX_REQUEST_BYTES: PositiveInt = 524288
     RATE_LIMIT_ENABLED: bool = True
     MAX_CONCURRENT_TRIALS: PositiveInt = 1
+    DAILY_MODEL_CALLS: int = Field(0, ge=0)
+    MODEL_INTERVAL_SECONDS: int = Field(0, ge=0, le=60)
     CASE_TTL_HOURS: PositiveInt = 24
     MOOT_SESSION_TTL_HOURS: PositiveInt = 168
     TRIAL_TIMEOUT_SECONDS: PositiveInt = 1800
