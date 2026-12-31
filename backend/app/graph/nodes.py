@@ -12,7 +12,8 @@ from app.rag.citations import CitationError, judicial_evidence, revision
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
 from app.models.issues import Submission
 from app.models.schemas import PublicRound, Source, StrategyMemory
-from app.services.llm import ProviderLimitError, ProviderUnavailable
+from app.services.llm import ProviderLimitError, ProviderUnavailable, deadline
+from app.rag.retriever import RetrievalUnavailable
 
 
 class Turn(BaseModel):
@@ -90,6 +91,13 @@ def protect_argument(argument, *memories, query=None):
                     raise PrivacyError("Private note in public turn")
 
 
+def isolated_call(agent, data):
+    # Carry only the execution deadline across the private context boundary.
+    context = Context()
+    context.run(deadline.set, deadline.get())
+    return context.run(private_call, agent, data)
+
+
 def private_call(agent, data):
     with tracing_context(enabled=False):
         guidance = ""
@@ -102,7 +110,7 @@ def private_call(agent, data):
                 # or review details into another prompt or into public events.
                 logging.getLogger(__name__).warning(
                     "Verification failed (%s), attempt %d",
-                    exc.reason if isinstance(exc, UnsupportedClaim) else type(exc).__name__,
+                    type(exc).__name__,
                     attempt + 1,
                 )
                 if attempt == 2 or isinstance(exc, ReviewUnavailable):
@@ -129,7 +137,7 @@ def private_call(agent, data):
                 # Retry malformed structured replies privately, without echoing raw provider data.
                 logging.getLogger(__name__).warning("Invalid structured reply, attempt %d", attempt + 1)
                 continue
-            except (PrivacyError, ProviderLimitError, ProviderUnavailable):
+            except (PrivacyError, ProviderLimitError, ProviderUnavailable, RetrievalUnavailable, TimeoutError):
                 raise
             except Exception as exc:
                 logging.getLogger(__name__).warning("Turn failed (%s)", type(exc).__name__)
@@ -177,7 +185,7 @@ def advocate(side: Literal["prosecution", "defence"], agent):
                 data["premises"] = [(item.issue, item.premise) for item in public]
         if memory is not None:
             data[memory_key] = memory.model_copy(deep=True)
-        result = Context().run(private_call, agent, data)
+        result = isolated_call(agent, data)
         next_memory = result.get(memory_key, StrategyMemory())
         if type(next_memory) is not StrategyMemory:
             raise PrivacyError("Invalid private turn")
@@ -214,7 +222,7 @@ def judicial(agent, *, final=False):
     )
 
     def run(state):
-        result = Context().run(private_call, agent, project(schema, state))
+        result = isolated_call(agent, project(schema, state))
         return {key: result[key] for key in fields if key in result}
 
     return run

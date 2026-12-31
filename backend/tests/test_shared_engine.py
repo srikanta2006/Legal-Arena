@@ -166,9 +166,11 @@ def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side, 
     monkeypatch.setattr(llm.settings, "MOOT_DB", str(tmp_path / "court.sqlite3"))
     monkeypatch.setattr(moot, "retrieve", lambda *a, **kw: docs)
     client = TestClient(app)
-    case = client.post("/api/cases", json=dict(title="Test", jurisdiction="India",
+    registration = client.post("/api/cases", json=dict(title="Test", jurisdiction="India",
         facts=state["case_facts"], legal_question=state["legal_question"],
-        applicable_laws=state["applicable_laws"])).json()
+        applicable_laws=state["applicable_laws"]))
+    client.headers["X-Case-Token"] = registration.headers["X-Case-Token"]
+    case = registration.json()
     url = "/api/moot"
     ticket = client.post(url, json=dict(case_id=case["case_id"], side=side, level=level)).json()
     assert ticket["session"]["level"] == level
@@ -193,7 +195,12 @@ def test_moot_checkpoint_and_trial(monkeypatch, tmp_path, scripted_court, side, 
         patch.setattr(moot, "advance", fail)
         failed = move(1)
         assert failed.status_code == 503 and "secret" not in failed.text
+    # Each round of invalid draft probes plus a valid move represents a new minute.
+    from app.services import limits
+    clock = limits.monotonic()
     for revision in range(1, 11):
+        clock += 61
+        monkeypatch.setattr(limits, "monotonic", lambda: clock)
         human = session["next_turn"] == side
         assert move(revision, argument=None if human else draft).status_code == 422
         if human:

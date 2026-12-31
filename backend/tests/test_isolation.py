@@ -99,8 +99,10 @@ def test_three_round_concurrent_events(doubles):
 def test_public_stream_three_rounds(doubles):
     _, queries, ids = doubles
     client = TestClient(app)
-    case = client.post("/api/cases", json=dict(title="test", facts="gamma", jurisdiction="India",
-                       legal_question="Public question", applicable_laws=["BNS"])).json()
+    registration = client.post("/api/cases", json=dict(title="test", facts="gamma", jurisdiction="India",
+                       legal_question="Public question", applicable_laws=["BNS"]))
+    client.headers["X-Case-Token"] = registration.headers["X-Case-Token"]
+    case = registration.json()
     body = client.get("/api/debate/stream/" + case["case_id"]).text
     assert body.count("prosecution_completed") == body.count("defence_completed") == 3
     assert "debate_completed" in body and "final_verdict_completed" in body

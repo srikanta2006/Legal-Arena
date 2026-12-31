@@ -18,7 +18,9 @@ def court(tmp_path, monkeypatch):
     docs = [d for d in split_documents(load_sections()) if d.metadata["code"] == "LALITA"]
     monkeypatch.setattr(moot, "retrieve", lambda *args, **kwargs: docs)
     client = TestClient(app)
-    case = client.post("/api/cases", json=CASES["lalita"]).json()
+    registration = client.post("/api/cases", json=CASES["lalita"])
+    client.headers["X-Case-Token"] = registration.headers["X-Case-Token"]
+    case = registration.json()
     def begin(level):
         ticket = client.post("/api/moot", json=dict(case_id=case["case_id"], side="prosecution",
                                                    level=level)).json()
@@ -109,3 +111,19 @@ def test_help_failure_does_not_advance_or_retain_draft(court, monkeypatch):
     assert result["authority"] is None
     assert result["session"]["next_turn"] == session["next_turn"]
     assert result["session"]["history"] == []
+
+
+@pytest.mark.parametrize("action", ["expire", "delete", "case"])
+def test_session_retention(court, action):
+    client, session = court("assisted")
+    token = client.headers["X-Moot-Session"]
+    with moot_store.database() as db:
+        stored, = db.execute("SELECT token FROM moot").fetchone()
+        assert token != stored
+        if action == "expire":
+            db.execute("UPDATE moot SET touched=0")
+    if action == "case":
+        assert client.delete("/api/cases/"+session["case"]["case_id"]).status_code == 204
+    elif action == "delete":
+        assert client.delete("/api/moot").status_code == 204
+    assert client.get("/api/moot").status_code == 404

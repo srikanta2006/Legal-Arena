@@ -14,3 +14,9 @@ def simulated_review(monkeypatch):
         ])
 
     monkeypatch.setattr(claims, "_review", review)
+
+
+@pytest.fixture(autouse=True)
+def isolate_request_windows(monkeypatch):
+    from app.services import limits
+    monkeypatch.setattr(limits, "_windows", {})

@@ -87,6 +87,7 @@ def test_lalita_courtroom_replay(monkeypatch):
     response = client.post("/api/cases", json=dict(title="Lalita Kumari", facts=facts,
                            legal_question=question, jurisdiction="India", applicable_laws=laws))
     assert response.status_code == 200
+    client.headers["X-Case-Token"] = response.headers["X-Case-Token"]
     stream = client.get("/api/debate/stream/" + response.json()["case_id"])
     events = [json.loads(line[6:]) for line in stream.text.splitlines() if line.startswith("data: ")]
     turn = ["prosecution_completed", "defence_completed", "judge_completed"]

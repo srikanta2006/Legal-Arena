@@ -10,6 +10,17 @@ from app.config import settings
 from app.rag.vectorstore import get_vectorstore
 
 
+class RetrievalUnavailable(Exception):
+    """The configured legal index could not complete a read."""
+
+
+def _read(operation, **kwargs):
+    try:
+        return operation(**kwargs)
+    except Exception:
+        raise RetrievalUnavailable() from None
+
+
 def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
              *, applicable_laws: list[str] | None = None, hybrid: bool = True,
              judgment_context: bool = False, full_context: bool = False,
@@ -21,7 +32,7 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
     if top_k < 1:
         raise ValueError("top_k must be positive")
 
-    store = get_vectorstore()
+    store = _read(get_vectorstore)
     where, pins = scope(query, applicable_laws or [], filters) if hybrid else (filters, set())
     if strict_dates and not as_of:
         raise ValueError("Strict retrieval requires a decision date")
@@ -30,9 +41,9 @@ def retrieve(query: str, filters: dict[str, Any] | None = None, top_k: int = -1,
         if not where:
             return []
     limit = top_k * 4
-    candidates = store.similarity_search(query=query, k=limit, filter=where)
+    candidates = _read(store.similarity_search, query=query, k=limit, filter=where)
     if hybrid:
-        rows = store.get(where=where, include=["documents", "metadatas"])
+        rows = _read(store.get, where=where, include=["documents", "metadatas"])
         documents, sparse = lexical(query, rows)
         requests = clause_requests([*(applicable_laws or []), query])
         candidates = fuse(candidates, sparse[:limit], documents, pins, requests)

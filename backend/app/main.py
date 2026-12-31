@@ -6,19 +6,55 @@ from app.api.streaming import router as streaming_router
 from app.api.moot import router as moot_router
 from app.api.evaluations import router as evaluation_router
 
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
+from app.boundary import boundary, invalid, rejected
+
+import asyncio
+from contextlib import asynccontextmanager, suppress
+from app.services import case_service, moot_store
+from app.boundary import log
+
+
+async def cleanup():
+    while True:
+        await asyncio.sleep(300)
+        try:
+            await asyncio.to_thread(case_service.purge)
+            await asyncio.to_thread(moot_store.purge)
+        except Exception:
+            log.warning("retention_cleanup_failed")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    task = asyncio.create_task(cleanup())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
 app = FastAPI(
+    lifespan=lifespan,
+    openapi_url=None if settings.ENVIRONMENT == "production" else "/openapi.json",
     title=settings.PROJECT_NAME,
     description="LegalArena - Adversarial Multi-Agent Legal Reasoning System",
     version="0.1.0"
 )
 
-# CORS middleware for Next.js frontend communication
+app.add_exception_handler(RequestValidationError, invalid)
+app.add_exception_handler(HTTPException, rejected)
+app.middleware("http")(boundary)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.origins,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type", "X-Case-Token", "X-Moot-Session"],
+    expose_headers=["X-Case-Token", "X-Case-Expires", "X-Request-ID", "Retry-After", "X-Trial-ID"],
 )
 
 app.include_router(api_router)

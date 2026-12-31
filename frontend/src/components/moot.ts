@@ -33,8 +33,11 @@ export function transcript(s:Session): Trial {
 }
 
 export async function resume(token:string):Promise<Session>{
-  const res=await fetch(endpoint,{headers:headers(token),cache:"no-store"});
-  if(!res.ok) throw new Error("Cannot reopen the trial.");
+  const res=await fetch(endpoint,{redirect:"error",headers:headers(token),cache:"no-store"});
+  if(!res.ok){
+    if([404,410].includes(res.status)&&sessionStorage.getItem(key)===token)sessionStorage.removeItem(key);
+    throw new Error("Cannot reopen the trial.");
+  }
   return res.json();
 }
 
@@ -67,7 +70,7 @@ export function useMoot(){
     const {token,session:{revision}}=current;
     setBusy(true); setError("");
     try{
-      const res=await fetch(endpoint+"/advance",{method:"POST",headers:headers(token),body:JSON.stringify({revision,argument})});
+      const res=await fetch(endpoint+"/advance",{method:"POST",redirect:"error",headers:headers(token),body:JSON.stringify({revision,argument})});
       if(!res.ok && res.status!==409){
         const {detail}=await res.json();
         setError(typeof detail==="string"?detail:"Check all fields and try again.");
@@ -93,7 +96,7 @@ export function useMoot(){
     if(!ticket)throw new Error("Session unavailable.");
     setBusy(true);
     try{
-      const res=await fetch(endpoint+"/"+path,{method:"POST",headers:headers(ticket.token),body:JSON.stringify(body)});
+      const res=await fetch(endpoint+"/"+path,{method:"POST",redirect:"error",headers:headers(ticket.token),body:JSON.stringify(body)});
       const result=await res.json();
       if(!res.ok)throw new Error(typeof result.detail==="string"?result.detail:"Check the request and try again.");
       if(result.session)setTicket(prev=>prev===ticket?{...ticket,session:result.session}:prev);

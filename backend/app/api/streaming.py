@@ -1,8 +1,18 @@
+import asyncio
+from time import monotonic
+from uuid import uuid4
+from app.boundary import Failure, log
+from app.services import case_service
+from app.services.llm import deadline
 import json
 from typing import Annotated
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
+from app.api.routes import owned
+from app.config import settings
+from app.services import limits
 from fastapi.encoders import jsonable_encoder
 from app.rag.citations import CitationError
+from app.rag.retriever import RetrievalUnavailable
 from app.rag.claims import UnsupportedClaim, ReviewUnavailable
 from fastapi.responses import StreamingResponse
 from app.services.case_service import get_case
@@ -18,9 +28,7 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
         return
         
     yield f"data: {json.dumps({'event': 'case_started', 'case_id': case_id})}\n\n"
-    
-    graph = create_debate_graph()
-    
+
     initial_state = {
         "case_facts": case.facts,
         "legal_question": case.legal_question,
@@ -36,8 +44,16 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
         "judge": ("judge_observations", "judge_scores", "judge_questions", "required_clarifications"),
         "final_verdict": ("final_verdict_details",),
     }
+    verdict = None
     try:
-        async for event in graph.astream_events(initial_state, version="v2"):
+        graph = create_debate_graph()
+        events = aiter(graph.astream_events(initial_state, version="v2"))
+        end = deadline.get() or monotonic() + settings.TRIAL_TIMEOUT_SECONDS
+        while True:
+            try:
+                event = await asyncio.wait_for(anext(events), timeout=end - monotonic())
+            except StopAsyncIteration:
+                break
             if event["event"] != "on_chain_end":
                 continue
             node = event.get("name")
@@ -55,21 +71,91 @@ async def debate_event_generator(case_id: str, max_rounds: int = 3):
                 payload = {"event": f"{node}_completed", "node": node, "data": data}
             else:
                 continue
+            if node == "final_verdict":
+                if verdict or not data.get("final_verdict_details"):
+                    raise ValueError("Invalid verdict")
+                verdict = payload
+                continue
             yield f"data: {json.dumps(jsonable_encoder(payload))}\n\n"
+        if not verdict:
+            raise ValueError("Missing verdict")
+        yield f"data: {json.dumps(jsonable_encoder(verdict))}\n\n"
         yield f"data: {json.dumps({'event': 'debate_completed'})}\n\n"
     except Exception as exc:
         message = ("Turn rejected because a citation could not be verified."
                    if isinstance(exc, CitationError) else "The debate could not complete this turn.")
-        if isinstance(exc, ProviderLimitError):
+        code = "CITATION_REJECTED" if isinstance(exc, CitationError) else "TRIAL_FAILED"
+        if isinstance(exc, TimeoutError):
+            code = "TRIAL_TIMEOUT"
+            message = "Trial timed out. Start a new simulation to retry."
+        elif isinstance(exc, RetrievalUnavailable):
+            code = "RETRIEVAL_UNAVAILABLE"
+            message = "The legal index is unavailable. Retry later."
+        elif isinstance(exc, ProviderLimitError):
+            code = "PROVIDER_QUOTA_EXHAUSTED"
             message = "The model provider reached its request or token limit. Retry after the limit resets."
         elif isinstance(exc, ProviderUnavailable):
+            code = "PROVIDER_UNAVAILABLE"
             message = "Model request failed. Check the provider configuration and connection, then retry."
         elif isinstance(exc, UnsupportedClaim):
+            code = "UNSUPPORTED_CLAIM"
             message = "Turn withheld because the evidence did not support a claim or citation."
         elif isinstance(exc, ReviewUnavailable):
+            code = "REVIEW_UNAVAILABLE"
             message = "Turn withheld because the evidence review could not be completed."
-        yield f"data: {json.dumps({'event': 'error', 'message': message})}\n\n"
+        yield f"data: {json.dumps({'event': 'error', 'message': message, 'code': code})}\n\n"
+
+class TrialStream(StreamingResponse):
+    """Hold the reservation through response delivery, including cancellation."""
+    def __init__(self, record, identity, rounds, rerun, request_id):
+        self.record = record
+        self.identity = identity
+        self.rounds = rounds
+        self.rerun = rerun
+        self.request_id = request_id
+        super().__init__(self.events(), media_type="text/event-stream")
+
+    async def events(self):
+        async for frame in debate_event_generator(self.record.case.case_id, self.rounds):
+            event = json.loads(frame[6:])
+            if event["event"] == "error":
+                self.result = "timed_out" if event.get("code") == "TRIAL_TIMEOUT" else "failed"
+                event["request_id"] = self.request_id
+                event["retryable"] = event.get("code") in {"PROVIDER_UNAVAILABLE", "TRIAL_TIMEOUT", "REVIEW_UNAVAILABLE", "RETRIEVAL_UNAVAILABLE"}
+                frame = "data: " + json.dumps(event) + "\n\n"
+            elif event["event"] == "debate_completed":
+                self.result = "completed"
+            yield frame
+
+    async def __call__(self, scope, receive, send):
+        with limits.slot(self.identity):
+            record = self.record
+            with case_service.lock:
+                if case_service.get_case(record.case.case_id) is None:
+                    raise Failure(404, "CASE_NOT_FOUND", "Case not found.")
+                if record.status == "running":
+                    raise Failure(409, "TRIAL_IN_PROGRESS", "Trial already running.")
+                if record.status != "registered" and not self.rerun:
+                    raise Failure(409, "REPLAY_BLOCKED", "Start a new simulation to retry.")
+                limits.limit(self.identity, "start", settings.TRIALS_PER_TEN_MINUTES, 600)
+                record.status = "running"
+                record.trial_id = uuid4().hex
+                self.headers["X-Trial-ID"] = record.trial_id
+            self.result = "cancelled"
+            token = deadline.set(monotonic() + settings.TRIAL_TIMEOUT_SECONDS)
+            log.info("trial_started request=%s trial=%s", self.request_id, record.trial_id)
+            try:
+                await super().__call__(scope, receive, send)
+            finally:
+                deadline.reset(token)
+                with case_service.lock:
+                    record.status = self.result
+                    log.info("trial_finished request=%s trial=%s status=%s",
+                             self.request_id, record.trial_id, record.status)
+
 
 @router.get("/api/debate/stream/{case_id}", tags=["Debate"])
-async def stream_debate(case_id: str, max_rounds: Annotated[int, Query(ge=1, le=6)] = 3):
-    return StreamingResponse(debate_event_generator(case_id, max_rounds), media_type="text/event-stream")
+async def stream_debate(case_id: str, request: Request,
+                        max_rounds: Annotated[int, Query(ge=1, le=6)] = 3, rerun: bool = False):
+    return TrialStream(owned(request, case_id), limits.client(request), max_rounds, rerun,
+                       request.state.request_id)

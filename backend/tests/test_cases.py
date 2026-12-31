@@ -20,7 +20,7 @@ def test_create_case():
     assert "case_id" in data
     assert "created_at" in data
 
-    # Test get case
+    client.headers["X-Case-Token"] = response.headers["X-Case-Token"]
     case_id = data["case_id"]
     response = client.get(f"/api/cases/{case_id}")
     assert response.status_code == 200

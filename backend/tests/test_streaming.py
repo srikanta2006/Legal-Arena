@@ -18,8 +18,7 @@ def mock_case():
 def test_stream_debate_not_found(mock_create_graph, mock_get_case):
     mock_get_case.return_value = None
     response = client.get("/api/debate/stream/invalid_id")
-    assert response.status_code == 200
-    assert '"event": "error"' in response.text
+    assert response.status_code == 404
     
 @patch("app.api.streaming.get_case")
 @patch("app.api.streaming.create_debate_graph")
@@ -55,10 +54,16 @@ def test_stream_debate_success(mock_create_graph, mock_get_case, mock_case):
             "data": {"output": {"judge_observations": "obs 1"}}
         }
     
+        yield {"event": "on_chain_end", "name": "final_verdict",
+               "data": {"output": {"final_verdict_details": {"verdict": "Test"}}}}
+
     mock_graph.astream_events = mock_astream_events
     mock_create_graph.return_value = mock_graph
     
-    response = client.get("/api/debate/stream/valid_id")
+    created = client.post("/api/cases", json=dict(title="Test", facts="Record", legal_question="Issue",
+                                                  jurisdiction="India", applicable_laws=[]))
+    response = client.get("/api/debate/stream/" + created.json()["case_id"],
+                          headers={"X-Case-Token": created.headers["X-Case-Token"]})
     
     assert response.status_code == 200
     text = response.text
@@ -82,7 +87,10 @@ def test_rejected_draft_never_published(mock_graph, get_case, mock_case):
         raise CitationError()
 
     mock_graph.return_value.astream_events = events
-    response = client.get("/api/debate/stream/valid_id")
+    created = client.post("/api/cases", json=dict(title="Test", facts="Record", legal_question="Issue",
+                                                  jurisdiction="India", applicable_laws=[]))
+    response = client.get("/api/debate/stream/" + created.json()["case_id"],
+                          headers={"X-Case-Token": created.headers["X-Case-Token"]})
     assert "unverified draft" not in response.text
     assert "citation could not be verified" in response.text
     assert "debate_completed" not in response.text

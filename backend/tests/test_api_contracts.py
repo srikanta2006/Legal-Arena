@@ -43,14 +43,15 @@ def test_missing_and_malformed(client):
 
 def test_concurrent_records_are_distinct(client):
     def register(i):
-        return client.post("/api/cases", json=CASE | {"title": f"  Record {i} "}).json()
+        response = client.post("/api/cases", json=CASE | {"title": f"  Record {i} "})
+        return response.json(), response.headers["X-Case-Token"]
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(register, range(8)))
-    assert len({r["case_id"] for r in rows}) == 8
-    for i, row in enumerate(rows):
+    assert len({r["case_id"] for r, _ in rows}) == 8
+    for i, (row, token) in enumerate(rows):
         assert row["title"] == f"Record {i}"
         assert row["facts"] == CASE["facts"] and row["applicable_laws"] == CASE["applicable_laws"]
-        assert client.get("/api/cases/" + row["case_id"]).json() == row
+        assert client.get("/api/cases/" + row["case_id"], headers={"X-Case-Token": token}).json() == row
 
 
 @pytest.mark.parametrize("value", ["0", "-2", "many", "1.5", "9999"])

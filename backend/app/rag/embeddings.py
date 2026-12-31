@@ -22,7 +22,9 @@ def get_embeddings():
         from langchain_openai import OpenAIEmbeddings
         return OpenAIEmbeddings(
             model=settings.EMBEDDING_MODEL,
-            api_key=settings.OPENAI_API_KEY
+            api_key=settings.OPENAI_API_KEY,
+            base_url="https://api.openai.com/v1", max_retries=0,
+            timeout=settings.PROVIDER_TIMEOUT_SECONDS
         )
     # Default to local free embeddings
     return LocalChromaEmbeddings()

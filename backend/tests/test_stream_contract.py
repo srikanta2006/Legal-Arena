@@ -13,8 +13,10 @@ from app.services.llm import ProviderLimitError, ProviderUnavailable
 def trial(monkeypatch):
     monkeypatch.setattr(case_service, "_cases_db", {})
     with TestClient(app) as client:
-        record = client.post("/api/cases", json=dict(title="Record", facts="Public facts",
-            legal_question="Which issue?", jurisdiction="India", applicable_laws=[])).json()
+        registration = client.post("/api/cases", json=dict(title="Record", facts="Public facts",
+            legal_question="Which issue?", jurisdiction="India", applicable_laws=[]))
+        client.headers["X-Case-Token"] = registration.headers["X-Case-Token"]
+        record = registration.json()
 
         def fetch(rounds):
             url = "/api/debate/stream/" + record["case_id"]

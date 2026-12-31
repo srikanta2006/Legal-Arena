@@ -1,12 +1,13 @@
 "use client";
 import {useEffect,useState} from "react";
-import {api,exampleTurns,exampleVerdict,initial,receive,sample,type Trial} from "@/components/trial";
+import {erase,streamTrial} from "@/components/secureTrial";
+import {exampleTurns,exampleVerdict,initial,receive,sample,type Trial} from "@/components/trial";
 import {resume,transcript,useMoot,type Ticket} from "@/components/moot";
 import {Header,Landing,Workspace,type Entry,type Screen} from "@/components/Workspace";
 import DebateView from "@/components/DebateView";
 import Evaluations from "@/components/Evaluations";
 import CaseForm from "@/components/CaseForm";
-import type {Case,StreamEvent} from "@/types";
+import type {Case} from "@/types";
 import sampleAuthority from "@/components/sampleAuthority.json";
 
 const key="legalArena.library.v1";
@@ -35,6 +36,7 @@ export default function Home(){
   const [page,setPage]=useState<Screen>("home"),[entries,setEntries]=useState<Entry[]>([]);
   const [stream,setStream]=useState<Case>(),[live,setLive]=useState(initial),[archive,view]=useState<Entry>();
   const [error,fail]=useState(""),[loading,wait]=useState(false);
+  const [attempt,retry]=useState(0);
   const s=moot.ticket?.session;
   const running=!!stream&&!live.error&&!live.verdict;
   const locked=loading||moot.busy||running;
@@ -56,18 +58,16 @@ export default function Home(){
   },[]);
   useEffect(()=>{
     if(!stream)return;
-    let source:EventSource|undefined;
+    const controller=new AbortController();
     const timer=setTimeout(()=>{
-      source=new EventSource(api+"/api/debate/stream/"+encodeURIComponent(stream.case_id)+"?max_rounds=3");
-      function dispatch(event:StreamEvent){
-        if(event.event==="error"||event.event==="debate_completed"||event.event==="final_verdict_completed")source?.close();
-        setLive(prev=>receive(prev,event));
-      }
-      source.onmessage=e=>{try{dispatch(JSON.parse(e.data));}catch{dispatch({event:"error",message:"Unreadable trial event."});}};
-      source.onerror=()=>dispatch({event:"error",message:"Connection lost. Start a new simulation to retry."});
+      void streamTrial(stream.case_id,controller.signal,event=>{
+        if(!controller.signal.aborted)setLive(prev=>receive(prev,event));
+      },attempt>0).catch(()=>{
+        if(!controller.signal.aborted)setLive(prev=>({...prev,error:"Connection lost. Start a new simulation to retry."}));
+      });
     },0);
-    return ()=>{clearTimeout(timer);source?.close();};
-  },[stream]);
+    return ()=>{clearTimeout(timer);controller.abort();};
+  },[stream,attempt]);
   useEffect(()=>{
     const info=s?.case??stream;
     if(!info)return;
@@ -84,7 +84,7 @@ export default function Home(){
     return ()=>clearTimeout(id);
   },[s,moot.ticket,stream,live]);
   function start(info:Case,t?:Ticket){
-    fail("");view(undefined);moot.open(t);setLive(initial);setStream(t?undefined:info);
+    retry(0);fail("");view(undefined);moot.open(t);setLive(initial);setStream(t?undefined:info);
     sessionStorage.setItem("legalArena.view",info.case_id);go("court");
   }
   async function open(entry:Entry){
@@ -103,9 +103,13 @@ export default function Home(){
     }catch{fail("Unable to reopen this session. Check the backend connection.");}
     finally{wait(false);}
   }
-  function remove(e:Entry){
+  async function remove(e:Entry){
     if(locked){fail("Wait until the trial is idle before removing a link.");return;}
-    if(!confirm("Remove this trial from this tab? Any server checkpoint remains."))return;
+    if(!confirm("Delete this trial and its linked server checkpoint?"))return;
+    wait(true);
+    try{await erase(e.info.case_id,e.token);}
+    catch{fail("Unable to delete the trial. Check your connection and try again.");return;}
+    finally{wait(false);}
     if(e.info.case_id===(s?.case.case_id??stream?.case_id??archive?.info.case_id)){
       moot.open();setStream(undefined);view(undefined);sessionStorage.removeItem("legalArena.view");
     }
@@ -117,6 +121,11 @@ export default function Home(){
   return <><Header page={page} go={go}/>
     <main className="wrap">
       {error&&<p role="alert">{error} <button onClick={()=>fail("")}>Dismiss</button></p>}
+      {page==="court"&&stream&&live.error&&<button onClick={()=>{
+        if(confirm("Restart the trial from round one? This may use more provider credits.")){
+          setLive(initial);retry(n=>n+1);
+        }
+      }}>Restart simulation</button>}
       {moot.error&&!s&&<p role="alert">{moot.error} <button onClick={()=>moot.open()}>Disconnect</button></p>}
       {page==="home"?<Landing go={go}/>:page==="evaluations"?<Evaluations/>:page==="workspace"||page==="library"?<Workspace library={page==="library"} go={go} entries={entries} open={open} remove={remove}/>:
       page==="about"?<section className="inner prose"><h1>About LegalArena</h1><p>Practise Indian legal advocacy in three rounds. Watch AI advocates debate or take a side in Moot Court. The judge scores legal validity, logical coherence and precedent support out of ten each.</p>

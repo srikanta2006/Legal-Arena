@@ -1,3 +1,4 @@
+import {credential,caseHeaders,publicMessage,erase} from "./secureTrial";
 import {useState} from "react";
 import type {Case} from "@/types";
 import type {Ticket} from "./moot";
@@ -16,14 +17,25 @@ export default function CaseForm({go,onStart,initial}:{go:Go;onStart:(c:Case,t?:
     if(!laws.length||Object.values(data).some(x=>!x.trim())){fail("Complete all fields and enter at least one law.");next(0);return;}
     if(step<2){next(step+1);return;}
     wait(true);
-    async function post(path:string,payload:object){
-      const r=await fetch(api+"/api/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-      if(!r.ok)throw new Error();
-      return r.json();
+    async function post(path:string,payload:object,id?:string){
+      const r=await fetch(api+"/api/"+path,{method:"POST",redirect:"error",headers:{"Content-Type":"application/json",...(id?caseHeaders(id):{})},body:JSON.stringify(payload)});
+      if(!r.ok){fail("Could not start the trial. "+await publicMessage(r));return;}
+      const record=await r.json();
+      if(path==="cases"){
+        const token=r.headers.get("X-Case-Token");
+        if(!token)throw new Error();
+        sessionStorage.setItem(credential(record.case_id),token);
+      }
+      return record;
     }
     try{
       const c=await post("cases",{title:data.title.trim(),facts:data.facts.trim(),legal_question:data.legal_question.trim(),jurisdiction:data.jurisdiction.trim(),applicable_laws:laws});
-      onStart(c,side?await post("moot",{case_id:c.case_id,side,level}):undefined);
+      if(!c)return;
+      if(!side){onStart(c);return;}
+      let ticket:Ticket|undefined;
+      try{ticket=await post("moot",{case_id:c.case_id,side,level},c.case_id);}
+      finally{if(!ticket)await erase(c.case_id);}
+      if(ticket)onStart(c,ticket);
     }catch{fail("Could not start the trial. Check the API connection and legal index, then try again.");}
     finally{wait(false);}
   }
@@ -44,7 +56,7 @@ export default function CaseForm({go,onStart,initial}:{go:Go;onStart:(c:Case,t?:
           <small>{["Learn step by step with hints and draft review.","Research the law. Build your own reply.","Find sources manually and write a full brief."][i]}</small></label>)}</div></>}
       </>:<><div className="eyebrow">{side?"Moot Court · "+side+" · "+level:"AI simulation"} · Three rounds</div><h2>{data.title}</h2>
         <p>{data.facts}</p><h3>{data.legal_question}</h3><p>{data.jurisdiction} · {laws.join(", ")}</p>
-        <p className="notice">Use fictional or anonymized facts. Submissions go to your configured model provider and may use API credits. This tab saves trial history. Moot Court also saves accepted turns on the server.</p></>}
+        <p className="notice">Use fictional or anonymized facts. Submissions go to your configured model provider and may use API credits. This tab saves trial history. Moot Court saves accepted turns on the server. By default, cases expire after 24 hours and Moot Court checkpoints after 7 inactive days. Delete a trial in the library to clear linked records.</p></>}
       {error&&<p role="alert">{error}</p>}
       <footer className="between"><button type="button" onClick={()=>step?next(step-1):go("workspace")}>{step?"Back":"Cancel"}</button>
       <button className="primary">{busy?"Preparing…":step===2?"Start live trial →":"Continue →"}</button></footer>

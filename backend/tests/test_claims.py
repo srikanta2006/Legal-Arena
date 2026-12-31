@@ -144,8 +144,10 @@ def test_no_rejected_claim_in_stream(monkeypatch, docs):
     monkeypatch.setattr(prosecution, "get_llm", lambda: llm)
     respond(monkeypatch, finding(1, "contradicted"))
     client = TestClient(app)
-    case = client.post("/api/cases", json=dict(title="test", facts="f", legal_question="q",
-                       jurisdiction="India", applicable_laws=[])).json()
+    registration = client.post("/api/cases", json=dict(title="test", facts="f", legal_question="q",
+                       jurisdiction="India", applicable_laws=[]))
+    client.headers["X-Case-Token"] = registration.headers["X-Case-Token"]
+    case = registration.json()
     body = client.get("/api/debate/stream/" + case["case_id"]).text
     assert "evidence did not support" in body
     assert "Every theft" not in body and "prosecution_completed" not in body

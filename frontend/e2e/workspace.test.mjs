@@ -18,13 +18,21 @@ test("Production workspace, responsive review and registration", async t=>{
   t.after(()=>browser.close());
   const page=await browser.newPage();
   page.setDefaultTimeout(5000);
-  const errors=[],requests=[];
+  const errors=[],requests=[],streams=[];
   page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/api/**",route=>{
     const req=route.request();
     if(req.url().endsWith("/evaluations"))return route.fulfill({json:[]});
+    assert.ok(!req.url().includes("fixture"));
+    if(req.method()==="DELETE")return route.fulfill({status:204});
+    if(req.url().includes("/debate/stream/")){
+      assert.equal(req.headers()["x-case-token"],"fixture");
+      streams.push(req.url());
+      return route.fulfill({contentType:"text/event-stream",body:'data: {"event":"case_started","case_id":"sample"}\n\n'});
+    }
     if(req.method()==="POST")requests.push(req.postDataJSON());
-    return route.fulfill(req.url().endsWith("/cases")?{json:{case_id:"sample"}}:{status:503});
+    if(req.url().endsWith("/moot"))assert.equal(req.headers()["x-case-token"],"fixture");
+    return route.fulfill(req.url().endsWith("/cases")?{headers:{"X-Case-Token":"fixture","Access-Control-Expose-Headers":"X-Case-Token"},json:{...req.postDataJSON(),case_id:"sample"}}:{status:503});
   });
   const open=async hash=>{await page.goto(url+"/#"+hash)};
   const click=name=>page.getByRole("button",{name}).first().click();
@@ -58,5 +66,16 @@ test("Production workspace, responsive review and registration", async t=>{
       await click(/^Back$/);
     }
   }
+  await page.locator("input[name=side][value='']").check();
+  await click("Continue");
+  await click("Start live trial");
+  const interrupted=page.getByRole("alert").filter({hasText:"Connection lost"});
+  await interrupted.waitFor();
+  assert.equal(streams.length,1);
+  page.once("dialog",dialog=>dialog.accept());
+  await click("Restart simulation");
+  await interrupted.waitFor();
+  assert.equal(streams.length,2);
+  assert.ok(streams[1].includes("rerun=true"));
   assert.deepEqual(errors,[]);
 });

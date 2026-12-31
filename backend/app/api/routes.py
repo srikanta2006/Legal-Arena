@@ -1,4 +1,7 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Request, Response
+from app.config import settings
+from app.services import limits, moot_store
+from app.boundary import Failure
 from app.models.schemas import Case, CaseCreate
 from app.services import case_service
 
@@ -10,14 +13,34 @@ async def health_check():
     return {"status": "ok"}
 
 @router.post("/api/cases", response_model=Case, tags=["Cases"])
-async def create_case(case_data: CaseCreate):
-    """Create a new case."""
-    return case_service.create_case(case_data)
+async def create_case(case_data: CaseCreate, request: Request, response: Response):
+    limits.limit(limits.client(request), "register", settings.REGISTER_PER_MINUTE)
+    record, token = case_service.register(case_data)
+    response.headers["X-Case-Token"] = token
+    response.headers["X-Case-Expires"] = record.expires.isoformat()
+    return record.case
+
+
+def owned(request, case_id):
+    limits.limit(limits.client(request), "read", settings.READ_PER_MINUTE)
+    return case_service.authorize(case_id, request.headers.get("x-case-token", ""))
+
 
 @router.get("/api/cases/{case_id}", response_model=Case, tags=["Cases"])
-async def get_case(case_id: str):
-    """Retrieve a case by ID."""
-    case = case_service.get_case(case_id)
-    if not case:
-        raise HTTPException(status_code=404, detail="Case not found")
-    return case
+def get_case(case_id: str, request: Request):
+    return owned(request, case_id).case
+
+
+@router.get("/api/cases/{case_id}/status", tags=["Cases"])
+def status(case_id: str, request: Request):
+    record = owned(request, case_id)
+    return {"status": record.status, "trial_id": record.trial_id}
+
+
+@router.delete("/api/cases/{case_id}", status_code=204, tags=["Cases"])
+def delete_case(case_id: str, request: Request):
+    with case_service.lock:
+        if owned(request, case_id).status == "running":
+            raise Failure(409, "TRIAL_IN_PROGRESS", "Wait for the active trial to finish.")
+        moot_store.delete_case(case_id)
+        del case_service._cases_db[case_id]

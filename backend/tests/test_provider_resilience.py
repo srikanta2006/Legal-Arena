@@ -41,3 +41,21 @@ def test_transient_throttle_only_retries_once(monkeypatch, recover):
             llm.invoke_with_backoff(chain, {})
     sleep.assert_called_once_with(3)
     assert chain.invoke.call_count == 2
+
+
+@pytest.mark.parametrize("status,retry", [(401, False), (500, True), (503, True)])
+def test_provider_error_budget(monkeypatch, status, retry):
+    from openai import APIStatusError
+    sleep = Mock()
+    monkeypatch.setattr(llm.time, "sleep", sleep)
+    chain = Mock()
+    error = APIStatusError("private diagnostic", response=httpx.Response(
+        status, request=httpx.Request("POST", "https://example.invalid")), body=None)
+    chain.invoke.side_effect = [error, "ok"]
+    if retry:
+        assert llm.invoke_with_backoff(chain, {}) == "ok"
+        sleep.assert_called_once()
+    else:
+        with pytest.raises(llm.ProviderUnavailable):
+            llm.invoke_with_backoff(chain, {})
+        sleep.assert_not_called()
