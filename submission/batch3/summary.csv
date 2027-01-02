@@ -1,0 +1,5 @@
+provider,split,assigned,completed,abstained,failed,timeout,missing,scored,recall,precision,packets
+ollama,development,5,2,3,0,0,0,5,0.98,0.54,37
+ollama,holdout,15,7,7,1,0,0,14,0.98214,0.5,105
+groq,development,5,1,3,1,0,0,4,0.975,0.625,29
+groq,holdout,15,0,0,1,0,14,0,,,0
