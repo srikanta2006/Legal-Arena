@@ -94,3 +94,24 @@ def test_hint_cannot_replace_lead_or_inject_unranked_section(mock):
     assert [d.metadata["section"] for d in docs] == ["378", "379"]
     direct = retrieve("IPC 420", applicable_laws=["IPC 379"])
     assert direct[0].metadata["section"] == "420"
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_deeper_search_preserves_scope_and_lead(mock):
+    from langchain_core.documents import Document
+
+    def section(number):
+        return Document(page_content="sample", metadata={
+            "document_id": str(number), "chunk_id": str(number),
+            "code": "IPC", "section": str(number)})
+
+    lead, other, hint = map(section, (378, 379, 420))
+    store = mock.return_value
+    store.similarity_search.side_effect = [[lead, other], [other, hint, lead]]
+    store.get.return_value = {"documents": [], "metadatas": []}
+    result = retrieve("property", applicable_laws=["IPC 420"], top_k=2,
+                      filters={"jurisdiction": "India"})
+    assert result == [lead, hint]
+    first, second = store.similarity_search.call_args_list
+    assert first.kwargs["filter"] == second.kwargs["filter"]
+    assert (first.kwargs["k"], second.kwargs["k"]) == (8, 40)

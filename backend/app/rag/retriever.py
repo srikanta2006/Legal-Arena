@@ -71,6 +71,16 @@ def _retrieve(query, filters, top_k, applicable_laws, hybrid, judgment_context, 
             # Protect the independent lead. Boost only authorities actually
             # found by dense or lexical search, preserving source metadata.
             boosted = [d for d in candidates if authority_key(d.metadata) in hints]
+            missing = hints - {authority_key(d.metadata) for d in boosted}
+            if missing and top_k > 1:
+                # One bounded expansion for long statutes and judgments whose
+                # chunks crowd other authorities out of the initial rankings.
+                # Keep the original lead and ordinary ranking unchanged.
+                depth = limit * 5
+                deeper = _read(store.similarity_search, query=query, k=depth, filter=where)
+                counts.update(dense=len(deeper), sparse=len(sparse[:depth]))
+                reserve = fuse(deeper, sparse[:depth], documents, set())
+                boosted.extend(d for d in reserve if authority_key(d.metadata) in missing)
             boosted.sort(key=lambda d: clause_score(d, requests), reverse=True)
             lead = [d for d in candidates if authority_key(d.metadata) in pins]
             candidates = (lead or candidates[:1]) + boosted + candidates

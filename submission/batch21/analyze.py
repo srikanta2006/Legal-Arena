@@ -1,5 +1,6 @@
 """Recompute paired scores without model or network access."""
 import csv
+import argparse
 import json
 from pathlib import Path
 from collections import defaultdict
@@ -7,6 +8,13 @@ from lock import check_files
 
 D = Path(__file__).resolve().parent
 P = D.parent
+archive = D
+parser = argparse.ArgumentParser()
+parser.add_argument("--batch211", action="store_true")
+parser.add_argument("--search-only", action="store_true")
+args = parser.parse_args()
+if args.batch211:
+    D = P/"batch211"
 
 
 def ledger(path):
@@ -28,7 +36,8 @@ check_files(P, extra["hashes"])
 plan = json.loads((P/"robustness-plan.json").read_bytes()) + extra["searches"]
 prior = {r["case"]+"-"+r["method"]: r["retrieved"].split("|")
          for r in csv.DictReader((P/"robustness.csv").read_text().splitlines())}
-prior.update({k:v["retrieved"] for k,v in ledger(D/"before-search.jsonl").items()})
+prior.update({k:v["retrieved"] for k,v in ledger(archive/"before-search.jsonl").items()})
+original = prior.copy()
 new = ledger(D/"after-search.jsonl")
 assert len(prior) == len(plan) == len(new) == 68
 controls = ledger(D/"after-controls.jsonl")
@@ -39,12 +48,16 @@ prior.update({r["case"]+"-"+r["method"]:r["retrieved"].split("|")
               for r in csv.DictReader((P/"retrieval-comparison.csv").read_text().splitlines())
               if r["method"]=="hybrid_with_hints"})
 assert list(new) == [r["case"]+"-"+r["method"] for r in plan]
+if args.batch211:
+    prior = {k:v["retrieved"] for task in ("search", "controls")
+             for k,v in ledger(archive/f"after-{task}.jsonl").items()}
+    assert prior.keys() == new.keys()
 groups = defaultdict(list)
 paired = []
 for r in plan:
     key = r["case"]+"-"+r["method"]
     expected = set(r["expected"])
-    wrong = r.get("distractor") or (prior[key][0] if r["method"]=="incorrect" else "")
+    wrong = r.get("distractor") or (original[key][0] if r["method"]=="incorrect" else "")
     paired.append(dict(id=key,split=r["split"],expected="|".join(sorted(expected)),
                        before="|".join(prior[key]),after="|".join(new[key]["retrieved"]),
                        lost="|".join(sorted(expected.intersection(prior[key])-set(new[key]["retrieved"]))),
@@ -63,8 +76,11 @@ for (split, method, stage), values in groups.items():
                         complete=full, wrong_first=first, wrong_present=present, expected_first=good))
 write("search-summary.csv",summary)
 write("paired-search.csv",paired)
+if args.search_only:
+    raise SystemExit(0)
 cases = json.loads((P/"citation-plan.json").read_bytes())["cases"] + extra["claims"]
-before = ledger(P/"citation-results.jsonl") | ledger(D/"before-claims.jsonl")
+before = (ledger(archive/"after-claims.jsonl") if args.batch211 else
+          ledger(P/"citation-results.jsonl") | ledger(D/"before-claims.jsonl"))
 after = ledger(D/"after-claims.jsonl")
 assert len(before) == len(after) == len(cases) == 120
 assert list(after) == [r["id"] for r in cases]
