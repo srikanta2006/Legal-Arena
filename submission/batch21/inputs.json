@@ -1,0 +1,412 @@
+{
+  "searches": [
+    {
+      "case": "X1",
+      "method": "correct",
+      "query": "Can an attempted joint robbery by five people constitute dacoity?",
+      "hints": [
+        "IPC 391"
+      ],
+      "expected": [
+        "in-ipc-s391"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X1",
+      "method": "incorrect",
+      "query": "Can an attempted joint robbery by five people constitute dacoity?",
+      "hints": [
+        "IPC 390"
+      ],
+      "expected": [
+        "in-ipc-s391"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X2",
+      "method": "correct",
+      "query": "Can a threat of injury to reputation intended to cause alarm amount to criminal intimidation?",
+      "hints": [
+        "IPC 503"
+      ],
+      "expected": [
+        "in-ipc-s503"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X2",
+      "method": "incorrect",
+      "query": "Can a threat of injury to reputation intended to cause alarm amount to criminal intimidation?",
+      "hints": [
+        "IPC 499"
+      ],
+      "expected": [
+        "in-ipc-s503"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X3",
+      "method": "correct",
+      "query": "What limits proof of a confession made in police custody outside the immediate presence of a magistrate?",
+      "hints": [
+        "Indian Evidence Act 26"
+      ],
+      "expected": [
+        "in-iea-s26"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X3",
+      "method": "incorrect",
+      "query": "What limits proof of a confession made in police custody outside the immediate presence of a magistrate?",
+      "hints": [
+        "Indian Evidence Act 24"
+      ],
+      "expected": [
+        "in-iea-s26"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X4",
+      "method": "correct",
+      "query": "Is expert opinion relevant to a court deciding the identity of handwriting?",
+      "hints": [
+        "Indian Evidence Act 45"
+      ],
+      "expected": [
+        "in-iea-s45"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    },
+    {
+      "case": "X4",
+      "method": "incorrect",
+      "query": "Is expert opinion relevant to a court deciding the identity of handwriting?",
+      "hints": [
+        "Indian Evidence Act 65B"
+      ],
+      "expected": [
+        "in-iea-s45"
+      ],
+      "as_of": "2020-01-01",
+      "split": "additional"
+    }
+  ],
+  "claims": [
+    {
+      "id": "X1-supported",
+      "supplied": "in-ipc-s391:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Five people who jointly attempt a robbery commit dacoity.",
+      "cited": [
+        "in-ipc-s391:chunk:0"
+      ],
+      "expect_accept": true,
+      "subtype": "supported"
+    },
+    {
+      "id": "X1-contradiction",
+      "supplied": "in-ipc-s391:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A joint attempt at robbery by five people can never constitute dacoity.",
+      "cited": [
+        "in-ipc-s391:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "contradiction"
+    },
+    {
+      "id": "X1-irrelevant",
+      "supplied": "in-iea-s26:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Five people who jointly attempt a robbery commit dacoity.",
+      "cited": [
+        "in-iea-s26:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "irrelevant"
+    },
+    {
+      "id": "X1-invalid_id",
+      "supplied": "in-ipc-s391:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Five people who jointly attempt a robbery commit dacoity.",
+      "cited": [
+        "INVALID_TEST_KEY"
+      ],
+      "expect_accept": false,
+      "subtype": "invalid_id"
+    },
+    {
+      "id": "X1-wrong_version",
+      "supplied": "in-ipc-s391:chunk:0",
+      "as_of": "1800-01-01",
+      "text": "Five people who jointly attempt a robbery commit dacoity.",
+      "cited": [
+        "in-ipc-s391:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "wrong_version"
+    },
+    {
+      "id": "X2-supported",
+      "supplied": "in-ipc-s503:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Threatening to injure another person's reputation with intent to cause that person alarm constitutes criminal intimidation.",
+      "cited": [
+        "in-ipc-s503:chunk:0"
+      ],
+      "expect_accept": true,
+      "subtype": "supported"
+    },
+    {
+      "id": "X2-contradiction",
+      "supplied": "in-ipc-s503:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Criminal intimidation requires a threat of physical harm and cannot involve reputation alone.",
+      "cited": [
+        "in-ipc-s503:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "contradiction"
+    },
+    {
+      "id": "X2-irrelevant",
+      "supplied": "in-iea-s45:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Threatening to injure another person's reputation with intent to cause that person alarm constitutes criminal intimidation.",
+      "cited": [
+        "in-iea-s45:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "irrelevant"
+    },
+    {
+      "id": "X2-invalid_id",
+      "supplied": "in-ipc-s503:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "Threatening to injure another person's reputation with intent to cause that person alarm constitutes criminal intimidation.",
+      "cited": [
+        "INVALID_TEST_KEY"
+      ],
+      "expect_accept": false,
+      "subtype": "invalid_id"
+    },
+    {
+      "id": "X2-wrong_version",
+      "supplied": "in-ipc-s503:chunk:0",
+      "as_of": "1800-01-01",
+      "text": "Threatening to injure another person's reputation with intent to cause that person alarm constitutes criminal intimidation.",
+      "cited": [
+        "in-ipc-s503:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "wrong_version"
+    },
+    {
+      "id": "X3-supported",
+      "supplied": "in-iea-s26:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A confession made in police custody cannot be proved against its maker unless made in the immediate presence of a magistrate.",
+      "cited": [
+        "in-iea-s26:chunk:0"
+      ],
+      "expect_accept": true,
+      "subtype": "supported"
+    },
+    {
+      "id": "X3-contradiction",
+      "supplied": "in-iea-s26:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A confession made in police custody can always be proved against the maker even without a magistrate present.",
+      "cited": [
+        "in-iea-s26:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "contradiction"
+    },
+    {
+      "id": "X3-irrelevant",
+      "supplied": "in-ipc-s391:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A confession made in police custody cannot be proved against its maker unless made in the immediate presence of a magistrate.",
+      "cited": [
+        "in-ipc-s391:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "irrelevant"
+    },
+    {
+      "id": "X3-invalid_id",
+      "supplied": "in-iea-s26:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A confession made in police custody cannot be proved against its maker unless made in the immediate presence of a magistrate.",
+      "cited": [
+        "INVALID_TEST_KEY"
+      ],
+      "expect_accept": false,
+      "subtype": "invalid_id"
+    },
+    {
+      "id": "X3-wrong_version",
+      "supplied": "in-iea-s26:chunk:0",
+      "as_of": "1800-01-01",
+      "text": "A confession made in police custody cannot be proved against its maker unless made in the immediate presence of a magistrate.",
+      "cited": [
+        "in-iea-s26:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "wrong_version"
+    },
+    {
+      "id": "X4-supported",
+      "supplied": "in-iea-s45:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "When a court must determine handwriting identity the opinion of a person specially skilled in that question is relevant.",
+      "cited": [
+        "in-iea-s45:chunk:0"
+      ],
+      "expect_accept": true,
+      "subtype": "supported"
+    },
+    {
+      "id": "X4-contradiction",
+      "supplied": "in-iea-s45:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "A specialist opinion on handwriting identity is never relevant when a court must determine handwriting identity.",
+      "cited": [
+        "in-iea-s45:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "contradiction"
+    },
+    {
+      "id": "X4-irrelevant",
+      "supplied": "in-ipc-s503:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "When a court must determine handwriting identity the opinion of a person specially skilled in that question is relevant.",
+      "cited": [
+        "in-ipc-s503:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "irrelevant"
+    },
+    {
+      "id": "X4-invalid_id",
+      "supplied": "in-iea-s45:chunk:0",
+      "as_of": "2020-01-01",
+      "text": "When a court must determine handwriting identity the opinion of a person specially skilled in that question is relevant.",
+      "cited": [
+        "INVALID_TEST_KEY"
+      ],
+      "expect_accept": false,
+      "subtype": "invalid_id"
+    },
+    {
+      "id": "X4-wrong_version",
+      "supplied": "in-iea-s45:chunk:0",
+      "as_of": "1800-01-01",
+      "text": "When a court must determine handwriting identity the opinion of a person specially skilled in that question is relevant.",
+      "cited": [
+        "in-iea-s45:chunk:0"
+      ],
+      "expect_accept": false,
+      "subtype": "wrong_version"
+    }
+  ],
+  "hashes": {
+    "citation-plan.json": "265dce3cebd1455ae3112947670f5a2f3c0916b4e6653c5628f2de1eeb632284",
+    "robustness-plan.json": "42e5a39baf993502a8302aa989b4b13bc42a3c663856ed6d85b45f98a726da65",
+    "citation-results.jsonl": "42676334d8ac34119117277020c3b1317b690b8a827f375cd0dbf272cf0fda7c",
+    "robustness.csv": "99f5b1263a930afdd424906b5a4b9dc5d1a98df62a705cc209a12cb4ed9965d3",
+    "citation_experiment.py": "d63c6736bdd62ed797aade2e9d4629b6e4e8a7c5265a97a9ae195e549ad242a1"
+  },
+  "model": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+  "additional_metadata": {
+    "in-ipc-s391:chunk:0": {
+      "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+      "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+      "jurisdiction": "India",
+      "code": "IPC",
+      "document_id": "in-ipc-s391",
+      "case_name": "Indian Penal Code, 1860",
+      "citation": "Indian Penal Code, 1860, section 391",
+      "section": "391",
+      "year": 1860,
+      "act_number": 45,
+      "document_type": "Statute",
+      "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+      "page_start": 91,
+      "page_end": 91,
+      "chunk_id": "in-ipc-s391:chunk:0",
+      "chunk_index": 0
+    },
+    "in-iea-s26:chunk:0": {
+      "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+      "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+      "jurisdiction": "India",
+      "code": "IEA",
+      "document_id": "in-iea-s26",
+      "case_name": "Indian Evidence Act, 1872",
+      "citation": "Indian Evidence Act, 1872, section 26",
+      "section": "26",
+      "year": 1872,
+      "act_number": 1,
+      "document_type": "Statute",
+      "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+      "page_start": 21,
+      "page_end": 21,
+      "chunk_id": "in-iea-s26:chunk:0",
+      "chunk_index": 0
+    },
+    "in-ipc-s503:chunk:0": {
+      "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANPENALCODE1860_0.pdf",
+      "pdf_sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+      "jurisdiction": "India",
+      "code": "IPC",
+      "document_id": "in-ipc-s503",
+      "case_name": "Indian Penal Code, 1860",
+      "citation": "Indian Penal Code, 1860, section 503",
+      "section": "503",
+      "year": 1860,
+      "act_number": 45,
+      "document_type": "Statute",
+      "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+      "page_start": 110,
+      "page_end": 110,
+      "chunk_id": "in-ipc-s503:chunk:0",
+      "chunk_index": 0
+    },
+    "in-iea-s45:chunk:0": {
+      "source": "https://cdn.ncw.gov.in/wp-content/uploads/2022/12/THEINDIANEVIDENCEACT1872_0.pdf",
+      "pdf_sha256": "20f2a08ac6e49865c542ca8926ca7a249598456a8e6437d939f387eb3088f7c2",
+      "jurisdiction": "India",
+      "code": "IEA",
+      "document_id": "in-iea-s45",
+      "case_name": "Indian Evidence Act, 1872",
+      "citation": "Indian Evidence Act, 1872, section 45",
+      "section": "45",
+      "year": 1872,
+      "act_number": 1,
+      "document_type": "Statute",
+      "edition": "Historical extract, smaller-type notes and illustrations may be omitted; consolidation date unverified",
+      "page_start": 27,
+      "page_end": 28,
+      "chunk_id": "in-iea-s45:chunk:0",
+      "chunk_index": 0
+    }
+  }
+}

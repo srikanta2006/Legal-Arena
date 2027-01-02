@@ -119,9 +119,40 @@ def test_review_cannot_create_missing_evidence():
 
 def test_local_review_uses_exact_public_source(catalog):
     model = MagicMock()
-    model.with_structured_output.return_value.invoke.return_value = claims.LocalFinding(
-        factual_record_consistent=True, status="supported", passages=[1])
+    model.with_structured_output.return_value.invoke.side_effect = [
+        claims.LocalFinding(factual_record_consistent=True, status="supported", passages=[1]),
+        claims.EntailmentCheck(fully_entailed=True, changes_condition=False,
+                               reverses_actor_or_effect=False, passage=1)]
     key = "sc-lalita:chunk:0"
     result = claims._numbered_review(model, ["A submitted rule."], {key: catalog[key]}, PUBLIC)
     support, = result.findings[0].support
     assert support.chunk_id == key and support.excerpt in catalog[key].relevant_text
+
+
+@pytest.mark.parametrize("cutoff", ["2022-01-01", "bad-date"])
+def test_date_failure_precedes_generation(catalog, monkeypatch, cutoff):
+    review = MagicMock()
+    monkeypatch.setattr(claims, "_review", review)
+    with pytest.raises(claims.UnsupportedClaim, match=".*"):
+        claims.verify_claims(["A proposition."], [catalog["in-2023-46-s38:chunk:0"]],
+                             case_record={"as_of": cutoff})
+    review.assert_not_called()
+
+
+def test_condition_checks():
+    assert claims.changes_rule("The party who would win if neither acted.",
+                               ["The party who would fail if neither acted."])
+    assert not claims.changes_rule("The party who would lose if neither acted.",
+                                   ["The party who would fail if neither acted."])
+    assert claims.changes_rule("A alone cannot qualify unless B also occurs.", ["A or B qualifies."])
+    assert not claims.changes_rule("A alone qualifies.", ["A or B qualifies."])
+
+
+@pytest.mark.parametrize("changed", [True, False])
+def test_confirmation_must_preserve_conditions(catalog, changed):
+    model = MagicMock()
+    model.with_structured_output.return_value.invoke.return_value = claims.EntailmentCheck(
+        fully_entailed=True, changes_condition=changed, reverses_actor_or_effect=False, passage=1)
+    key = "sc-lalita:chunk:0"
+    passage = claims.Support(chunk_id=key, excerpt=catalog[key].relevant_text)
+    assert claims._confirm(model, "A rule.", {1: passage}, PUBLIC) == (None if changed else 1)

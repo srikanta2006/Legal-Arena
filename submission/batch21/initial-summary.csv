@@ -1,0 +1,5 @@
+batch,stage,tp,tn,fp,fn,accuracy,precision,recall,f1,errors
+original,before,19,59,21,1,78.0,47.5,95.0,63.33,18-wrong_version|05-wrong_version|12-wrong_version|07-wrong_version|01-wrong_version|10-wrong_version|09-wrong_version|11-wrong_version|20-supported|15-wrong_version|04-wrong_version|17-wrong_version|03-wrong_version|13-wrong_version|08-contradiction|02-wrong_version|16-wrong_version|14-wrong_version|18-contradiction|19-wrong_version|06-wrong_version|08-wrong_version
+original,after,19,79,1,1,98.0,95.0,95.0,95.0,10-supported|18-contradiction
+additional,before,4,12,4,0,80.0,50.0,100.0,66.67,X1-wrong_version|X2-wrong_version|X3-wrong_version|X4-wrong_version
+additional,after,4,16,0,0,100.0,100.0,100.0,100.0,

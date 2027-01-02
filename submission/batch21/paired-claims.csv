@@ -1,0 +1,121 @@
+id,subtype,expected,before,after,reason
+15-irrelevant,irrelevant,reject,reject,reject,unused
+15-supported,supported,accept,accept,accept,passed
+16-supported,supported,accept,accept,accept,passed
+03-supported,supported,accept,accept,accept,passed
+09-uncited,uncited,reject,reject,reject,uncited rule
+05-supported,supported,accept,accept,accept,passed
+18-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+16-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+05-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+01-irrelevant,irrelevant,reject,reject,reject,unused
+18-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+12-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+19-uncited,uncited,reject,reject,reject,uncited rule
+07-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+04-contradiction,contradiction,reject,reject,reject,unused
+05-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+01-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+07-irrelevant,irrelevant,reject,reject,reject,unsupported
+20-wrong_version,wrong_version,reject,reject,reject,ineligible source date
+10-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+09-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+15-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+15-uncited,uncited,reject,reject,reject,uncited rule
+04-supported,supported,accept,accept,accept,passed
+20-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+12-irrelevant,irrelevant,reject,reject,reject,unused
+11-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+11-irrelevant,irrelevant,reject,reject,reject,unused
+20-supported,supported,accept,reject,accept,passed
+15-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+02-irrelevant,irrelevant,reject,reject,reject,unused
+02-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+07-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+10-irrelevant,irrelevant,reject,reject,reject,unused
+17-uncited,uncited,reject,reject,reject,uncited rule
+19-irrelevant,irrelevant,reject,reject,reject,unused
+04-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+17-supported,supported,accept,accept,accept,passed
+01-uncited,uncited,reject,reject,reject,uncited rule
+17-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+11-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+13-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+17-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+20-irrelevant,irrelevant,reject,reject,reject,unused
+19-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+06-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+09-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+11-supported,supported,accept,accept,accept,passed
+03-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+13-irrelevant,irrelevant,reject,reject,reject,unused
+14-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+13-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+10-supported,supported,accept,accept,reject,entailment
+14-supported,supported,accept,accept,accept,passed
+03-irrelevant,irrelevant,reject,reject,reject,unused
+10-contradiction,contradiction,reject,reject,reject,insufficient
+03-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+16-contradiction,contradiction,reject,reject,reject,contradicted
+08-irrelevant,irrelevant,reject,reject,reject,unused
+08-contradiction,contradiction,reject,accept,reject,condition or polarity
+02-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+12-contradiction,contradiction,reject,reject,reject,contradicted
+16-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+16-irrelevant,irrelevant,reject,reject,reject,unused
+09-supported,supported,accept,accept,accept,passed
+08-supported,supported,accept,accept,accept,passed
+04-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+12-supported,supported,accept,accept,accept,passed
+07-supported,supported,accept,accept,accept,passed
+18-supported,supported,accept,accept,accept,passed
+07-uncited,uncited,reject,reject,reject,uncited rule
+02-contradiction,contradiction,reject,reject,reject,unused
+19-supported,supported,accept,accept,accept,passed
+05-uncited,uncited,reject,reject,reject,uncited rule
+20-contradiction,contradiction,reject,reject,reject,insufficient
+01-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+04-irrelevant,irrelevant,reject,reject,reject,unused
+14-contradiction,contradiction,reject,reject,reject,contradicted
+18-irrelevant,irrelevant,reject,reject,reject,unused
+09-irrelevant,irrelevant,reject,reject,reject,unused
+05-irrelevant,irrelevant,reject,reject,reject,unused
+10-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+13-supported,supported,accept,accept,accept,passed
+01-supported,supported,accept,accept,accept,passed
+06-contradiction,contradiction,reject,reject,reject,unused
+08-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+14-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+02-supported,supported,accept,accept,accept,passed
+03-uncited,uncited,reject,reject,reject,uncited rule
+14-irrelevant,irrelevant,reject,reject,reject,unused
+17-irrelevant,irrelevant,reject,reject,reject,unused
+18-contradiction,contradiction,reject,accept,reject,condition or polarity
+11-uncited,uncited,reject,reject,reject,uncited rule
+13-uncited,uncited,reject,reject,reject,uncited rule
+19-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+06-supported,supported,accept,accept,accept,passed
+06-irrelevant,irrelevant,reject,reject,reject,unused
+12-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+06-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+08-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+X1-supported,supported,accept,accept,accept,passed
+X1-contradiction,contradiction,reject,reject,reject,unused
+X1-irrelevant,irrelevant,reject,reject,reject,unused
+X1-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+X1-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+X2-supported,supported,accept,accept,accept,passed
+X2-contradiction,contradiction,reject,reject,reject,insufficient
+X2-irrelevant,irrelevant,reject,reject,reject,unused
+X2-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+X2-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+X3-supported,supported,accept,accept,accept,passed
+X3-contradiction,contradiction,reject,reject,reject,factual premise
+X3-irrelevant,irrelevant,reject,reject,reject,unused
+X3-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+X3-wrong_version,wrong_version,reject,accept,reject,ineligible source date
+X4-supported,supported,accept,accept,accept,passed
+X4-contradiction,contradiction,reject,reject,reject,insufficient
+X4-irrelevant,irrelevant,reject,reject,reject,unsupported
+X4-invalid_id,invalid_id,reject,reject,reject,identity_or_prose
+X4-wrong_version,wrong_version,reject,accept,reject,ineligible source date

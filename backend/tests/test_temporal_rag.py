@@ -79,3 +79,18 @@ def test_distant_subsections_keep_citable_chunks(mock):
     docs = retrieve("material", applicable_laws=["IPC 42(3)", "IPC 42(7)"],
                     top_k=1, clause_context=True)
     assert {d.metadata["chunk_id"] for d in docs} == {"1", "2"}
+
+
+@patch("app.rag.retriever.get_vectorstore")
+def test_hint_cannot_replace_lead_or_inject_unranked_section(mock):
+    store = mock.return_value
+    store.similarity_search.return_value = []
+    store.get.return_value = {
+        "documents": ["theft theft", "theft", "unrelated"],
+        "metadatas": [dict(document_id=str(i), code="IPC", section=str(i), chunk_id=str(i))
+                      for i in (378, 379, 420)],
+    }
+    docs = retrieve("theft", applicable_laws=["IPC 379", "IPC 420"])
+    assert [d.metadata["section"] for d in docs] == ["378", "379"]
+    direct = retrieve("IPC 420", applicable_laws=["IPC 379"])
+    assert direct[0].metadata["section"] == "420"

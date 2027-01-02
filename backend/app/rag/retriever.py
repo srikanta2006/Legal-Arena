@@ -5,7 +5,7 @@ from typing import Any
 from langchain_core.documents import Document
 
 from app.rag.hybrid import fuse, lexical
-from app.rag.legislation import authority_key, clause_requests, clause_score, scope
+from app.rag.legislation import authority_key, clause_requests, clause_score, scope, references
 from app.rag.temporal import dated_filter
 from app.config import settings
 from app.rag.vectorstore import get_vectorstore
@@ -46,6 +46,12 @@ def _retrieve(query, filters, top_k, applicable_laws, hybrid, judgment_context, 
 
     store = _read(get_vectorstore)
     where, pins = scope(query, applicable_laws or [], filters) if hybrid else (filters, set())
+    hints = set()
+    # Clause expansion is an explicit lookup of the requested provisions.
+    # Otherwise keep the declared statute scope but rank by query first.
+    if hybrid and applicable_laws and not clause_context:
+        _, direct = scope(query, applicable_laws, filters, pin_supplied=False)
+        hints, pins = pins - direct, direct
     if strict_dates and not as_of:
         raise ValueError("Strict retrieval requires a decision date")
     if as_of:
@@ -61,6 +67,13 @@ def _retrieve(query, filters, top_k, applicable_laws, hybrid, judgment_context, 
         counts["sparse"] = len(sparse[:limit])
         requests = clause_requests([*(applicable_laws or []), query])
         candidates = fuse(candidates, sparse[:limit], documents, pins, requests)
+        if hints and candidates:
+            # Protect the independent lead. Boost only authorities actually
+            # found by dense or lexical search, preserving source metadata.
+            boosted = [d for d in candidates if authority_key(d.metadata) in hints]
+            boosted.sort(key=lambda d: clause_score(d, requests), reverse=True)
+            lead = [d for d in candidates if authority_key(d.metadata) in pins]
+            candidates = (lead or candidates[:1]) + boosted + candidates
     seen = set()
     results = []
     for doc in candidates:

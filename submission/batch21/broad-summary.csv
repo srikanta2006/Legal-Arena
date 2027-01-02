@@ -1,0 +1,17 @@
+split,method,stage,queries,hits,recall,precision,complete,wrong_first,wrong_present,expected_first
+development,dense_full,before,5,7,68.0,28.0,3,0,0,3
+development,dense_full,after,5,7,68.0,28.0,3,0,0,3
+development,hybrid_partial,before,5,9,78.0,36.0,3,0,0,4
+development,hybrid_partial,after,5,8,72.0,32.0,3,0,0,3
+development,hybrid_wrong,before,5,6,64.0,24.0,3,5,5,0
+development,hybrid_wrong,after,5,7,68.0,28.0,3,0,5,3
+holdout,dense_full,before,15,24,64.44,32.0,5,0,0,9
+holdout,dense_full,after,15,24,64.44,32.0,5,0,0,9
+holdout,hybrid_partial,before,15,27,71.67,36.0,5,0,0,15
+holdout,hybrid_partial,after,15,25,64.44,33.33,5,0,0,10
+holdout,hybrid_wrong,before,15,22,61.11,29.33,3,15,15,0
+holdout,hybrid_wrong,after,15,23,61.11,30.67,5,2,12,10
+additional,correct,before,4,4,100.0,20.0,4,0,0,4
+additional,correct,after,4,4,100.0,20.0,4,0,0,3
+additional,incorrect,before,4,4,100.0,20.0,4,4,4,0
+additional,incorrect,after,4,4,100.0,20.0,4,0,4,3

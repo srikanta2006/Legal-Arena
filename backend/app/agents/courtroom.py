@@ -16,6 +16,7 @@ from app.models.issues import Submission
 from app.graph.nodes import protect_argument
 from app.models.schemas import AgentOutput, StrategyMemory
 from app.rag.citations import CitationError, check_prose, evidence, verify_argument
+from app.rag.logic import changes_rule
 from app.rag.principles import bind, expanded_laws, topics
 from app.rag.hybrid import tokens
 from app.rag.legislation import references
@@ -70,6 +71,8 @@ def fact_index(number, facts):
 @obs.check("application")
 def audit(model, text, facts, question, rules):
     """No model-created law, mixed citations or invented facts in an application."""
+    if changes_rule(text, rules):
+        return False
     if re.search(r"\b(?:selected rule|recorded fact that|effect of this fact on)\b", text, re.I):
         return False
     if re.search(r"\b(?:unarmed|without arms|did not involve arms)\b", text, re.I) and not any(

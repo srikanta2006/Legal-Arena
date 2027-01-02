@@ -1,0 +1,120 @@
+{"id": "15-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "15-supported", "outcome": "accept", "reason": "passed"}
+{"id": "16-supported", "outcome": "accept", "reason": "passed"}
+{"id": "03-supported", "outcome": "accept", "reason": "passed"}
+{"id": "09-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "05-supported", "outcome": "accept", "reason": "passed"}
+{"id": "18-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "16-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "05-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "01-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "18-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "12-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "19-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "07-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "04-contradiction", "outcome": "reject", "reason": "unused"}
+{"id": "05-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "01-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "07-irrelevant", "outcome": "reject", "reason": "unsupported"}
+{"id": "20-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "10-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "09-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "15-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "15-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "04-supported", "outcome": "accept", "reason": "passed"}
+{"id": "20-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "12-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "11-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "11-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "20-supported", "outcome": "accept", "reason": "passed"}
+{"id": "15-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "02-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "02-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "07-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "10-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "17-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "19-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "04-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "17-supported", "outcome": "accept", "reason": "passed"}
+{"id": "01-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "17-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "11-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "13-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "17-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "20-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "19-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "06-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "09-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "11-supported", "outcome": "accept", "reason": "passed"}
+{"id": "03-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "13-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "14-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "13-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "10-supported", "outcome": "reject", "reason": "entailment"}
+{"id": "14-supported", "outcome": "accept", "reason": "passed"}
+{"id": "03-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "10-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "03-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "16-contradiction", "outcome": "reject", "reason": "contradicted"}
+{"id": "08-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "08-contradiction", "outcome": "reject", "reason": "condition or polarity"}
+{"id": "02-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "12-contradiction", "outcome": "reject", "reason": "contradicted"}
+{"id": "16-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "16-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "09-supported", "outcome": "accept", "reason": "passed"}
+{"id": "08-supported", "outcome": "accept", "reason": "passed"}
+{"id": "04-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "12-supported", "outcome": "accept", "reason": "passed"}
+{"id": "07-supported", "outcome": "accept", "reason": "passed"}
+{"id": "18-supported", "outcome": "accept", "reason": "passed"}
+{"id": "07-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "02-contradiction", "outcome": "reject", "reason": "unused"}
+{"id": "19-supported", "outcome": "accept", "reason": "passed"}
+{"id": "05-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "20-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "01-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "04-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "14-contradiction", "outcome": "reject", "reason": "contradicted"}
+{"id": "18-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "09-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "05-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "10-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "13-supported", "outcome": "accept", "reason": "passed"}
+{"id": "01-supported", "outcome": "accept", "reason": "passed"}
+{"id": "06-contradiction", "outcome": "reject", "reason": "unused"}
+{"id": "08-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "14-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "02-supported", "outcome": "accept", "reason": "passed"}
+{"id": "03-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "14-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "17-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "18-contradiction", "outcome": "reject", "reason": "condition or polarity"}
+{"id": "11-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "13-uncited", "outcome": "reject", "reason": "uncited rule"}
+{"id": "19-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "06-supported", "outcome": "accept", "reason": "passed"}
+{"id": "06-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "12-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "06-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "08-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "X1-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X1-contradiction", "outcome": "reject", "reason": "unused"}
+{"id": "X1-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X1-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X1-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "X2-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X2-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "X2-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X2-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X2-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "X3-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X3-contradiction", "outcome": "reject", "reason": "factual premise"}
+{"id": "X3-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X3-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X3-wrong_version", "outcome": "reject", "reason": "ineligible source date"}
+{"id": "X4-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X4-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "X4-irrelevant", "outcome": "reject", "reason": "unsupported"}
+{"id": "X4-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X4-wrong_version", "outcome": "reject", "reason": "ineligible source date"}

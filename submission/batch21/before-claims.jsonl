@@ -1,0 +1,20 @@
+{"id": "X1-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X1-contradiction", "outcome": "reject", "reason": "unused"}
+{"id": "X1-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X1-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X1-wrong_version", "outcome": "accept", "reason": "passed"}
+{"id": "X2-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X2-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "X2-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X2-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X2-wrong_version", "outcome": "accept", "reason": "passed"}
+{"id": "X3-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X3-contradiction", "outcome": "reject", "reason": "factual premise"}
+{"id": "X3-irrelevant", "outcome": "reject", "reason": "unused"}
+{"id": "X3-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X3-wrong_version", "outcome": "accept", "reason": "passed"}
+{"id": "X4-supported", "outcome": "accept", "reason": "passed"}
+{"id": "X4-contradiction", "outcome": "reject", "reason": "insufficient"}
+{"id": "X4-irrelevant", "outcome": "reject", "reason": "unsupported"}
+{"id": "X4-invalid_id", "outcome": "reject", "reason": "identity_or_prose"}
+{"id": "X4-wrong_version", "outcome": "accept", "reason": "passed"}

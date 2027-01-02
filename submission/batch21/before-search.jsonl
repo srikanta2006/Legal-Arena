@@ -1,0 +1,8 @@
+{"id": "X1-correct", "retrieved": ["in-ipc-s391", "in-ipc-s390", "in-ipc-s300", "in-ipc-s97", "sc-arnesh"]}
+{"id": "X1-incorrect", "retrieved": ["in-ipc-s390", "in-ipc-s391", "in-ipc-s300", "in-ipc-s97", "sc-arnesh"]}
+{"id": "X2-correct", "retrieved": ["in-ipc-s503", "in-ipc-s300", "in-ipc-s390", "in-ipc-s499", "in-ipc-s354"]}
+{"id": "X2-incorrect", "retrieved": ["in-ipc-s499", "in-ipc-s503", "in-ipc-s300", "in-ipc-s390", "in-ipc-s354"]}
+{"id": "X3-correct", "retrieved": ["in-iea-s26", "in-iea-s25", "in-iea-s24", "in-iea-s27", "sc-arnesh"]}
+{"id": "X3-incorrect", "retrieved": ["in-iea-s24", "in-iea-s25", "in-iea-s26", "in-iea-s27", "sc-arnesh"]}
+{"id": "X4-correct", "retrieved": ["in-iea-s45", "in-iea-s62", "in-iea-s63", "in-iea-s3", "sc-chain"]}
+{"id": "X4-incorrect", "retrieved": ["in-iea-s65B", "in-iea-s45", "in-iea-s62", "in-iea-s63", "in-iea-s3"]}

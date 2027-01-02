@@ -43,7 +43,7 @@ def references(text):
     return codes, sections
 
 
-def scope(query, laws, filters):
+def scope(query, laws, filters, *, pin_supplied=True):
     declared, pins = references("; ".join(laws))
     mentioned, refs = references(query)
     codes = declared or mentioned
@@ -54,7 +54,7 @@ def scope(query, laws, filters):
         return filters, set()
     allowed = {"$or": [{"code": {"$in": sorted(codes)}}, {"document_type": "Judgment"}]}
     where = {"$and": [filters, allowed]} if filters else allowed
-    return where, {pair for pair in pins | refs if pair[0] in codes}
+    return where, {pair for pair in (pins | refs if pin_supplied else refs) if pair[0] in codes}
 
 
 def clause_requests(laws):
