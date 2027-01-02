@@ -1,6 +1,6 @@
 # Phase 23 deployment evidence
 
-[Deployment guide](deployment.md) · [Sample preview](https://legal-arena-edu.vercel.app) · [Linux CI run](https://github.com/srikanta2006/Legal-Arena/actions/runs/52961557877)
+[Deployment guide](deployment.md) · [Production website](https://legal-arena-edu.vercel.app) · [Release checks](https://github.com/srikanta2006/Legal-Arena/actions/runs/52962009895)
 
 ## Scope
 
@@ -41,6 +41,13 @@ At this observed call count a fresh 60-attempt daily allowance fits approximatel
 - The first Docker probe encountered a connection reset during startup. A bounded retry fixed the probe. At revision 63b441e all three Linux jobs passed. Docker verified health, registration, ownership, deletion and readiness after restart.
 - A local production settings drill allowed the specified Vercel origin and rejected a different origin. The operator endpoint rejected unauthenticated access and accepted a temporary private credential. Six Moot sessions covering all side and level pairs were created, restored from a SQLite backup and deleted. No live AI submissions were used in that drill.
 
-## Release checks still required
+## Hosted verification
 
-Confirm hosted readiness and CORS, public browser streaming through the verdict, the contested fixture within quota, representative live Moot submissions, operator telemetry and rollback on the actual host. Record the tested release revision and resource observations before tagging.
+The tested code was revision 4d428d1 on deploy/phase-23. Render deployed the Docker Blueprint on Free. Vercel Hobby promoted deployment dpl_DwgGiSRTNAMhum6eMRASMLimGBUN with the API origin https://legal-arena-api.onrender.com and demo-only mode disabled.
+
+- The API returned readiness, accepted the exact production origin and denied an unrelated origin. Registration, owner reads, unauthorised denial and deletion passed. Private API docs and unauthorised monitoring returned 404. The public evaluation endpoint returned an empty list.
+- The simplified Lalita Kumari API probe streamed nine ordered advocate and judge events, a verdict and completion in 448.81 seconds. The protected status confirmed completion. The probe did not record a legal outcome.
+- Chrome submitted the contested watch exercise from the public site. The owner report showed three rounds, 26 calls, 39,608 tokens, six retrievals and an abstention at approximately 527 seconds. Chrome displayed the judgment, deciding issue and transcript. The fixture was deleted with HTTP 204. An abstention is not a decision for either side.
+- The Guided Prosecution session accepted a human factual submission. Expert mode denied a coaching request. Owner-scoped overview and timeline reads succeeded. Deleted sessions could no longer resume. The service enforced its shared start limit with HTTP 429 and Retry-After.
+
+The public host uses temporary storage. Use the previous sample deployment as the fallback. A disruptive production rollback, unrestricted operator dashboard and full six-way human trials were outside these release checks. Keep the operator token private and its global dashboard disabled unless needed.

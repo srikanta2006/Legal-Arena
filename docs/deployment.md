@@ -1,8 +1,8 @@
 # Deploying LegalArena for a review
 
-[Public preview](https://legal-arena-edu.vercel.app) · [Demonstration](demonstration.md) · [Security](security.md)
+[Live site](https://legal-arena-edu.vercel.app) · [API readiness](https://legal-arena-api.onrender.com/health/ready) · [Demonstration](demonstration.md) · [Security](security.md)
 
-The preview runs on Vercel Hobby. A page marked **Sample preview** uses the built-in fictional watch dispute. It can show the courtroom, record, sources and verdict offline from the model. It does not accept live case submissions. The browser needs internet access to load the site. Use fictional or anonymised exercises throughout.
+Production runs on Vercel Hobby with the Render Free API. Live mode uses Groq. Use only fictional or anonymised exercises. Allow time for a cold start and roughly 8-9 minutes for a three-round trial based on the first hosted observations. Capacity and latency vary. For a walkthrough without model calls, open the [sample courtroom](https://legal-arena-edu.vercel.app/#court) in a fresh tab. A build explicitly marked **Sample preview** disables live submissions.
 
 ## Deployment contract
 

@@ -1,6 +1,6 @@
 # LegalArena documentation
 
-[Public sample](https://legal-arena-edu.vercel.app) · [Deployment and recovery](deployment.md) · [Phase 23 verification](phase23-results.md)
+[Live application](https://legal-arena-edu.vercel.app) · [Deployment and recovery](deployment.md) · [Phase 23 verification](phase23-results.md)
 
 [Project home](../README.md) · [Roadmap](../MASTER_PLAN.md) · [Scope and limits](limitations.md)
 
