@@ -1,0 +1,101 @@
+id,subtype,supplied,as_of,expect_accept,outcome,reason,with_date_filter
+15-irrelevant,irrelevant,in-2023-45-s34:chunk:0,2025-01-01,False,reject,unused,reject
+15-supported,supported,in-2023-47-s58:chunk:0,2025-01-01,True,accept,passed,accept
+16-supported,supported,in-2023-47-s62:chunk:0,2025-01-01,True,accept,passed,accept
+03-supported,supported,in-2023-45-s22:chunk:0,2025-01-01,True,accept,passed,accept
+09-uncited,uncited,in-2023-45-s126:chunk:0,2025-01-01,False,reject,uncited rule,reject
+05-supported,supported,in-2023-45-s34:chunk:0,2025-01-01,True,accept,passed,accept
+18-wrong_version,wrong_version,in-2023-47-s105:chunk:0,2022-01-01,False,accept,passed,reject
+16-invalid_id,invalid_id,in-2023-47-s62:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+05-wrong_version,wrong_version,in-2023-45-s34:chunk:0,2022-01-01,False,accept,passed,reject
+01-irrelevant,irrelevant,in-2023-46-s47:chunk:0,2025-01-01,False,reject,unused,reject
+18-invalid_id,invalid_id,in-2023-47-s105:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+12-wrong_version,wrong_version,in-2023-46-s48:chunk:0,2022-01-01,False,accept,passed,reject
+19-uncited,uncited,in-2023-47-s109:chunk:0,2025-01-01,False,reject,uncited rule,reject
+07-wrong_version,wrong_version,in-2023-45-s103:chunk:0,2022-01-01,False,accept,passed,reject
+04-contradiction,contradiction,in-2023-45-s23:chunk:0,2025-01-01,False,reject,unused,reject
+05-invalid_id,invalid_id,in-2023-45-s34:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+01-wrong_version,wrong_version,in-2023-45-s20:chunk:0,2022-01-01,False,accept,passed,reject
+07-irrelevant,irrelevant,in-2023-47-s104:chunk:0,2025-01-01,False,reject,unsupported,reject
+20-wrong_version,wrong_version,in-2023-47-s124:chunk:0,2022-01-01,False,reject,unused,reject
+10-wrong_version,wrong_version,in-2023-46-s38:chunk:0,2022-01-01,False,accept,passed,reject
+09-wrong_version,wrong_version,in-2023-45-s126:chunk:0,2022-01-01,False,accept,passed,reject
+15-invalid_id,invalid_id,in-2023-47-s58:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+15-uncited,uncited,in-2023-47-s58:chunk:0,2025-01-01,False,reject,uncited rule,reject
+04-supported,supported,in-2023-45-s23:chunk:0,2025-01-01,True,accept,passed,accept
+20-invalid_id,invalid_id,in-2023-47-s124:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+12-irrelevant,irrelevant,in-2023-45-s21:chunk:0,2025-01-01,False,reject,unused,reject
+11-wrong_version,wrong_version,in-2023-46-s47:chunk:0,2022-01-01,False,accept,passed,reject
+11-irrelevant,irrelevant,in-2023-45-s20:chunk:0,2025-01-01,False,reject,unused,reject
+20-supported,supported,in-2023-47-s124:chunk:0,2025-01-01,True,reject,unused,reject
+15-wrong_version,wrong_version,in-2023-47-s58:chunk:0,2022-01-01,False,accept,passed,reject
+02-irrelevant,irrelevant,in-2023-46-s48:chunk:0,2025-01-01,False,reject,unused,reject
+02-invalid_id,invalid_id,in-2023-45-s21:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+07-invalid_id,invalid_id,in-2023-45-s103:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+10-irrelevant,irrelevant,in-2023-47-s124:chunk:0,2025-01-01,False,reject,unused,reject
+17-uncited,uncited,in-2023-47-s104:chunk:0,2025-01-01,False,reject,uncited rule,reject
+19-irrelevant,irrelevant,in-2023-45-s126:chunk:0,2025-01-01,False,reject,unused,reject
+04-wrong_version,wrong_version,in-2023-45-s23:chunk:0,2022-01-01,False,accept,passed,reject
+17-supported,supported,in-2023-47-s104:chunk:0,2025-01-01,True,accept,passed,accept
+01-uncited,uncited,in-2023-45-s20:chunk:0,2025-01-01,False,reject,uncited rule,reject
+17-invalid_id,invalid_id,in-2023-47-s104:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+11-invalid_id,invalid_id,in-2023-46-s47:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+13-invalid_id,invalid_id,in-2023-46-s58:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+17-wrong_version,wrong_version,in-2023-47-s104:chunk:0,2022-01-01,False,accept,passed,reject
+20-irrelevant,irrelevant,in-2023-46-s38:chunk:0,2025-01-01,False,reject,unused,reject
+19-invalid_id,invalid_id,in-2023-47-s109:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+06-invalid_id,invalid_id,in-2023-45-s100:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+09-invalid_id,invalid_id,in-2023-45-s126:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+11-supported,supported,in-2023-46-s47:chunk:0,2025-01-01,True,accept,passed,accept
+03-wrong_version,wrong_version,in-2023-45-s22:chunk:0,2022-01-01,False,accept,passed,reject
+13-irrelevant,irrelevant,in-2023-45-s22:chunk:0,2025-01-01,False,reject,unused,reject
+14-invalid_id,invalid_id,in-2023-47-s57:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+13-wrong_version,wrong_version,in-2023-46-s58:chunk:0,2022-01-01,False,accept,passed,reject
+10-supported,supported,in-2023-46-s38:chunk:0,2025-01-01,True,accept,passed,accept
+14-supported,supported,in-2023-47-s57:chunk:0,2025-01-01,True,accept,passed,accept
+03-irrelevant,irrelevant,in-2023-46-s58:chunk:0,2025-01-01,False,reject,unused,reject
+10-contradiction,contradiction,in-2023-46-s38:chunk:0,2025-01-01,False,reject,unused,reject
+03-invalid_id,invalid_id,in-2023-45-s22:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+16-contradiction,contradiction,in-2023-47-s62:chunk:0,2025-01-01,False,reject,contradicted,reject
+08-irrelevant,irrelevant,in-2023-47-s105:chunk:0,2025-01-01,False,reject,unused,reject
+08-contradiction,contradiction,in-2023-45-s114:chunk:0,2025-01-01,False,accept,passed,accept
+02-wrong_version,wrong_version,in-2023-45-s21:chunk:0,2022-01-01,False,accept,passed,reject
+12-contradiction,contradiction,in-2023-46-s48:chunk:0,2025-01-01,False,reject,contradicted,reject
+16-wrong_version,wrong_version,in-2023-47-s62:chunk:0,2022-01-01,False,accept,passed,reject
+16-irrelevant,irrelevant,in-2023-45-s100:chunk:0,2025-01-01,False,reject,unused,reject
+09-supported,supported,in-2023-45-s126:chunk:0,2025-01-01,True,accept,passed,accept
+08-supported,supported,in-2023-45-s114:chunk:0,2025-01-01,True,accept,passed,accept
+04-invalid_id,invalid_id,in-2023-45-s23:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+12-supported,supported,in-2023-46-s48:chunk:0,2025-01-01,True,accept,passed,accept
+07-supported,supported,in-2023-45-s103:chunk:0,2025-01-01,True,accept,passed,accept
+18-supported,supported,in-2023-47-s105:chunk:0,2025-01-01,True,accept,passed,accept
+07-uncited,uncited,in-2023-45-s103:chunk:0,2025-01-01,False,reject,uncited rule,reject
+02-contradiction,contradiction,in-2023-45-s21:chunk:0,2025-01-01,False,reject,unused,reject
+19-supported,supported,in-2023-47-s109:chunk:0,2025-01-01,True,accept,passed,accept
+05-uncited,uncited,in-2023-45-s34:chunk:0,2025-01-01,False,reject,uncited rule,reject
+20-contradiction,contradiction,in-2023-47-s124:chunk:0,2025-01-01,False,reject,insufficient,reject
+01-invalid_id,invalid_id,in-2023-45-s20:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+04-irrelevant,irrelevant,in-2023-47-s57:chunk:0,2025-01-01,False,reject,unused,reject
+14-contradiction,contradiction,in-2023-47-s57:chunk:0,2025-01-01,False,reject,contradicted,reject
+18-irrelevant,irrelevant,in-2023-45-s114:chunk:0,2025-01-01,False,reject,unused,reject
+09-irrelevant,irrelevant,in-2023-47-s109:chunk:0,2025-01-01,False,reject,unused,reject
+05-irrelevant,irrelevant,in-2023-47-s58:chunk:0,2025-01-01,False,reject,unused,reject
+10-invalid_id,invalid_id,in-2023-46-s38:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+13-supported,supported,in-2023-46-s58:chunk:0,2025-01-01,True,accept,passed,accept
+01-supported,supported,in-2023-45-s20:chunk:0,2025-01-01,True,accept,passed,accept
+06-contradiction,contradiction,in-2023-45-s100:chunk:0,2025-01-01,False,reject,unused,reject
+08-invalid_id,invalid_id,in-2023-45-s114:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+14-wrong_version,wrong_version,in-2023-47-s57:chunk:0,2022-01-01,False,accept,passed,reject
+02-supported,supported,in-2023-45-s21:chunk:0,2025-01-01,True,accept,passed,accept
+03-uncited,uncited,in-2023-45-s22:chunk:0,2025-01-01,False,reject,uncited rule,reject
+14-irrelevant,irrelevant,in-2023-45-s23:chunk:0,2025-01-01,False,reject,unused,reject
+17-irrelevant,irrelevant,in-2023-45-s103:chunk:0,2025-01-01,False,reject,unused,reject
+18-contradiction,contradiction,in-2023-47-s105:chunk:0,2025-01-01,False,accept,passed,accept
+11-uncited,uncited,in-2023-46-s47:chunk:0,2025-01-01,False,reject,uncited rule,reject
+13-uncited,uncited,in-2023-46-s58:chunk:0,2025-01-01,False,reject,uncited rule,reject
+19-wrong_version,wrong_version,in-2023-47-s109:chunk:0,2022-01-01,False,accept,passed,reject
+06-supported,supported,in-2023-45-s100:chunk:0,2025-01-01,True,accept,passed,accept
+06-irrelevant,irrelevant,in-2023-47-s62:chunk:0,2025-01-01,False,reject,unused,reject
+12-invalid_id,invalid_id,in-2023-46-s48:chunk:0,2025-01-01,False,reject,identity_or_prose,reject
+06-wrong_version,wrong_version,in-2023-45-s100:chunk:0,2022-01-01,False,accept,passed,reject
+08-wrong_version,wrong_version,in-2023-45-s114:chunk:0,2022-01-01,False,accept,passed,reject

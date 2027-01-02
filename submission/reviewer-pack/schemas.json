@@ -1,0 +1,233 @@
+{
+  "argument": {
+    "$defs": {
+      "Pair": {
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "minimum": 1,
+            "title": "Slot",
+            "type": "integer"
+          },
+          "claim": {
+            "minLength": 1,
+            "title": "Claim",
+            "type": "string"
+          },
+          "support": {
+            "enum": [
+              "supported",
+              "misapplied",
+              "uncertain"
+            ],
+            "title": "Support",
+            "type": "string"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "version": {
+            "enum": [
+              "applicable",
+              "wrong",
+              "unknown"
+            ],
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slot",
+          "claim",
+          "support",
+          "excerpt",
+          "version"
+        ],
+        "title": "Pair",
+        "type": "object"
+      },
+      "Rubric": {
+        "additionalProperties": false,
+        "properties": {
+          "issue": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Issue",
+            "type": "integer"
+          },
+          "rule_support": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Rule Support",
+            "type": "integer"
+          },
+          "application": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Application",
+            "type": "integer"
+          },
+          "engagement": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Engagement",
+            "type": "integer"
+          },
+          "conclusion": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Conclusion",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issue",
+          "rule_support",
+          "application",
+          "engagement",
+          "conclusion"
+        ],
+        "title": "Rubric",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "pairs": {
+        "items": {
+          "$ref": "#/$defs/Pair"
+        },
+        "title": "Pairs",
+        "type": "array"
+      },
+      "uncited": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Uncited",
+        "type": "array"
+      },
+      "rubric": {
+        "$ref": "#/$defs/Rubric"
+      }
+    },
+    "required": [
+      "pairs",
+      "uncited",
+      "rubric"
+    ],
+    "title": "ArgumentReview",
+    "type": "object"
+  },
+  "answer": {
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "enum": [
+          "yes",
+          "no",
+          "ambiguous"
+        ],
+        "title": "Answer",
+        "type": "string"
+      }
+    },
+    "required": [
+      "answer"
+    ],
+    "title": "Finding",
+    "type": "object"
+  },
+  "merits": {
+    "$defs": {
+      "Pair": {
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "minimum": 1,
+            "title": "Slot",
+            "type": "integer"
+          },
+          "claim": {
+            "minLength": 1,
+            "title": "Claim",
+            "type": "string"
+          },
+          "support": {
+            "enum": [
+              "supported",
+              "misapplied",
+              "uncertain"
+            ],
+            "title": "Support",
+            "type": "string"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "version": {
+            "enum": [
+              "applicable",
+              "wrong",
+              "unknown"
+            ],
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slot",
+          "claim",
+          "support",
+          "excerpt",
+          "version"
+        ],
+        "title": "Pair",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "pairs": {
+        "items": {
+          "$ref": "#/$defs/Pair"
+        },
+        "title": "Pairs",
+        "type": "array"
+      },
+      "uncited": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Uncited",
+        "type": "array"
+      },
+      "points": {
+        "items": {
+          "type": "boolean"
+        },
+        "title": "Points",
+        "type": "array"
+      },
+      "critical_error": {
+        "title": "Critical Error",
+        "type": "boolean"
+      },
+      "contradictory_order": {
+        "title": "Contradictory Order",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "pairs",
+      "uncited",
+      "points",
+      "critical_error",
+      "contradictory_order"
+    ],
+    "title": "Merits",
+    "type": "object"
+  }
+}

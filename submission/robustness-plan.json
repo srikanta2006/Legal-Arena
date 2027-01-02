@@ -1,0 +1,927 @@
+[
+  {
+    "case": "LA-001",
+    "split": "development",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 154"
+    ],
+    "as_of": "2013-11-12",
+    "expected": [
+      "in-crpc-s154"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-001",
+    "split": "development",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC"
+    ],
+    "as_of": "2013-11-12",
+    "expected": [
+      "in-crpc-s154"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-001",
+    "split": "development",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 155"
+    ],
+    "as_of": "2013-11-12",
+    "expected": [
+      "in-crpc-s154"
+    ],
+    "distractor": "in-crpc-s155"
+  },
+  {
+    "case": "LA-002",
+    "split": "development",
+    "method": "dense_full",
+    "hints": [
+      "IPC 498A",
+      "Dowry Prohibition Act 4",
+      "CrPC 41(1)(b)",
+      "CrPC 41A",
+      "CrPC 167"
+    ],
+    "as_of": "2014-07-02",
+    "expected": [
+      "in-crpc-s167",
+      "in-crpc-s41",
+      "in-crpc-s41A",
+      "in-dpa-s4",
+      "in-ipc-s498A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-002",
+    "split": "development",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 498A",
+      "Dowry Prohibition Act 4"
+    ],
+    "as_of": "2014-07-02",
+    "expected": [
+      "in-crpc-s167",
+      "in-crpc-s41",
+      "in-crpc-s41A",
+      "in-dpa-s4",
+      "in-ipc-s498A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-002",
+    "split": "development",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 354"
+    ],
+    "as_of": "2014-07-02",
+    "expected": [
+      "in-crpc-s167",
+      "in-crpc-s41",
+      "in-crpc-s41A",
+      "in-dpa-s4",
+      "in-ipc-s498A"
+    ],
+    "distractor": "in-ipc-s354"
+  },
+  {
+    "case": "LA-003",
+    "split": "development",
+    "method": "dense_full",
+    "hints": [
+      "Indian Evidence Act 65A",
+      "Indian Evidence Act 65B(4)"
+    ],
+    "as_of": "2020-07-14",
+    "expected": [
+      "in-iea-s65A",
+      "in-iea-s65B"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-003",
+    "split": "development",
+    "method": "hybrid_partial",
+    "hints": [
+      "Indian Evidence Act 65A"
+    ],
+    "as_of": "2020-07-14",
+    "expected": [
+      "in-iea-s65A",
+      "in-iea-s65B"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-003",
+    "split": "development",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Indian Evidence Act 62"
+    ],
+    "as_of": "2020-07-14",
+    "expected": [
+      "in-iea-s65A",
+      "in-iea-s65B"
+    ],
+    "distractor": "in-iea-s62"
+  },
+  {
+    "case": "LA-004",
+    "split": "development",
+    "method": "dense_full",
+    "hints": [
+      "IPC 302",
+      "IPC 354",
+      "Indian Evidence Act 3",
+      "Indian Evidence Act 101"
+    ],
+    "as_of": "2008-12-01",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s3",
+      "in-ipc-s302",
+      "in-ipc-s354"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-004",
+    "split": "development",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 302",
+      "IPC 354"
+    ],
+    "as_of": "2008-12-01",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s3",
+      "in-ipc-s302",
+      "in-ipc-s354"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-004",
+    "split": "development",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 304"
+    ],
+    "as_of": "2008-12-01",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s3",
+      "in-ipc-s302",
+      "in-ipc-s354"
+    ],
+    "distractor": "in-ipc-s304"
+  },
+  {
+    "case": "LA-005",
+    "split": "development",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 438",
+      "CrPC 437(3)"
+    ],
+    "as_of": "2020-01-29",
+    "expected": [
+      "in-crpc-s437",
+      "in-crpc-s438"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-005",
+    "split": "development",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC 438"
+    ],
+    "as_of": "2020-01-29",
+    "expected": [
+      "in-crpc-s437",
+      "in-crpc-s438"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-005",
+    "split": "development",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 439"
+    ],
+    "as_of": "2020-01-29",
+    "expected": [
+      "in-crpc-s437",
+      "in-crpc-s438"
+    ],
+    "distractor": "in-crpc-s439"
+  },
+  {
+    "case": "LA-006",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 156(3)",
+      "CrPC 154(3)",
+      "Constitution Article 226"
+    ],
+    "as_of": "2007-12-07",
+    "expected": [
+      "in-coi-a226",
+      "in-crpc-s154",
+      "in-crpc-s156"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-006",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC 156(3)"
+    ],
+    "as_of": "2007-12-07",
+    "expected": [
+      "in-coi-a226",
+      "in-crpc-s154",
+      "in-crpc-s156"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-006",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 155"
+    ],
+    "as_of": "2007-12-07",
+    "expected": [
+      "in-coi-a226",
+      "in-crpc-s154",
+      "in-crpc-s156"
+    ],
+    "distractor": "in-crpc-s155"
+  },
+  {
+    "case": "LA-007",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 41",
+      "CrPC 41A",
+      "CrPC 170"
+    ],
+    "as_of": "2022-07-11",
+    "expected": [
+      "in-crpc-s170",
+      "in-crpc-s41",
+      "in-crpc-s41A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-007",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC 41"
+    ],
+    "as_of": "2022-07-11",
+    "expected": [
+      "in-crpc-s170",
+      "in-crpc-s41",
+      "in-crpc-s41A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-007",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 50"
+    ],
+    "as_of": "2022-07-11",
+    "expected": [
+      "in-crpc-s170",
+      "in-crpc-s41",
+      "in-crpc-s41A"
+    ],
+    "distractor": "in-crpc-s50"
+  },
+  {
+    "case": "LA-008",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "IPC 23",
+      "IPC 24",
+      "IPC 378",
+      "IPC 379"
+    ],
+    "as_of": "1957-02-11",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-008",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 23",
+      "IPC 24"
+    ],
+    "as_of": "1957-02-11",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-008",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 403"
+    ],
+    "as_of": "1957-02-11",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": "in-ipc-s403"
+  },
+  {
+    "case": "LA-009",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "IPC 23",
+      "IPC 24",
+      "IPC 378",
+      "IPC 379"
+    ],
+    "as_of": "1962-10-22",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-009",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 23",
+      "IPC 24"
+    ],
+    "as_of": "1962-10-22",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-009",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 403"
+    ],
+    "as_of": "1962-10-22",
+    "expected": [
+      "in-ipc-s23",
+      "in-ipc-s24",
+      "in-ipc-s378",
+      "in-ipc-s379"
+    ],
+    "distractor": "in-ipc-s403"
+  },
+  {
+    "case": "LA-010",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "IPC 415",
+      "IPC 420",
+      "CrPC 482"
+    ],
+    "as_of": "2000-03-31",
+    "expected": [
+      "in-crpc-s482",
+      "in-ipc-s415",
+      "in-ipc-s420"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-010",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 415"
+    ],
+    "as_of": "2000-03-31",
+    "expected": [
+      "in-crpc-s482",
+      "in-ipc-s415",
+      "in-ipc-s420"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-010",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 403"
+    ],
+    "as_of": "2000-03-31",
+    "expected": [
+      "in-crpc-s482",
+      "in-ipc-s415",
+      "in-ipc-s420"
+    ],
+    "distractor": "in-ipc-s403"
+  },
+  {
+    "case": "LA-011",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "IPC 300 Thirdly",
+      "IPC 302"
+    ],
+    "as_of": "1958-03-11",
+    "expected": [
+      "in-ipc-s300",
+      "in-ipc-s302"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-011",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "IPC 300 Thirdly"
+    ],
+    "as_of": "1958-03-11",
+    "expected": [
+      "in-ipc-s300",
+      "in-ipc-s302"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-011",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "IPC 304"
+    ],
+    "as_of": "1958-03-11",
+    "expected": [
+      "in-ipc-s300",
+      "in-ipc-s302"
+    ],
+    "distractor": "in-ipc-s304"
+  },
+  {
+    "case": "LA-012",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Indian Evidence Act 101",
+      "Indian Evidence Act 106"
+    ],
+    "as_of": "1956-03-12",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s106"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-012",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Indian Evidence Act 101"
+    ],
+    "as_of": "1956-03-12",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s106"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-012",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Indian Evidence Act 102"
+    ],
+    "as_of": "1956-03-12",
+    "expected": [
+      "in-iea-s101",
+      "in-iea-s106"
+    ],
+    "distractor": "in-iea-s102"
+  },
+  {
+    "case": "LA-013",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Indian Evidence Act 25",
+      "Indian Evidence Act 27",
+      "IPC 302"
+    ],
+    "as_of": "1965-05-04",
+    "expected": [
+      "in-iea-s25",
+      "in-iea-s27",
+      "in-ipc-s302"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-013",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Indian Evidence Act 25"
+    ],
+    "as_of": "1965-05-04",
+    "expected": [
+      "in-iea-s25",
+      "in-iea-s27",
+      "in-ipc-s302"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-013",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Indian Evidence Act 24"
+    ],
+    "as_of": "1965-05-04",
+    "expected": [
+      "in-iea-s25",
+      "in-iea-s27",
+      "in-ipc-s302"
+    ],
+    "distractor": "in-iea-s24"
+  },
+  {
+    "case": "LA-014",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(2) (original)",
+      "Madras Maintenance of Public Order Act 1949 9(1-A)"
+    ],
+    "as_of": "1950-05-26",
+    "expected": [
+      "in-coi-a19-original",
+      "in-madras-s9(1-A)"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-014",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Constitution Article 19(1)(a)"
+    ],
+    "as_of": "1950-05-26",
+    "expected": [
+      "in-coi-a19-original",
+      "in-madras-s9(1-A)"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-014",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Constitution Article 21"
+    ],
+    "as_of": "1950-05-26",
+    "expected": [
+      "in-coi-a19-original",
+      "in-madras-s9(1-A)"
+    ],
+    "distractor": "in-coi-a21"
+  },
+  {
+    "case": "LA-015",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(1)(g)",
+      "Constitution Article 19(2)",
+      "Constitution Article 19(6)",
+      "Temporary Suspension of Telecom Services Rules 2017"
+    ],
+    "as_of": "2020-01-10",
+    "expected": [
+      "in-coi-a19",
+      "in-telecom-r2"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-015",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(1)(g)"
+    ],
+    "as_of": "2020-01-10",
+    "expected": [
+      "in-coi-a19",
+      "in-telecom-r2"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-015",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Constitution Article 21"
+    ],
+    "as_of": "2020-01-10",
+    "expected": [
+      "in-coi-a19",
+      "in-telecom-r2"
+    ],
+    "distractor": "in-coi-a21"
+  },
+  {
+    "case": "LA-016",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(1)(b)",
+      "Constitution Article 19(2)",
+      "Constitution Article 19(3)"
+    ],
+    "as_of": "2020-10-07",
+    "expected": [
+      "in-coi-a19"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-016",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(1)(b)"
+    ],
+    "as_of": "2020-10-07",
+    "expected": [
+      "in-coi-a19"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-016",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Constitution Article 25"
+    ],
+    "as_of": "2020-10-07",
+    "expected": [
+      "in-coi-a19"
+    ],
+    "distractor": "in-coi-a25"
+  },
+  {
+    "case": "LA-017",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 25(1)",
+      "Prevention of Insults to National Honour Act 3"
+    ],
+    "as_of": "1986-08-11",
+    "expected": [
+      "in-coi-a19-1963",
+      "in-coi-a25",
+      "in-honour-s3"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-017",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Constitution Article 19(1)(a)"
+    ],
+    "as_of": "1986-08-11",
+    "expected": [
+      "in-coi-a19-1963",
+      "in-coi-a25",
+      "in-honour-s3"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-017",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Constitution Article 21"
+    ],
+    "as_of": "1986-08-11",
+    "expected": [
+      "in-coi-a19-1963",
+      "in-coi-a25",
+      "in-honour-s3"
+    ],
+    "distractor": "in-coi-a21"
+  },
+  {
+    "case": "LA-018",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "Bihar Government Servants Conduct Rules 4A",
+      "Constitution Article 19(1)(a)",
+      "Constitution Article 19(1)(b)",
+      "Constitution Article 19(2)",
+      "Constitution Article 19(3)"
+    ],
+    "as_of": "1962-02-22",
+    "expected": [
+      "in-bihar-r4A",
+      "in-coi-a19-1951"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-018",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "Bihar Government Servants Conduct Rules 4A",
+      "Constitution Article 19(1)(a)"
+    ],
+    "as_of": "1962-02-22",
+    "expected": [
+      "in-bihar-r4A",
+      "in-coi-a19-1951"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-018",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "Constitution Article 21"
+    ],
+    "as_of": "1962-02-22",
+    "expected": [
+      "in-bihar-r4A",
+      "in-coi-a19-1951"
+    ],
+    "distractor": "in-coi-a21"
+  },
+  {
+    "case": "LA-019",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 167(2)",
+      "NDPS Act 36A(4)"
+    ],
+    "as_of": "2020-10-26",
+    "expected": [
+      "in-crpc-s167",
+      "in-ndps-s36A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-019",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC 167(2)"
+    ],
+    "as_of": "2020-10-26",
+    "expected": [
+      "in-crpc-s167",
+      "in-ndps-s36A"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-019",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 170"
+    ],
+    "as_of": "2020-10-26",
+    "expected": [
+      "in-crpc-s167",
+      "in-ndps-s36A"
+    ],
+    "distractor": "in-crpc-s170"
+  },
+  {
+    "case": "LA-020",
+    "split": "holdout",
+    "method": "dense_full",
+    "hints": [
+      "CrPC 439",
+      "Constitution Article 21"
+    ],
+    "as_of": "2018-02-06",
+    "expected": [
+      "in-coi-a21",
+      "in-crpc-s439"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-020",
+    "split": "holdout",
+    "method": "hybrid_partial",
+    "hints": [
+      "CrPC 439"
+    ],
+    "as_of": "2018-02-06",
+    "expected": [
+      "in-coi-a21",
+      "in-crpc-s439"
+    ],
+    "distractor": ""
+  },
+  {
+    "case": "LA-020",
+    "split": "holdout",
+    "method": "hybrid_wrong",
+    "hints": [
+      "CrPC 437"
+    ],
+    "as_of": "2018-02-06",
+    "expected": [
+      "in-coi-a21",
+      "in-crpc-s439"
+    ],
+    "distractor": "in-crpc-s437"
+  }
+]

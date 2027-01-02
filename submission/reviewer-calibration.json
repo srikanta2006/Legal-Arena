@@ -1,0 +1,26 @@
+{
+  "assigned": 12,
+  "passed": 9,
+  "eligible": false,
+  "failed": [
+    "cd3a580a551b3978c745a9a682bb18f5227028277e3ec83283f38aa699a2b569",
+    "fb9e9a749cffec0eb19761c30989351afb0ee6ae78111341086fcaf35aad9148",
+    "2ff87da5d444c001868757b96fa6a9d869d6fb5491bbe5773361cb1a9131f66e"
+  ],
+  "counts": {
+    "answer_assigned": 8,
+    "answer_passed": 8,
+    "argument_assigned": 2,
+    "argument_passed": 1,
+    "merits_assigned": 2,
+    "missing_or_invalid": 1
+  },
+  "expected_vs_observed": {
+    "yes/yes": 3,
+    "no/no": 3,
+    "ambiguous/ambiguous": 2
+  },
+  "reviewer": "llama3:latest",
+  "revision": "38820144b90726cf4a5f86d4676dc64df5196caf894d40e85f0e155c9068505d",
+  "grades_sha256": "3fd0016344de6506a028f7d8009699c1f211d4f3460f3688e96de61d4585bf23"
+}

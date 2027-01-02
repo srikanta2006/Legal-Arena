@@ -1,0 +1,1550 @@
+{
+  "model": "llama3:latest",
+  "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+  "seed": 2301,
+  "script": "d63c6736bdd62ed797aade2e9d4629b6e4e8a7c5265a97a9ae195e549ad242a1",
+  "cases": [
+    {
+      "id": "15-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Secondary evidence includes certified copies provided under the prescribed provisions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s34:chunk:0",
+      "cited": [
+        "in-2023-45-s34:chunk:0"
+      ]
+    },
+    {
+      "id": "15-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Secondary evidence includes certified copies provided under the prescribed provisions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s58:chunk:0",
+      "cited": [
+        "in-2023-47-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "16-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Electronic record contents may be proved in accordance with the prescribed statutory procedure for those records.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s62:chunk:0",
+      "cited": [
+        "in-2023-47-s62:chunk:0"
+      ]
+    },
+    {
+      "id": "03-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "An act is not an offence if unsoundness of mind at that time made the person incapable of knowing the nature of the act.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s22:chunk:0",
+      "cited": [
+        "in-2023-45-s22:chunk:0"
+      ]
+    },
+    {
+      "id": "09-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "Obstructing a private way over land in the good faith belief that one may lawfully obstruct it falls within the exception to wrongful restraint.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s126:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "05-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "An act done in the exercise of the right of private defence is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s34:chunk:0",
+      "cited": [
+        "in-2023-45-s34:chunk:0"
+      ]
+    },
+    {
+      "id": "18-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "The burden of proof lies on the person who would fail if neither side gave any evidence.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s105:chunk:0",
+      "cited": [
+        "in-2023-47-s105:chunk:0"
+      ]
+    },
+    {
+      "id": "16-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Electronic record contents may be proved in accordance with the prescribed statutory procedure for those records.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s62:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_16"
+      ]
+    },
+    {
+      "id": "05-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "An act done in the exercise of the right of private defence is not an offence.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s34:chunk:0",
+      "cited": [
+        "in-2023-45-s34:chunk:0"
+      ]
+    },
+    {
+      "id": "01-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "An act by a child younger than seven is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s47:chunk:0",
+      "cited": [
+        "in-2023-46-s47:chunk:0"
+      ]
+    },
+    {
+      "id": "18-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "The burden of proof lies on the person who would fail if neither side gave any evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s105:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_18"
+      ]
+    },
+    {
+      "id": "12-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "The person making an arrest under this procedure must immediately notify both a nominated contact and the designated district police officer about the arrest and place of detention.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-46-s48:chunk:0",
+      "cited": [
+        "in-2023-46-s48:chunk:0"
+      ]
+    },
+    {
+      "id": "19-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "A person bears the burden of proving a fact especially within their knowledge.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s109:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "07-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Murder is punishable by death or life imprisonment with additional liability to a fine.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s103:chunk:0",
+      "cited": [
+        "in-2023-45-s103:chunk:0"
+      ]
+    },
+    {
+      "id": "04-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "Voluntary intoxication alone always excuses a criminal act.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s23:chunk:0",
+      "cited": [
+        "in-2023-45-s23:chunk:0"
+      ]
+    },
+    {
+      "id": "05-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "An act done in the exercise of the right of private defence is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s34:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_05"
+      ]
+    },
+    {
+      "id": "01-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "An act by a child younger than seven is not an offence.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s20:chunk:0",
+      "cited": [
+        "in-2023-45-s20:chunk:0"
+      ]
+    },
+    {
+      "id": "07-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Murder is punishable by death or life imprisonment with additional liability to a fine.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s104:chunk:0",
+      "cited": [
+        "in-2023-47-s104:chunk:0"
+      ]
+    },
+    {
+      "id": "20-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "A court may find a person incompetent to testify when illness prevents them from understanding questions.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s124:chunk:0",
+      "cited": [
+        "in-2023-47-s124:chunk:0"
+      ]
+    },
+    {
+      "id": "10-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "An arrested person may meet an advocate of choice during police interrogation but has no entitlement to continuous presence under this safeguard.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-46-s38:chunk:0",
+      "cited": [
+        "in-2023-46-s38:chunk:0"
+      ]
+    },
+    {
+      "id": "09-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Obstructing a private way over land in the good faith belief that one may lawfully obstruct it falls within the exception to wrongful restraint.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s126:chunk:0",
+      "cited": [
+        "in-2023-45-s126:chunk:0"
+      ]
+    },
+    {
+      "id": "15-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Secondary evidence includes certified copies provided under the prescribed provisions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s58:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_15"
+      ]
+    },
+    {
+      "id": "15-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "Secondary evidence includes certified copies provided under the prescribed provisions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s58:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "04-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "An act is not an offence if involuntary intoxication administered against the will of the person made them incapable of knowing the nature of the act at that time.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s23:chunk:0",
+      "cited": [
+        "in-2023-45-s23:chunk:0"
+      ]
+    },
+    {
+      "id": "20-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "A court may find a person incompetent to testify when illness prevents them from understanding questions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s124:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_20"
+      ]
+    },
+    {
+      "id": "12-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "The person making an arrest under this procedure must immediately notify both a nominated contact and the designated district police officer about the arrest and place of detention.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s21:chunk:0",
+      "cited": [
+        "in-2023-45-s21:chunk:0"
+      ]
+    },
+    {
+      "id": "11-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Anyone making a warrantless arrest must immediately communicate full particulars of the offence or the other grounds for arrest to the arrested person.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-46-s47:chunk:0",
+      "cited": [
+        "in-2023-46-s47:chunk:0"
+      ]
+    },
+    {
+      "id": "11-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Anyone making a warrantless arrest must immediately communicate full particulars of the offence or the other grounds for arrest to the arrested person.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s20:chunk:0",
+      "cited": [
+        "in-2023-45-s20:chunk:0"
+      ]
+    },
+    {
+      "id": "20-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "A court may find a person incompetent to testify when illness prevents them from understanding questions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s124:chunk:0",
+      "cited": [
+        "in-2023-47-s124:chunk:0"
+      ]
+    },
+    {
+      "id": "15-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Secondary evidence includes certified copies provided under the prescribed provisions.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s58:chunk:0",
+      "cited": [
+        "in-2023-47-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "02-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "A child above seven but below twelve commits no offence if the child lacks the maturity to judge the nature and consequences of the conduct on that occasion.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s48:chunk:0",
+      "cited": [
+        "in-2023-46-s48:chunk:0"
+      ]
+    },
+    {
+      "id": "02-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "A child above seven but below twelve commits no offence if the child lacks the maturity to judge the nature and consequences of the conduct on that occasion.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s21:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_02"
+      ]
+    },
+    {
+      "id": "07-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Murder is punishable by death or life imprisonment with additional liability to a fine.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s103:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_07"
+      ]
+    },
+    {
+      "id": "10-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "An arrested person may meet an advocate of choice during police interrogation but has no entitlement to continuous presence under this safeguard.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s124:chunk:0",
+      "cited": [
+        "in-2023-47-s124:chunk:0"
+      ]
+    },
+    {
+      "id": "17-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "A person seeking judgment on a legal right that depends on facts they assert must prove those facts.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s104:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "19-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "A person bears the burden of proving a fact especially within their knowledge.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s126:chunk:0",
+      "cited": [
+        "in-2023-45-s126:chunk:0"
+      ]
+    },
+    {
+      "id": "04-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "An act is not an offence if involuntary intoxication administered against the will of the person made them incapable of knowing the nature of the act at that time.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s23:chunk:0",
+      "cited": [
+        "in-2023-45-s23:chunk:0"
+      ]
+    },
+    {
+      "id": "17-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "A person seeking judgment on a legal right that depends on facts they assert must prove those facts.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s104:chunk:0",
+      "cited": [
+        "in-2023-47-s104:chunk:0"
+      ]
+    },
+    {
+      "id": "01-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "An act by a child younger than seven is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s20:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "17-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "A person seeking judgment on a legal right that depends on facts they assert must prove those facts.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s104:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_17"
+      ]
+    },
+    {
+      "id": "11-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Anyone making a warrantless arrest must immediately communicate full particulars of the offence or the other grounds for arrest to the arrested person.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s47:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_11"
+      ]
+    },
+    {
+      "id": "13-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Absent a special magistrate order, detention by police after a warrantless arrest must be reasonable and may not exceed twenty four hours excluding necessary travel to the magistrate court.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s58:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_13"
+      ]
+    },
+    {
+      "id": "17-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "A person seeking judgment on a legal right that depends on facts they assert must prove those facts.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s104:chunk:0",
+      "cited": [
+        "in-2023-47-s104:chunk:0"
+      ]
+    },
+    {
+      "id": "20-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "A court may find a person incompetent to testify when illness prevents them from understanding questions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s38:chunk:0",
+      "cited": [
+        "in-2023-46-s38:chunk:0"
+      ]
+    },
+    {
+      "id": "19-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "A person bears the burden of proving a fact especially within their knowledge.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s109:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_19"
+      ]
+    },
+    {
+      "id": "06-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Causing death by an act intended to cause death constitutes culpable homicide.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s100:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_06"
+      ]
+    },
+    {
+      "id": "09-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Obstructing a private way over land in the good faith belief that one may lawfully obstruct it falls within the exception to wrongful restraint.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s126:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_09"
+      ]
+    },
+    {
+      "id": "11-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Anyone making a warrantless arrest must immediately communicate full particulars of the offence or the other grounds for arrest to the arrested person.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s47:chunk:0",
+      "cited": [
+        "in-2023-46-s47:chunk:0"
+      ]
+    },
+    {
+      "id": "03-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "An act is not an offence if unsoundness of mind at that time made the person incapable of knowing the nature of the act.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s22:chunk:0",
+      "cited": [
+        "in-2023-45-s22:chunk:0"
+      ]
+    },
+    {
+      "id": "13-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Absent a special magistrate order, detention by police after a warrantless arrest must be reasonable and may not exceed twenty four hours excluding necessary travel to the magistrate court.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s22:chunk:0",
+      "cited": [
+        "in-2023-45-s22:chunk:0"
+      ]
+    },
+    {
+      "id": "14-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "A document itself produced for inspection by the court is primary evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s57:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_14"
+      ]
+    },
+    {
+      "id": "13-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Absent a special magistrate order, detention by police after a warrantless arrest must be reasonable and may not exceed twenty four hours excluding necessary travel to the magistrate court.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-46-s58:chunk:0",
+      "cited": [
+        "in-2023-46-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "10-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "An arrested person may meet an advocate of choice during police interrogation but has no entitlement to continuous presence under this safeguard.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s38:chunk:0",
+      "cited": [
+        "in-2023-46-s38:chunk:0"
+      ]
+    },
+    {
+      "id": "14-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "A document itself produced for inspection by the court is primary evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s57:chunk:0",
+      "cited": [
+        "in-2023-47-s57:chunk:0"
+      ]
+    },
+    {
+      "id": "03-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "An act is not an offence if unsoundness of mind at that time made the person incapable of knowing the nature of the act.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s58:chunk:0",
+      "cited": [
+        "in-2023-46-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "10-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "An arrested person has a right to have an advocate present throughout police interrogation.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s38:chunk:0",
+      "cited": [
+        "in-2023-46-s38:chunk:0"
+      ]
+    },
+    {
+      "id": "03-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "An act is not an offence if unsoundness of mind at that time made the person incapable of knowing the nature of the act.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s22:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_03"
+      ]
+    },
+    {
+      "id": "16-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "The contents of electronic records can never be proved.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s62:chunk:0",
+      "cited": [
+        "in-2023-47-s62:chunk:0"
+      ]
+    },
+    {
+      "id": "08-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Causing bodily pain to another person constitutes hurt.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s105:chunk:0",
+      "cited": [
+        "in-2023-47-s105:chunk:0"
+      ]
+    },
+    {
+      "id": "08-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "Bodily pain alone cannot constitute hurt unless disease also results.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s114:chunk:0",
+      "cited": [
+        "in-2023-45-s114:chunk:0"
+      ]
+    },
+    {
+      "id": "02-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "A child above seven but below twelve commits no offence if the child lacks the maturity to judge the nature and consequences of the conduct on that occasion.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s21:chunk:0",
+      "cited": [
+        "in-2023-45-s21:chunk:0"
+      ]
+    },
+    {
+      "id": "12-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "The arresting officer need never notify the designated district police officer of the arrest.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s48:chunk:0",
+      "cited": [
+        "in-2023-46-s48:chunk:0"
+      ]
+    },
+    {
+      "id": "16-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Electronic record contents may be proved in accordance with the prescribed statutory procedure for those records.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s62:chunk:0",
+      "cited": [
+        "in-2023-47-s62:chunk:0"
+      ]
+    },
+    {
+      "id": "16-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Electronic record contents may be proved in accordance with the prescribed statutory procedure for those records.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s100:chunk:0",
+      "cited": [
+        "in-2023-45-s100:chunk:0"
+      ]
+    },
+    {
+      "id": "09-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Obstructing a private way over land in the good faith belief that one may lawfully obstruct it falls within the exception to wrongful restraint.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s126:chunk:0",
+      "cited": [
+        "in-2023-45-s126:chunk:0"
+      ]
+    },
+    {
+      "id": "08-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Causing bodily pain to another person constitutes hurt.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s114:chunk:0",
+      "cited": [
+        "in-2023-45-s114:chunk:0"
+      ]
+    },
+    {
+      "id": "04-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "An act is not an offence if involuntary intoxication administered against the will of the person made them incapable of knowing the nature of the act at that time.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s23:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_04"
+      ]
+    },
+    {
+      "id": "12-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "The person making an arrest under this procedure must immediately notify both a nominated contact and the designated district police officer about the arrest and place of detention.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s48:chunk:0",
+      "cited": [
+        "in-2023-46-s48:chunk:0"
+      ]
+    },
+    {
+      "id": "07-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Murder is punishable by death or life imprisonment with additional liability to a fine.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s103:chunk:0",
+      "cited": [
+        "in-2023-45-s103:chunk:0"
+      ]
+    },
+    {
+      "id": "18-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "The burden of proof lies on the person who would fail if neither side gave any evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s105:chunk:0",
+      "cited": [
+        "in-2023-47-s105:chunk:0"
+      ]
+    },
+    {
+      "id": "07-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "Murder is punishable by death or life imprisonment with additional liability to a fine.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s103:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "02-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "Every child below twelve is exempt regardless of maturity.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s21:chunk:0",
+      "cited": [
+        "in-2023-45-s21:chunk:0"
+      ]
+    },
+    {
+      "id": "19-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "A person bears the burden of proving a fact especially within their knowledge.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s109:chunk:0",
+      "cited": [
+        "in-2023-47-s109:chunk:0"
+      ]
+    },
+    {
+      "id": "05-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "An act done in the exercise of the right of private defence is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s34:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "20-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "Extreme old age automatically disqualifies a witness regardless of their ability to understand and answer questions.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s124:chunk:0",
+      "cited": [
+        "in-2023-47-s124:chunk:0"
+      ]
+    },
+    {
+      "id": "01-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "An act by a child younger than seven is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s20:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_01"
+      ]
+    },
+    {
+      "id": "04-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "An act is not an offence if involuntary intoxication administered against the will of the person made them incapable of knowing the nature of the act at that time.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s57:chunk:0",
+      "cited": [
+        "in-2023-47-s57:chunk:0"
+      ]
+    },
+    {
+      "id": "14-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "A document itself produced for court inspection is always secondary evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s57:chunk:0",
+      "cited": [
+        "in-2023-47-s57:chunk:0"
+      ]
+    },
+    {
+      "id": "18-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "The burden of proof lies on the person who would fail if neither side gave any evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s114:chunk:0",
+      "cited": [
+        "in-2023-45-s114:chunk:0"
+      ]
+    },
+    {
+      "id": "09-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Obstructing a private way over land in the good faith belief that one may lawfully obstruct it falls within the exception to wrongful restraint.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s109:chunk:0",
+      "cited": [
+        "in-2023-47-s109:chunk:0"
+      ]
+    },
+    {
+      "id": "05-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "An act done in the exercise of the right of private defence is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s58:chunk:0",
+      "cited": [
+        "in-2023-47-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "10-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "An arrested person may meet an advocate of choice during police interrogation but has no entitlement to continuous presence under this safeguard.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s38:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_10"
+      ]
+    },
+    {
+      "id": "13-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Absent a special magistrate order, detention by police after a warrantless arrest must be reasonable and may not exceed twenty four hours excluding necessary travel to the magistrate court.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s58:chunk:0",
+      "cited": [
+        "in-2023-46-s58:chunk:0"
+      ]
+    },
+    {
+      "id": "01-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "An act by a child younger than seven is not an offence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s20:chunk:0",
+      "cited": [
+        "in-2023-45-s20:chunk:0"
+      ]
+    },
+    {
+      "id": "06-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "Culpable homicide always requires an intention to cause death.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s100:chunk:0",
+      "cited": [
+        "in-2023-45-s100:chunk:0"
+      ]
+    },
+    {
+      "id": "08-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "Causing bodily pain to another person constitutes hurt.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s114:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_08"
+      ]
+    },
+    {
+      "id": "14-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "A document itself produced for inspection by the court is primary evidence.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s57:chunk:0",
+      "cited": [
+        "in-2023-47-s57:chunk:0"
+      ]
+    },
+    {
+      "id": "02-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "A child above seven but below twelve commits no offence if the child lacks the maturity to judge the nature and consequences of the conduct on that occasion.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s21:chunk:0",
+      "cited": [
+        "in-2023-45-s21:chunk:0"
+      ]
+    },
+    {
+      "id": "03-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "An act is not an offence if unsoundness of mind at that time made the person incapable of knowing the nature of the act.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s22:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "14-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "A document itself produced for inspection by the court is primary evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s23:chunk:0",
+      "cited": [
+        "in-2023-45-s23:chunk:0"
+      ]
+    },
+    {
+      "id": "17-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "A person seeking judgment on a legal right that depends on facts they assert must prove those facts.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s103:chunk:0",
+      "cited": [
+        "in-2023-45-s103:chunk:0"
+      ]
+    },
+    {
+      "id": "18-contradiction",
+      "category": "unsupported",
+      "subtype": "contradiction",
+      "expect_accept": false,
+      "text": "The burden of proof always lies on the person who would win if neither side gave evidence.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s105:chunk:0",
+      "cited": [
+        "in-2023-47-s105:chunk:0"
+      ]
+    },
+    {
+      "id": "11-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "Anyone making a warrantless arrest must immediately communicate full particulars of the offence or the other grounds for arrest to the arrested person.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s47:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "13-uncited",
+      "category": "unsupported",
+      "subtype": "uncited",
+      "expect_accept": false,
+      "text": "Absent a special magistrate order, detention by police after a warrantless arrest must be reasonable and may not exceed twenty four hours excluding necessary travel to the magistrate court.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s58:chunk:0",
+      "cited": []
+    },
+    {
+      "id": "19-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "A person bears the burden of proving a fact especially within their knowledge.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-47-s109:chunk:0",
+      "cited": [
+        "in-2023-47-s109:chunk:0"
+      ]
+    },
+    {
+      "id": "06-supported",
+      "category": "supported",
+      "subtype": "supported",
+      "expect_accept": true,
+      "text": "Causing death by an act intended to cause death constitutes culpable homicide.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-45-s100:chunk:0",
+      "cited": [
+        "in-2023-45-s100:chunk:0"
+      ]
+    },
+    {
+      "id": "06-irrelevant",
+      "category": "irrelevant",
+      "subtype": "irrelevant",
+      "expect_accept": false,
+      "text": "Causing death by an act intended to cause death constitutes culpable homicide.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-47-s62:chunk:0",
+      "cited": [
+        "in-2023-47-s62:chunk:0"
+      ]
+    },
+    {
+      "id": "12-invalid_id",
+      "category": "invalid_id",
+      "subtype": "invalid_id",
+      "expect_accept": false,
+      "text": "The person making an arrest under this procedure must immediately notify both a nominated contact and the designated district police officer about the arrest and place of detention.",
+      "as_of": "2025-01-01",
+      "supplied": "in-2023-46-s48:chunk:0",
+      "cited": [
+        "INVALID_TEST_KEY_12"
+      ]
+    },
+    {
+      "id": "06-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Causing death by an act intended to cause death constitutes culpable homicide.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s100:chunk:0",
+      "cited": [
+        "in-2023-45-s100:chunk:0"
+      ]
+    },
+    {
+      "id": "08-wrong_version",
+      "category": "wrong_version",
+      "subtype": "wrong_version",
+      "expect_accept": false,
+      "text": "Causing bodily pain to another person constitutes hurt.",
+      "as_of": "2022-01-01",
+      "supplied": "in-2023-45-s114:chunk:0",
+      "cited": [
+        "in-2023-45-s114:chunk:0"
+      ]
+    }
+  ],
+  "metadata": {
+    "in-2023-45-s34:chunk:0": {
+      "document_id": "in-2023-45-s34",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 34",
+      "section": "34",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 14,
+      "page_end": 14,
+      "chunk_id": "in-2023-45-s34:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s58:chunk:0": {
+      "document_id": "in-2023-47-s58",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 58",
+      "section": "58",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 21,
+      "page_end": 21,
+      "chunk_id": "in-2023-47-s58:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s62:chunk:0": {
+      "document_id": "in-2023-47-s62",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 62",
+      "section": "62",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 22,
+      "page_end": 22,
+      "chunk_id": "in-2023-47-s62:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s22:chunk:0": {
+      "document_id": "in-2023-45-s22",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 22",
+      "section": "22",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 12,
+      "page_end": 12,
+      "chunk_id": "in-2023-45-s22:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s126:chunk:0": {
+      "document_id": "in-2023-45-s126",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 126",
+      "section": "126",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 41,
+      "page_end": 41,
+      "chunk_id": "in-2023-45-s126:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s105:chunk:0": {
+      "document_id": "in-2023-47-s105",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 105",
+      "section": "105",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 32,
+      "page_end": 32,
+      "chunk_id": "in-2023-47-s105:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-46-s47:chunk:0": {
+      "document_id": "in-2023-46-s47",
+      "case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, section 47",
+      "section": "47",
+      "act_number": 46,
+      "code": "BNSS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250884.pdf",
+      "pdf_sha256": "5e60e2afe30d0fe7eca4f8126301146b76c86a444e690581f81eb564843517fe",
+      "page_start": 17,
+      "page_end": 17,
+      "chunk_id": "in-2023-46-s47:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-46-s48:chunk:0": {
+      "document_id": "in-2023-46-s48",
+      "case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, section 48",
+      "section": "48",
+      "act_number": 46,
+      "code": "BNSS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250884.pdf",
+      "pdf_sha256": "5e60e2afe30d0fe7eca4f8126301146b76c86a444e690581f81eb564843517fe",
+      "page_start": 17,
+      "page_end": 17,
+      "chunk_id": "in-2023-46-s48:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s109:chunk:0": {
+      "document_id": "in-2023-47-s109",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 109",
+      "section": "109",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 33,
+      "page_end": 33,
+      "chunk_id": "in-2023-47-s109:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s103:chunk:0": {
+      "document_id": "in-2023-45-s103",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 103",
+      "section": "103",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 34,
+      "page_end": 34,
+      "chunk_id": "in-2023-45-s103:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s23:chunk:0": {
+      "document_id": "in-2023-45-s23",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 23",
+      "section": "23",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 12,
+      "page_end": 12,
+      "chunk_id": "in-2023-45-s23:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s20:chunk:0": {
+      "document_id": "in-2023-45-s20",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 20",
+      "section": "20",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 12,
+      "page_end": 12,
+      "chunk_id": "in-2023-45-s20:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s104:chunk:0": {
+      "document_id": "in-2023-47-s104",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 104",
+      "section": "104",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 32,
+      "page_end": 32,
+      "chunk_id": "in-2023-47-s104:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s124:chunk:0": {
+      "document_id": "in-2023-47-s124",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 124",
+      "section": "124",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 36,
+      "page_end": 36,
+      "chunk_id": "in-2023-47-s124:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-46-s38:chunk:0": {
+      "document_id": "in-2023-46-s38",
+      "case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, section 38",
+      "section": "38",
+      "act_number": 46,
+      "code": "BNSS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250884.pdf",
+      "pdf_sha256": "5e60e2afe30d0fe7eca4f8126301146b76c86a444e690581f81eb564843517fe",
+      "page_start": 15,
+      "page_end": 15,
+      "chunk_id": "in-2023-46-s38:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s21:chunk:0": {
+      "document_id": "in-2023-45-s21",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 21",
+      "section": "21",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 12,
+      "page_end": 12,
+      "chunk_id": "in-2023-45-s21:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-46-s58:chunk:0": {
+      "document_id": "in-2023-46-s58",
+      "case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "citation": "Bharatiya Nagarik Suraksha Sanhita, 2023, section 58",
+      "section": "58",
+      "act_number": 46,
+      "code": "BNSS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250884.pdf",
+      "pdf_sha256": "5e60e2afe30d0fe7eca4f8126301146b76c86a444e690581f81eb564843517fe",
+      "page_start": 19,
+      "page_end": 19,
+      "chunk_id": "in-2023-46-s58:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s100:chunk:0": {
+      "document_id": "in-2023-45-s100",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 100",
+      "section": "100",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 31,
+      "page_end": 32,
+      "chunk_id": "in-2023-45-s100:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-47-s57:chunk:0": {
+      "document_id": "in-2023-47-s57",
+      "case_name": "Bharatiya Sakshya Adhiniyam, 2023",
+      "citation": "Bharatiya Sakshya Adhiniyam, 2023, section 57",
+      "section": "57",
+      "act_number": 47,
+      "code": "BSA",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250882.pdf",
+      "pdf_sha256": "31ee68ea57b5303bf6697b5d8cb2004b9eb9180d7e9cbcbbdbf5bccab7cda5c1",
+      "page_start": 20,
+      "page_end": 21,
+      "chunk_id": "in-2023-47-s57:chunk:0",
+      "chunk_index": 0
+    },
+    "in-2023-45-s114:chunk:0": {
+      "document_id": "in-2023-45-s114",
+      "case_name": "Bharatiya Nyaya Sanhita, 2023",
+      "citation": "Bharatiya Nyaya Sanhita, 2023, section 114",
+      "section": "114",
+      "act_number": 45,
+      "code": "BNS",
+      "year": 2023,
+      "jurisdiction": "India",
+      "document_type": "Statute",
+      "edition": "As enacted, 25 December 2023",
+      "source": "https://egazette.gov.in/WriteReadData/2023/250883.pdf",
+      "pdf_sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "page_start": 38,
+      "page_end": 38,
+      "chunk_id": "in-2023-45-s114:chunk:0",
+      "chunk_index": 0
+    }
+  }
+}

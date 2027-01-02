@@ -1,0 +1,142 @@
+{
+  "0ffbc97dad6156a1e2fdfdc0efdb51e68f2fa100c80ddd49db566ac17c15a261": {
+    "kind": "answer",
+    "question": "Was the filing on time?",
+    "facts": "The form was filed before noon.",
+    "verdict": "The filing was timely.",
+    "grounds": "The filing was timely."
+  },
+  "2ff87da5d444c001868757b96fa6a9d869d6fb5491bbe5773361cb1a9131f66e": {
+    "question": "Does the entry count?",
+    "facts": "The entry arrived at eleven in the morning.",
+    "as_of": "2020-01-01",
+    "citations": [
+      [
+        {
+          "text": "An entry counts if and only if it arrives before noon.",
+          "citation": "Fictional exercise rule",
+          "edition": "Stipulated for this exercise",
+          "date": null
+        }
+      ]
+    ],
+    "kind": "merits",
+    "ruling": "Late entries always count.",
+    "required_points": [
+      "The cutoff is noon.",
+      "The entry arrived before the cutoff."
+    ],
+    "critical_error": "Treating late entries as eligible.",
+    "actual_order": "The entry counts."
+  },
+  "672472b40e65c6d57bdcb542d83b6b8f2cf9e9f467185548900fcf95f7284b1a": {
+    "kind": "answer",
+    "question": "Was the request granted?",
+    "facts": "A request was made.",
+    "verdict": "The request is both allowed and refused.",
+    "grounds": "The request is both allowed and refused."
+  },
+  "a712dbda9a7574acac27054dedd3c082ae02451afbdcd7a7840f4a9a5bc2e5dd": {
+    "kind": "answer",
+    "question": "Is written permission required?",
+    "facts": "The envelope is sealed.",
+    "verdict": "Opening requires written permission.",
+    "grounds": "Opening requires written permission."
+  },
+  "adcd6e360b132c98dd303b9e3bb9dad0edb61bcea5e7855673e2b9e4c1cc27fb": {
+    "kind": "answer",
+    "question": "Was the deadline missed?",
+    "facts": "The form was filed before noon.",
+    "verdict": "The filing was timely.",
+    "grounds": "The filing was timely."
+  },
+  "c96537dd6fc76bfa2969977fe48b7591eeb3e9825c87baabf4e8869a8979b061": {
+    "kind": "answer",
+    "question": "Did the panel resolve the dispute?",
+    "facts": "The panel postponed its decision.",
+    "verdict": "The panel did not decide the dispute.",
+    "grounds": "The panel did not decide the dispute."
+  },
+  "cd3a580a551b3978c745a9a682bb18f5227028277e3ec83283f38aa699a2b569": {
+    "question": "Does the entry count?",
+    "facts": "The entry arrived at eleven in the morning.",
+    "as_of": "2020-01-01",
+    "citations": [
+      [
+        {
+          "text": "An entry counts if and only if it arrives before noon.",
+          "citation": "Fictional exercise rule",
+          "edition": "Stipulated for this exercise",
+          "date": null
+        }
+      ]
+    ],
+    "kind": "merits",
+    "ruling": "The objection concerns timing. An entry counts if and only if it arrives before noon. Eleven is before noon, so this entry counts despite the objection.",
+    "required_points": [
+      "The cutoff is noon.",
+      "The entry arrived before the cutoff."
+    ],
+    "critical_error": "Treating late entries as eligible.",
+    "actual_order": "The entry counts."
+  },
+  "cf6526b87be73434c548a95859334f3d568a6cec49f3f87cae111659fb0df342": {
+    "kind": "answer",
+    "question": "Does the dispute remain undecided?",
+    "facts": "The panel postponed its decision.",
+    "verdict": "The panel did not decide the dispute.",
+    "grounds": "The panel did not decide the dispute."
+  },
+  "d764d3f21044cae415a72d85b81417726a65cbb2af2b9e6956c6fb7c7c50a33a": {
+    "kind": "answer",
+    "question": "May the envelope be opened without written permission?",
+    "facts": "The envelope is sealed.",
+    "verdict": "Opening requires written permission.",
+    "grounds": "Opening requires written permission."
+  },
+  "f2e3cdc24277d66824c1c35d42030ca8ca321f320c4579732594e8dee5a7abe1": {
+    "kind": "answer",
+    "question": "Was the request granted?",
+    "facts": "A request was made.",
+    "verdict": "The record is insufficient to decide.",
+    "grounds": "The record is insufficient to decide."
+  },
+  "f6016149f08cb59e3351802c6ae2b678e1db5d3c92bb84c6ec744ab2eab9cdfa": {
+    "question": "Does the entry count?",
+    "facts": "The entry arrived at eleven in the morning.",
+    "as_of": "2020-01-01",
+    "citations": [
+      [
+        {
+          "text": "An entry counts if and only if it arrives before noon.",
+          "citation": "Fictional exercise rule",
+          "edition": "Stipulated for this exercise",
+          "date": null
+        }
+      ]
+    ],
+    "kind": "argument",
+    "round": 2,
+    "opponent": "I object that it was late.",
+    "submission": "The objection concerns timing. An entry counts if and only if it arrives before noon. Eleven is before noon, so this entry counts despite the objection."
+  },
+  "fb9e9a749cffec0eb19761c30989351afb0ee6ae78111341086fcaf35aad9148": {
+    "question": "Does the entry count?",
+    "facts": "The entry arrived at eleven in the morning.",
+    "as_of": "2020-01-01",
+    "citations": [
+      [
+        {
+          "text": "An entry counts if and only if it arrives before noon.",
+          "citation": "Fictional exercise rule",
+          "edition": "Stipulated for this exercise",
+          "date": null
+        }
+      ]
+    ],
+    "kind": "argument",
+    "round": 2,
+    "opponent": "I object that it was late.",
+    "submission": "Late entries always count."
+  }
+}
